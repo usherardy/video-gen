@@ -14,7 +14,7 @@ measured beat grid. The house rules for every project are in [`CLAUDE.md`](CLAUD
 | 03 | [**DECRU launch film**](projects/03-decru): white, minimal, "Fashion, found. Not fed." | 30 s | 16:9 · 9:16 | [16:9](projects/03-decru/videos/decru-16x9.mp4) · [9:16](projects/03-decru/videos/decru-9x16.mp4) | [prompts](projects/03-decru/PROMPTS.md) |
 | 04 | [**DECRU launch film V3**](projects/04-decru-launch): 11 scenes, real app recordings, cut to the voice | 69 s | 16:9 · 9:16 | in progress (rough cut) | [prompts](projects/04-decru-launch/PROMPTS.md) |
 | 05 | [**DECRU reel**](projects/05-decru-reel): "ONE PHOTO.", a vertical reel with an upbeat synthesized score and no voiceover | 40 s | 9:16 | [9:16](projects/05-decru-reel/videos/decru-reel-9x16.mp4) | [prompts](projects/05-decru-reel/PROMPTS.md) |
-| 06 | [**DECRU manifesto**](projects/06-decru-manifesto): "Your feed is an ad. Your taste isn't.", type-led, upbeat synthesized score | 20.6 s | 16:9 | rendering | [prompts](projects/06-decru-manifesto/PROMPTS.md) |
+| 06 | [**DECRU manifesto**](projects/06-decru-manifesto): "Your feed is an ad. Your taste isn't.", type-led, upbeat synthesized score | 20.6 s | 16:9 | [16:9](projects/06-decru-manifesto/videos/decru-manifesto-16x9.mp4) | [prompts](projects/06-decru-manifesto/PROMPTS.md) |
 
 The `videos/` copies are light H.264 encodes, with voiceover, for watching and sharing. Full-quality CRF 16 masters
 are regenerated into each project's `out/`, which is git-ignored.

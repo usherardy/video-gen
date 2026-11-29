@@ -4,7 +4,8 @@ A 20.6-second 16:9 film for DECRU, led by big kinetic type and cut with real app
 used): it is built to work on silent autoplay, and the sound is an upbeat score and effects synthesized in code. It is the
 landscape companion to the 9:16 reel ([05](../05-decru-reel)), with a different concept, different text and a different track.
 
-**Watch:** `videos/decru-manifesto-16x9.mp4`, added once the render is verified (*pending at this commit*).
+**Watch:** [`videos/decru-manifesto-16x9.mp4`](videos/decru-manifesto-16x9.mp4) (light copy, 30 fps; the 60 fps CRF 16 master, 63 MB,
+is regenerated into `out/`).
 
 128 bpm, 11 bars of 1.875 s; every scene starts on a bar line.
 
@@ -30,6 +31,14 @@ chords on a syncopated 3-3-2 rhythm, a walking-octave bass. A rising piano arpeg
 roll and riser into the drop on DECRU, a piano lead in bars 5, 6 and 9, kick and bass out for the break in bar 10, one big
 A major stab on the signature. Effects (ticks, shutter, swipes, thuds) sit at the exact times of their picture events.
 Mastered to -14 LUFS. Measured and drawn as a spectrogram; not listened to.
+
+## Review
+
+Two contact-sheet passes, a phone-size (390 px) check, `--check` (0 safe-zone violations), `--silent-test` (0 JS errors), then the
+rendered MP4 itself: 1920x1080, 60 fps, yuv420p, 20.6 s, AAC, -14.0 LUFS, true peak -3.1 dBFS; a storyboard from the MP4; a
+frame-difference scan with smooth changes at every bar line, no flicker and no frozen frames. Kick onsets measured within
+12 ms of the grid. Scores: hook 8, readability at phone size 8, motion 8, variety 8, brand accuracy 8, sound sync 8.
+The sound has been measured, not listened to.
 
 ## Files
 
