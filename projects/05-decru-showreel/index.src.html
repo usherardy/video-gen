@@ -89,6 +89,27 @@ function phone(cx, cy, h, fn, tilt = 0) {
   ctx.save(); rr(x, y, pw, h, r); ctx.clip(); ctx.fillStyle = '#000'; ctx.fillRect(x, y, pw, h); fn(x, y, pw, h); ctx.restore(); ctx.restore();
   return { x, y, w: pw, h };
 }
+// DECRU identity (live decru.co): the D-arrow mark (assets/logo/live/icon9.png, white on alpha) + DECRU in Montserrat SemiBold
+const TINT = {};
+function markIm(col) {
+  const src = img('logo/live/icon9.png'); if (!src) return null;
+  if (!TINT[col]) { const c = document.createElement('canvas'); c.width = src.width; c.height = src.height; const g = c.getContext('2d');
+    g.drawImage(src, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = col; g.fillRect(0, 0, c.width, c.height); TINT[col] = c; }
+  return TINT[col];
+}
+const MARK_BOX = [0.155, 0.155, 0.69, 0.69];   // the mark's ink bounds inside icon9.png (x, y, w, h as fractions)
+function mark(cx, cy, h, col, rot = 0) {
+  const m = markIm(col); if (!m) return; const [bx, by, bw, bh] = MARK_BOX, s = h / (m.height * bh), dw = m.width * s, dh = m.height * s;
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot); ctx.drawImage(m, -dw * (bx + bw / 2), -dh * (by + bh / 2), dw, dh); ctx.restore();
+}
+const WM = { w: 600, ls: -.055 };
+// stacked lockup: mark over wordmark. pm/pw = reveal progress of mark/wordmark (0..1). Returns the wordmark baseline.
+function lockup(cx, cy, wdt, col, pm, pw) {
+  const wsz = fit('DECRU', wdt, WM), mh = wsz * 1.05, gap = wsz * .32, tot = mh + gap + wsz * .72, top = cy - tot / 2;
+  if (pm > 0) { const u = eBack(pm); ctx.save(); ctx.translate(cx, top + mh / 2); ctx.scale(lerp(1.35, 1, u), lerp(1.35, 1, u)); ctx.translate(-cx, -(top + mh / 2));
+    ctx.beginPath(); ctx.rect(cx - mh, top - mh * .2, mh * 2 * clamp(pm * 1.6), mh * 1.4); ctx.clip(); mark(cx, top + mh / 2, mh, col); ctx.restore(); }
+  const base = top + mh + gap + wsz * .72; Tm('DECRU', cx, base, wsz, pw, { ...WM, a: 'center', c: col }); return base;
+}
 const gray = on => { ctx.filter = on ? 'grayscale(1) contrast(1.05)' : 'none'; };
 
 // ---------- layout
@@ -218,21 +239,21 @@ function sIntro(t) {
   const tHit = w(3, 1), pa = tHit - .02;
   ctx.fillStyle = INK; ctx.fillRect(0, 0, W, H);
   if (t < pa) { Tm('Introducing', W / 2, H / 2 + 20, Math.min(W * .1, 120), eExpo(seg(t, 15.2, 15.45)), { w: 300, ls: .02, a: 'center', c: PAPER }); return; }
-  // the app's own logo (white) slams in on ink
-  const wm = img('logo/wordmark.png'), u = eBack(seg(t, tHit, tHit + .32));
-  const lw = W * (PORT ? .78 : .46) * lerp(1.18, 1, u), lh = wm ? lw * wm.height / wm.width : 0;
-  const mv = eIO(seg(t, w(4, 0) - .42, w(4, 0) + .08));               // logo moves up before the phone's slices arrive
-  const ly = lerp(H / 2, PORT ? H * .1 : H * .5, mv), lx = lerp(W / 2, LAND ? W * .27 : W / 2, mv), ks = LAND ? lerp(1, .8, mv) : lerp(1, .55, mv);
-  if (wm) ctx.drawImage(wm, lx - lw * ks / 2, ly - lh * ks / 2, lw * ks, lh * ks);
+  // the new DECRU lockup slams in on ink, then lifts and shrinks as the app assembles
+  const mv = eIO(seg(t, w(4, 0) - .42, w(4, 0) + .08));
+  const ly = lerp(H / 2, PORT ? H * .095 : H * .5, mv), lx = lerp(W / 2, LAND ? W * .27 : W / 2, mv);
+  const lw = W * (PORT ? .62 : LAND ? .32 : .5) * (LAND ? lerp(1, .8, mv) : lerp(1, .42, mv));
+  const [dx, dy] = shake(t, tHit, 18); ctx.save(); ctx.translate(dx, dy);
+  lockup(lx, ly, lw, PAPER, seg(t, tHit - .04, tHit + .3), eExpo(seg(t, tHit + .1, tHit + .32))); ctx.restore();
   // UI assembling: six real slices of the app screen fly in and snap
   if (t > w(4, 0) - .1) {
-    const bands = [[0, 150], [150, 470], [470, 800], [800, 960], [960, 1075], [1075, 1164]], fr = img(FEED0);
-    const ph = Z.ph * (PORT ? 1.1 : 1), pw = ph * .497, x0 = Z.px - pw / 2, y0 = Z.py - ph / 2 + (PORT ? H * .06 : 0), sc = ph / 1164;
+    const bands = [[0, 140], [140, 420], [420, 720], [720, 860], [860, 965], [965, 1048]], fr = img(FEED0);
+    const ph = PORT ? H * .7 : Z.ph, pw = ph * .497, x0 = Z.px - pw / 2, y0 = PORT ? H * .2 : Z.py - ph / 2, sc = ph / 1048, sw = pw / sc, sx = (576 - sw) / 2;
     ctx.save(); const rad = pw * .115; rr(x0, y0, pw, ph, rad); ctx.clip();
     bands.forEach(([a, b], i) => {
       const ti = w(4, 0) + i * .13, p = eOut(seg(t, ti, ti + .34)), dir = i % 2 ? 1 : -1;
       if (p <= 0) return; ctx.save(); ctx.beginPath(); ctx.rect(x0, y0 + a * sc, pw, (b - a) * sc); ctx.clip();
-      ctx.translate(dir * (1 - p) * pw * 1.2, (i === 5 ? (1 - p) * 200 : 0)); if (fr) ctx.drawImage(fr, 0, a, 576, b - a, x0, y0 + a * sc, pw, (b - a) * sc); ctx.restore();
+      ctx.translate(dir * (1 - p) * pw * 1.2, (i === 5 ? (1 - p) * 200 : 0)); if (fr) ctx.drawImage(fr, sx, a, sw, b - a, x0, y0 + a * sc, pw, (b - a) * sc); ctx.restore();
     });
     ctx.restore();
   }
@@ -312,7 +333,7 @@ function sMall(t) {
   const tSave = w(8, 0), tExp = w(8, 4), tBuild = w(8, 7);
   if (t < tExp - .05) {                 // Save your favorite brands: real feed frame, cursor taps Follow
     const fr = feedFrame(100), ph = phone(Z.px, Z.py, Z.ph, (x, y, pw, h) => cover(fr, x, y, pw, h));
-    const fx = ph.x + ph.w * .905, fy = ph.y + ph.h * .689, kf = [[tSave - .1, ph.x + ph.w * .6, ph.y + ph.h * .9], [tSave + .5, fx, fy]];
+    const fx = ph.x + ph.w * .948, fy = ph.y + ph.h * .655, kf = [[tSave - .1, ph.x + ph.w * .6, ph.y + ph.h * .9], [tSave + .5, fx, fy]];
     const [cx, cy] = path(kf, t); ripple(fx, fy, t, tSave + .55, 70);
     if (t > tSave + .55) { ctx.fillStyle = BURG; ctx.beginPath(); ctx.arc(fx, fy, ph.w * .07, 0, 7); ctx.fill(); T('✓', fx, fy + ph.w * .028, ph.w * .08, { w: 800, c: PAPER, a: 'center' }); }
     cursor(cx, cy);
@@ -428,11 +449,11 @@ cue(w(13, 6), 'hit', .9); for (let k = 0; k < 10; k++) cue(w(14, 2) + k * .17, '
 // S12 lockup 55.6-60
 function sEnd(t) {
   ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
-  const tHit = w(15, 0), u = eBack(seg(t, tHit, tHit + .35)), wmo = { w: 600, ls: -.055 };
-  const wsz = Math.min(fit('DECRU', W * (PORT ? .84 : .5), wmo), H * .3) * lerp(1.15, 1, u), lh = wsz * .72, cy = H * (PORT ? .43 : .42);
-  if (t < tHit) { const s0 = Math.min(fit('Fashion, found.', W * .7, { w: 300 }), 90); Tm('D', W / 2, cy + lh / 2, wsz, eExpo(seg(t, 55.6, 55.85)), { ...wmo, a: 'center', c: GREY }); }
-  if (t >= tHit) { const [dx, dy] = shake(t, tHit, 20); ctx.save(); ctx.translate(dx, dy); T('DECRU', W / 2, cy + lh / 2, wsz, { ...wmo, a: 'center' }); ctx.restore(); }
-  const ty = cy + lh / 2 + H * (PORT ? .07 : .1), ts = Math.min(W * (PORT ? .1 : .045), 108);
+  const tHit = w(15, 0), cy = H * (PORT ? .4 : .38), lwd = W * (PORT ? .7 : .36);
+  const [dx, dy] = shake(t, tHit, 18); ctx.save(); ctx.translate(dx, dy);
+  const base = lockup(W / 2, cy, lwd, INK, seg(t, 55.62, 56.0), eExpo(seg(t, tHit - .02, tHit + .22))); ctx.restore();
+  const lh = 0;
+  const ty = base + H * (PORT ? .085 : .13), ts = Math.min(W * (PORT ? .1 : .045), 108);
   Tm('Fashion, found.', W / 2, ty, ts, eExpo(seg(t, w(16, 0), w(16, 0) + .22)), { w: 300, ls: .01, a: 'center' });
   Tm('Not fed.', W / 2, ty + ts * 1.3, ts, eExpo(seg(t, w(16, 2), w(16, 2) + .22)), { w: 300, ls: .01, a: 'center', c: BURG });
   Tm('decru.co', W / 2, ty + ts * 1.3 + H * (PORT ? .09 : .1), ts * .52, eExpo(seg(t, we(16, 3) + .1, we(16, 3) + .35)), { w: 600, ls: .22, a: 'center' });
@@ -454,7 +475,7 @@ window.seek = async t => {
 };
 window.ready = (async () => {
   const f = new FontFace('Montserrat', 'url(assets/fonts/Montserrat.woff2)', { weight: '100 900' }); await f.load(); document.fonts.add(f);
-  ['logo/wordmark.png', 'site/mock_discover.webp', 'site/mock_feed.webp', ...AD, ...BR.slice(0, 28), 'lookbook/image1.jpg', 'lookbook/aremindia.jpg', 'rec/tile_riran.jpg', 'rec/tile_simihaze.jpg', 'rec/tile_kahani.jpg', FEED0, 'rec/frames/feed/0100.jpg'].forEach(img);
+  ['logo/live/icon9.png', 'site/mock_discover.webp', 'site/mock_feed.webp', ...AD, ...BR.slice(0, 28), 'lookbook/image1.jpg', 'lookbook/aremindia.jpg', 'rec/tile_riran.jpg', 'rec/tile_simihaze.jpg', 'rec/tile_kahani.jpg', FEED0, 'rec/frames/feed/0100.jpg'].forEach(img);
   await Promise.all(pending); pending.length = 0; await window.seek(0);
 })();
 
