@@ -13,6 +13,7 @@ measured beat grid. The house rules for every project are in [`CLAUDE.md`](CLAUD
 | 02 | [**PromptItIn v2**](projects/02-promptitin/v2): "Your prompt is 40% there" | 20 s | 9:16 · 1:1 · 16:9 | [9:16](projects/02-promptitin/v2/videos/promptitin-v2-9x16.mp4) · [1:1](projects/02-promptitin/v2/videos/promptitin-v2-1x1.mp4) · [16:9](projects/02-promptitin/v2/videos/promptitin-v2-16x9.mp4) | [prompts](projects/02-promptitin/PROMPTS.md#v2-rebuilt-from-scratch) |
 | 03 | [**DECRU launch film**](projects/03-decru): white, minimal, "Fashion, found. Not fed." | 30 s | 16:9 · 9:16 | [16:9](projects/03-decru/videos/decru-16x9.mp4) · [9:16](projects/03-decru/videos/decru-9x16.mp4) | [prompts](projects/03-decru/PROMPTS.md) |
 | 04 | [**DECRU launch film V3**](projects/04-decru-launch): 11 scenes, real app recordings, cut to the voice | 69 s | 16:9 · 9:16 | in progress (rough cut) | [prompts](projects/04-decru-launch/PROMPTS.md) |
+| 05 | [**DECRU reel**](projects/05-decru-reel): "ONE PHOTO.", a vertical reel with a synthesized score and no voiceover | 40 s | 9:16 | [9:16](projects/05-decru-reel/videos/decru-reel-9x16.mp4) | [prompts](projects/05-decru-reel/PROMPTS.md) |
 
 The `videos/` copies are light H.264 encodes, with voiceover, for watching and sharing. Full-quality CRF 16 masters
 are regenerated into each project's `out/`, which is git-ignored.
@@ -45,6 +46,11 @@ real Montserrat SemiBold wordmark, the site's halftone texture and hero lockup, 
 "Deh-kroo"), and every cut and line of type is timed to its words. The app scenes use DECRU's own screen recordings and
 decru.co's brand images; the ElevenLabs score is aligned so its groove enters on "DECRU".
 
+**05 DECRU reel.** Prompt: a 40 s vertical reel built from a script tested with the `viral-video-writing` skill (hook in the
+first seconds, a re-hook every few seconds, the strongest feature in the middle, a callback ending). ElevenLabs was dropped,
+so there is no voiceover: the on-screen type carries the message, and the score (felt piano, soft percussion, a riser and
+impact on the DECRU reveal) and effects are synthesized in code on a 120 bpm grid. Scene cuts and every effect are on the grid.
+
 Every prompt, verbatim, is in each project's `PROMPTS.md`. The studio setup prompts and four prompt patterns not yet
 produced are in the root [`PROMPTS.md`](PROMPTS.md).
 
@@ -66,8 +72,8 @@ produced are in the root [`PROMPTS.md`](PROMPTS.md).
 | Fonts | Anton + JetBrains Mono (01); Geist + Geist Mono + Gelasio (02); Montserrat (03, 04) | |
 
 **Models:** Claude Sonnet 5.5 built the Showreel and PromptItIn v1. Claude Opus 5.5 built PromptItIn v2, every
-voiceover, and both DECRU films.
-**Skills:** the `remotion-motion-graphics` skill's craft rules (easing, staggered entrances, faster exits, push-ins on
+voiceover, and DECRU films 03 and 04. Claude Sonnet 5.5 built the DECRU reel (05).
+**Skills:** the `viral-video-writing` and `product-launch-motion` skills were used for 05. The `remotion-motion-graphics` skill's craft rules (easing, staggered entrances, faster exits, push-ins on
 stills) were applied in 04; Remotion itself was not used, since every film here is a plain-HTML `seek(t)` pipeline. No other
 skills or plugins were used.
 

@@ -61,7 +61,7 @@ svg.ov{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 /* DECRU reel (9:16, ~40 s). One paused GSAP master timeline; window.seek(t) paints frame t (and waits for the app-recording frame).
    Every app frame is a real screen recording or a real decru.co asset. Scene cuts and type follow the voiceover (timeline.json).
    Shared brand assets live in ../04-decru-launch/assets. The wordmark is always capital DECRU. */
-const TL = {"duration":40.36,"fps":60,"estimated":true,"lines":[{"id":"l1","text":"Show DECRU one photo of a jacket you love, and it finds you pieces like it.","t0":0,"t1":3.896,"words":[{"w":"show","t0":0,"t1":0.255},{"w":"decru","t0":0.255,"t1":0.555},{"w":"one","t0":0.555,"t1":0.764},{"w":"photo","t0":0.764,"t1":1.065},{"w":"of","t0":1.065,"t1":1.227},{"w":"a","t0":1.227,"t1":1.342},{"w":"jacket","t0":1.342,"t1":1.69},{"w":"you","t0":1.69,"t1":1.898},{"w":"love","t0":1.898,"t1":2.152},{"w":"and","t0":2.252,"t1":2.461},{"w":"it","t0":2.461,"t1":2.623},{"w":"finds","t0":2.623,"t1":2.924},{"w":"you","t0":2.924,"t1":3.132},{"w":"pieces","t0":3.132,"t1":3.479},{"w":"like","t0":3.479,"t1":3.734},{"w":"it","t0":3.734,"t1":3.896}]},{"id":"l2","text":"Your feed can't do that, because it shows the same three products, each with a sponsored tag.","t0":4.036,"t1":8.795,"words":[{"w":"your","t0":4.036,"t1":4.29},{"w":"feed","t0":4.29,"t1":4.545},{"w":"can't","t0":4.545,"t1":4.799},{"w":"do","t0":4.799,"t1":4.961},{"w":"that","t0":4.961,"t1":5.216},{"w":"because","t0":5.316,"t1":5.709},{"w":"it","t0":5.709,"t1":5.871},{"w":"shows","t0":5.871,"t1":6.172},{"w":"the","t0":6.172,"t1":6.381},{"w":"same","t0":6.381,"t1":6.635},{"w":"three","t0":6.635,"t1":6.936},{"w":"products","t0":6.936,"t1":7.376},{"w":"each","t0":7.476,"t1":7.73},{"w":"with","t0":7.73,"t1":7.985},{"w":"a","t0":7.985,"t1":8.101},{"w":"sponsored","t0":8.101,"t1":8.587},{"w":"tag","t0":8.587,"t1":8.795}]},{"id":"l3","text":"DECRU is a fashion app for independent brands, and nothing in it is ranked by ad spend.","t0":8.935,"t1":13.409,"words":[{"w":"decru","t0":8.935,"t1":9.236},{"w":"is","t0":9.236,"t1":9.398},{"w":"a","t0":9.398,"t1":9.514},{"w":"fashion","t0":9.514,"t1":9.907},{"w":"app","t0":9.907,"t1":10.115},{"w":"for","t0":10.115,"t1":10.324},{"w":"independent","t0":10.324,"t1":10.902},{"w":"brands","t0":10.902,"t1":11.249},{"w":"and","t0":11.349,"t1":11.558},{"w":"nothing","t0":11.558,"t1":11.951},{"w":"in","t0":11.951,"t1":12.113},{"w":"it","t0":12.113,"t1":12.275},{"w":"is","t0":12.275,"t1":12.437},{"w":"ranked","t0":12.437,"t1":12.784},{"w":"by","t0":12.784,"t1":12.946},{"w":"ad","t0":12.946,"t1":13.108},{"w":"spend","t0":13.108,"t1":13.409}]},{"id":"l4","text":"First, it starts with your taste, your style and where you are.","t0":13.549,"t1":16.85,"words":[{"w":"first","t0":13.549,"t1":13.85},{"w":"it","t0":13.95,"t1":14.112},{"w":"starts","t0":14.112,"t1":14.459},{"w":"with","t0":14.459,"t1":14.714},{"w":"your","t0":14.714,"t1":14.968},{"w":"taste","t0":14.968,"t1":15.269},{"w":"your","t0":15.369,"t1":15.624},{"w":"style","t0":15.624,"t1":15.925},{"w":"and","t0":15.925,"t1":16.133},{"w":"where","t0":16.133,"t1":16.434},{"w":"you","t0":16.434,"t1":16.642},{"w":"are","t0":16.642,"t1":16.85}]},{"id":"l5","text":"So you see brands from India, Australia, the UK and Lagos, not just the ones that paid.","t0":16.99,"t1":21.572,"words":[{"w":"so","t0":16.99,"t1":17.152},{"w":"you","t0":17.152,"t1":17.361},{"w":"see","t0":17.361,"t1":17.569},{"w":"brands","t0":17.569,"t1":17.916},{"w":"from","t0":17.916,"t1":18.171},{"w":"india","t0":18.171,"t1":18.472},{"w":"australia","t0":18.572,"t1":19.058},{"w":"the","t0":19.158,"t1":19.366},{"w":"uk","t0":19.366,"t1":19.528},{"w":"and","t0":19.528,"t1":19.736},{"w":"lagos","t0":19.736,"t1":20.037},{"w":"not","t0":20.137,"t1":20.345},{"w":"just","t0":20.345,"t1":20.6},{"w":"the","t0":20.6,"t1":20.808},{"w":"ones","t0":20.808,"t1":21.063},{"w":"that","t0":21.063,"t1":21.317},{"w":"paid","t0":21.317,"t1":21.572}]},{"id":"l6","text":"Second, you take a photo of any look, and DECRU searches for it.","t0":21.712,"t1":25.083,"words":[{"w":"second","t0":21.712,"t1":22.059},{"w":"you","t0":22.159,"t1":22.368},{"w":"take","t0":22.368,"t1":22.622},{"w":"a","t0":22.622,"t1":22.738},{"w":"photo","t0":22.738,"t1":23.039},{"w":"of","t0":23.039,"t1":23.201},{"w":"any","t0":23.201,"t1":23.409},{"w":"look","t0":23.409,"t1":23.664},{"w":"and","t0":23.764,"t1":23.972},{"w":"decru","t0":23.972,"t1":24.273},{"w":"searches","t0":24.273,"t1":24.712},{"w":"for","t0":24.712,"t1":24.921},{"w":"it","t0":24.921,"t1":25.083}]},{"id":"l7","text":"It reads the jacket, the cut and the tone, and gives you pieces to look at.","t0":25.223,"t1":29.172,"words":[{"w":"it","t0":25.223,"t1":25.385},{"w":"reads","t0":25.385,"t1":25.686},{"w":"the","t0":25.686,"t1":25.894},{"w":"jacket","t0":25.894,"t1":26.241},{"w":"the","t0":26.341,"t1":26.549},{"w":"cut","t0":26.549,"t1":26.758},{"w":"and","t0":26.758,"t1":26.966},{"w":"the","t0":26.966,"t1":27.174},{"w":"tone","t0":27.174,"t1":27.429},{"w":"and","t0":27.529,"t1":27.737},{"w":"gives","t0":27.737,"t1":28.038},{"w":"you","t0":28.038,"t1":28.246},{"w":"pieces","t0":28.246,"t1":28.594},{"w":"to","t0":28.594,"t1":28.756},{"w":"look","t0":28.756,"t1":29.01},{"w":"at","t0":29.01,"t1":29.172}]},{"id":"l8","text":"Third, you save the brands you love, and they become your own fashion mall.","t0":29.312,"t1":33.215,"words":[{"w":"third","t0":29.312,"t1":29.613},{"w":"you","t0":29.713,"t1":29.921},{"w":"save","t0":29.921,"t1":30.176},{"w":"the","t0":30.176,"t1":30.384},{"w":"brands","t0":30.384,"t1":30.731},{"w":"you","t0":30.731,"t1":30.94},{"w":"love","t0":30.94,"t1":31.194},{"w":"and","t0":31.294,"t1":31.502},{"w":"they","t0":31.502,"t1":31.757},{"w":"become","t0":31.757,"t1":32.104},{"w":"your","t0":32.104,"t1":32.359},{"w":"own","t0":32.359,"t1":32.567},{"w":"fashion","t0":32.567,"t1":32.961},{"w":"mall","t0":32.961,"t1":33.215}]},{"id":"l9","text":"That's the jacket from the first second, now with brands you can save.","t0":33.355,"t1":36.904,"words":[{"w":"that's","t0":33.355,"t1":33.656},{"w":"the","t0":33.656,"t1":33.864},{"w":"jacket","t0":33.864,"t1":34.211},{"w":"from","t0":34.211,"t1":34.466},{"w":"the","t0":34.466,"t1":34.674},{"w":"first","t0":34.674,"t1":34.975},{"w":"second","t0":34.975,"t1":35.322},{"w":"now","t0":35.422,"t1":35.631},{"w":"with","t0":35.631,"t1":35.885},{"w":"brands","t0":35.885,"t1":36.232},{"w":"you","t0":36.232,"t1":36.441},{"w":"can","t0":36.441,"t1":36.649},{"w":"save","t0":36.649,"t1":36.904}]},{"id":"l10","text":"Fashion, found. Not fed.","t0":37.044,"t1":38.255,"words":[{"w":"fashion","t0":37.044,"t1":37.437},{"w":"found","t0":37.537,"t1":37.838},{"w":"not","t0":37.838,"t1":38.046},{"w":"fed","t0":38.046,"t1":38.255}]},{"id":"l11","text":"Download DECRU, link in bio.","t0":38.395,"t1":39.86,"words":[{"w":"download","t0":38.395,"t1":38.834},{"w":"decru","t0":38.834,"t1":39.135},{"w":"link","t0":39.235,"t1":39.49},{"w":"in","t0":39.49,"t1":39.652},{"w":"bio","t0":39.652,"t1":39.86}]}]};
+const TL = {"duration":40.5,"fps":60,"bpm":120,"beat":0.5,"lines":[{"id":"l1","text":"Show DECRU one photo of a jacket you love, and it finds you pieces like it.","t0":0,"t1":4,"words":[{"w":"show","t0":0,"t1":0.25},{"w":"decru","t0":0.25,"t1":0.5},{"w":"one","t0":0.5,"t1":0.75},{"w":"photo","t0":0.75,"t1":1},{"w":"of","t0":1,"t1":1.25},{"w":"a","t0":1.25,"t1":1.25},{"w":"jacket","t0":1.25,"t1":1.75},{"w":"you","t0":1.75,"t1":2},{"w":"love","t0":2,"t1":2.25},{"w":"and","t0":2.25,"t1":2.5},{"w":"it","t0":2.5,"t1":2.5},{"w":"finds","t0":2.5,"t1":3},{"w":"you","t0":3,"t1":3.25},{"w":"pieces","t0":3.25,"t1":3.5},{"w":"like","t0":3.5,"t1":3.75},{"w":"it","t0":3.75,"t1":4}]},{"id":"l2","text":"Your feed can't do that, because it shows the same three products, each with a sponsored tag.","t0":4,"t1":8.75,"words":[{"w":"your","t0":4,"t1":4.25},{"w":"feed","t0":4.25,"t1":4.5},{"w":"can't","t0":4.5,"t1":4.75},{"w":"do","t0":4.75,"t1":5},{"w":"that","t0":5,"t1":5.25},{"w":"because","t0":5.25,"t1":5.75},{"w":"it","t0":5.75,"t1":5.75},{"w":"shows","t0":5.75,"t1":6.25},{"w":"the","t0":6.25,"t1":6.5},{"w":"same","t0":6.5,"t1":6.75},{"w":"three","t0":6.75,"t1":7},{"w":"products","t0":7,"t1":7.5},{"w":"each","t0":7.5,"t1":7.75},{"w":"with","t0":7.75,"t1":8},{"w":"a","t0":8,"t1":8},{"w":"sponsored","t0":8,"t1":8.5},{"w":"tag","t0":8.5,"t1":8.75}]},{"id":"l3","text":"DECRU is a fashion app for independent brands, and nothing in it is ranked by ad spend.","t0":9,"t1":13.25,"words":[{"w":"decru","t0":9,"t1":9.25},{"w":"is","t0":9.25,"t1":9.5},{"w":"a","t0":9.5,"t1":9.5},{"w":"fashion","t0":9.5,"t1":10},{"w":"app","t0":10,"t1":10},{"w":"for","t0":10,"t1":10.25},{"w":"independent","t0":10.25,"t1":11},{"w":"brands","t0":11,"t1":11.25},{"w":"and","t0":11.25,"t1":11.5},{"w":"nothing","t0":11.5,"t1":12},{"w":"in","t0":12,"t1":12},{"w":"it","t0":12,"t1":12.25},{"w":"is","t0":12.25,"t1":12.5},{"w":"ranked","t0":12.5,"t1":12.75},{"w":"by","t0":12.75,"t1":13},{"w":"ad","t0":13,"t1":13},{"w":"spend","t0":13,"t1":13.25}]},{"id":"l4","text":"First, it starts with your taste, your style and where you are.","t0":13.5,"t1":17,"words":[{"w":"first","t0":13.5,"t1":14},{"w":"it","t0":14,"t1":14},{"w":"starts","t0":14,"t1":14.5},{"w":"with","t0":14.5,"t1":14.75},{"w":"your","t0":14.75,"t1":15},{"w":"taste","t0":15,"t1":15.25},{"w":"your","t0":15.25,"t1":15.5},{"w":"style","t0":15.5,"t1":16},{"w":"and","t0":16,"t1":16.25},{"w":"where","t0":16.25,"t1":16.5},{"w":"you","t0":16.5,"t1":16.75},{"w":"are","t0":16.75,"t1":17}]},{"id":"l5","text":"So you see brands from India, Australia, the UK and Lagos, not just the ones that paid.","t0":17,"t1":21.5,"words":[{"w":"so","t0":17,"t1":17.25},{"w":"you","t0":17.25,"t1":17.25},{"w":"see","t0":17.25,"t1":17.5},{"w":"brands","t0":17.5,"t1":18},{"w":"from","t0":18,"t1":18.25},{"w":"india","t0":18.25,"t1":18.5},{"w":"australia","t0":18.5,"t1":19.25},{"w":"the","t0":19.25,"t1":19.25},{"w":"uk","t0":19.25,"t1":19.5},{"w":"and","t0":19.5,"t1":19.75},{"w":"lagos","t0":19.75,"t1":20.25},{"w":"not","t0":20.25,"t1":20.25},{"w":"just","t0":20.25,"t1":20.5},{"w":"the","t0":20.5,"t1":20.75},{"w":"ones","t0":20.75,"t1":21},{"w":"that","t0":21,"t1":21.25},{"w":"paid","t0":21.25,"t1":21.5}]},{"id":"l6","text":"Second, you take a photo of any look, and DECRU searches for it.","t0":21.75,"t1":25.25,"words":[{"w":"second","t0":21.75,"t1":22.25},{"w":"you","t0":22.25,"t1":22.25},{"w":"take","t0":22.25,"t1":22.5},{"w":"a","t0":22.5,"t1":22.75},{"w":"photo","t0":22.75,"t1":23},{"w":"of","t0":23,"t1":23.25},{"w":"any","t0":23.25,"t1":23.5},{"w":"look","t0":23.5,"t1":23.75},{"w":"and","t0":23.75,"t1":24},{"w":"decru","t0":24,"t1":24.25},{"w":"searches","t0":24.25,"t1":24.75},{"w":"for","t0":24.75,"t1":25},{"w":"it","t0":25,"t1":25.25}]},{"id":"l7","text":"It reads the jacket, the cut and the tone, and gives you pieces to look at.","t0":25.25,"t1":29.25,"words":[{"w":"it","t0":25.25,"t1":25.5},{"w":"reads","t0":25.5,"t1":25.75},{"w":"the","t0":25.75,"t1":26},{"w":"jacket","t0":26,"t1":26.25},{"w":"the","t0":26.25,"t1":26.5},{"w":"cut","t0":26.5,"t1":26.75},{"w":"and","t0":26.75,"t1":27},{"w":"the","t0":27,"t1":27.25},{"w":"tone","t0":27.25,"t1":27.5},{"w":"and","t0":27.5,"t1":27.75},{"w":"gives","t0":27.75,"t1":28},{"w":"you","t0":28,"t1":28.25},{"w":"pieces","t0":28.25,"t1":28.5},{"w":"to","t0":28.5,"t1":28.75},{"w":"look","t0":28.75,"t1":29},{"w":"at","t0":29,"t1":29.25}]},{"id":"l8","text":"Third, you save the brands you love, and they become your own fashion mall.","t0":29.25,"t1":33.25,"words":[{"w":"third","t0":29.25,"t1":29.75},{"w":"you","t0":29.75,"t1":30},{"w":"save","t0":30,"t1":30.25},{"w":"the","t0":30.25,"t1":30.5},{"w":"brands","t0":30.5,"t1":30.75},{"w":"you","t0":30.75,"t1":31},{"w":"love","t0":31,"t1":31.25},{"w":"and","t0":31.25,"t1":31.5},{"w":"they","t0":31.5,"t1":31.75},{"w":"become","t0":31.75,"t1":32},{"w":"your","t0":32,"t1":32.25},{"w":"own","t0":32.25,"t1":32.5},{"w":"fashion","t0":32.5,"t1":33},{"w":"mall","t0":33,"t1":33.25}]},{"id":"l9","text":"That's the jacket from the first second, now with brands you can save.","t0":33.25,"t1":37,"words":[{"w":"that's","t0":33.25,"t1":33.75},{"w":"the","t0":33.75,"t1":33.75},{"w":"jacket","t0":33.75,"t1":34.25},{"w":"from","t0":34.25,"t1":34.5},{"w":"the","t0":34.5,"t1":34.75},{"w":"first","t0":34.75,"t1":35},{"w":"second","t0":35,"t1":35.5},{"w":"now","t0":35.5,"t1":35.75},{"w":"with","t0":35.75,"t1":36},{"w":"brands","t0":36,"t1":36.25},{"w":"you","t0":36.25,"t1":36.5},{"w":"can","t0":36.5,"t1":36.75},{"w":"save","t0":36.75,"t1":37}]},{"id":"l10","text":"Fashion, found. Not fed.","t0":37,"t1":38.25,"words":[{"w":"fashion","t0":37,"t1":37.5},{"w":"found","t0":37.5,"t1":37.75},{"w":"not","t0":37.75,"t1":38},{"w":"fed","t0":38,"t1":38.25}]},{"id":"l11","text":"Download DECRU, link in bio.","t0":38.5,"t1":40,"words":[{"w":"download","t0":38.5,"t1":38.75},{"w":"decru","t0":38.75,"t1":39.25},{"w":"link","t0":39.25,"t1":39.5},{"w":"in","t0":39.5,"t1":39.75},{"w":"bio","t0":39.75,"t1":40}]}]};
 const Q = new URLSearchParams(location.search), RENDER = Q.has('render');
 if (RENDER) document.documentElement.classList.add('render');
 const stage = document.getElementById('stage');
@@ -69,6 +69,8 @@ const W = 1080, H = 1920;
 let tl, built = false, recs = [], grainCtx, grainTiles = [], stageRefs = [];
 const FR = { mall: 288, feed: 261 };            // frames in assets/rec/frames/<name> (60 fps)
 const SCR = { w: 576, h: 1164 };                // the feed recording, cropped
+const FEED_C = .075;                           // top 7.5% of the feed recording is cut away: it holds the app's own logo and cart
+const fh = w => Math.round(w * SCR.h / SCR.w * (1 - FEED_C));   // screen height that keeps the recording's true proportions
 const A = '../04-decru-launch/assets/';
 const BR = s => `${A}brands/${s}.webp`;
 const BRAND = { hoff: 'HOFF', horton: 'Horton', bhavyaramesh: 'Bhavya Ramesh', maygelcoronel: 'Maygel Coronel', songmont: 'Songmont', kallmeyer: 'Kallmeyer', 'la-fuori': 'Là Fuori',
@@ -127,6 +129,7 @@ function card(parent, slug, x, y, w, h, o = {}) {
 function rec(parent, name, x, y, w, h, segs, o = {}) {
   const box = mk('scr', parent, { left: x, top: y, width: w, height: h, borderRadius: o.r ?? 30 });
   const im = mk('', box, {}, 'img'); im.decoding = 'sync';
+  if (o.cropTop) css(im, { height: 'auto', top: `-${(o.cropTop / (1 - o.cropTop) * 100).toFixed(3)}%` });
   const r = { im, name, segs, scene: parent.closest('.scene'), i: 0 }; recs.push(r); return { box, im };
 }
 function recTime(segs, t) { let r = segs[0][2]; for (const [a, b, r0, r1] of segs) { if (t < a) return r; if (t <= b) return r0 + (r1 - r0) * (t - a) / Math.max(1e-6, b - a); r = r1; } return r; }
@@ -167,10 +170,10 @@ function logoWord(parent, x, y, fs, centered) {   // the wordmark: always capita
 }
 
 /* ---------- scene windows (from the voice) ---------- */
+const snap = t => Math.round(t / TL.beat) * TL.beat;   // cuts and hits land on the 120 bpm grid
 function windows() {
-  const s = i => Ln(i).t0, D = TL.duration;
-  return { s1: [0, s(2) - .05], s2: [s(2) - .05, s(3) - .12], s3: [s(3) - .12, s(4) - .1], s4: [s(4) - .1, s(6) - .12],
-    s5: [s(6) - .12, s(8) - .12], s6: [s(8) - .12, s(9) - .1], s7: [s(9) - .1, s(10) - .1], s8: [s(10) - .1, D] };
+  const s = i => snap(Ln(i).t0 - .1), D = TL.duration;
+  return { s1: [0, s(2)], s2: [s(2), s(3)], s3: [s(3), s(4)], s4: [s(4), s(6)], s5: [s(6), s(8)], s6: [s(8), s(9)], s7: [s(9), s(10)], s8: [s(10), D] };
 }
 const PH = { x: 252, y: 560, w: 720, h: 1141 };            // the jacket photo, large (the opening frame)
 const PS = { x: 108, y: 640, w: 392, h: 621 };             // the jacket photo, small (beside results)
@@ -184,7 +187,7 @@ function S1([a, b]) {
   const T = { x0: PH.x + PH.w * .17, y0: PH.y + PH.h * .13, x1: PH.x + PH.w * .74, y1: PH.y + PH.h * .48 };
   const bks = brackets(s, T, 0, 70);
   tl.fromTo(p.box, { filter: 'brightness(1)' }, { filter: 'brightness(1.16)', duration: .08, yoyo: true, repeat: 1, ease: 'power1.out' }, tPh + .1); sfx('shutter', tPh + .1, .8);
-  const tag = mk('chip', s, { left: T.x0, top: T.y0 - 50, fontSize: 21 }); tag.textContent = 'Jacket'; pop(tag, tJ - .1, { y: 8, d: .45 });
+  const tag = mk('chip', s, { left: T.x0, top: T.y0 - 58, fontSize: 26 }); tag.textContent = 'Jacket'; pop(tag, tJ - .1, { y: 8, d: .45 });
   const kk = keypoints(s, { x: PH.x, y: PH.y, w: PH.w, h: PH.h }, tJ + .15); sfx('tick', tJ + .15, .55);
   // it finds you pieces: the photo steps aside, the real results screen rises
   tl.to([...bks, tag, ...kk], { opacity: 0, duration: .25, ease: 'power2.in' }, tF - .35);
@@ -221,24 +224,24 @@ function S2([a, b]) {
   const t1 = txt(plate, 'The same\nthree products.', 108, 92, 100); t1.dataset.safe = 1;
   tl.fromTo(plate, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: .8, ease: 'expo.out' }, tS - .25); rise(t1, tS - .05, { st: .08 }); sfx('thud', tS - .1, .45);
   tl.to(f.tags, { backgroundColor: '#1A1614', color: '#F1EFE9', duration: .3, ease: 'power2.out', stagger: .02 }, stop + .02); sfx('tick', stop + .05, .8);
-  tl.to([plate], { opacity: 0, duration: .3, ease: 'power2.in' }, b - .3);
+  tl.to(zoom, { opacity: 0, duration: .25, ease: 'power2.in' }, b - .3);
 }
 
 /* ---------- 03 · DECRU: independent brands, never ranked by ad spend ---------- */
-const FEEDBOX = { x: 292, y: 640, w: 496, h: 1002 };   // the real home feed, shared by scenes 3 and 4
+const FEEDBOX = { x: 292, y: 650, w: 496, h: fh(496) };   // the real home feed, shared by scenes 3 and 4
 const SW0 = [.667, 1.183, 1.817, 2.25, 2.817], SW1 = [1.06, 1.6, 2.15, 2.66, 3.15];   // measured swipe windows in the recording
 function S3([a, b]) {
-  const s = scene('s3', a, b), hit = Wd(3, 'decru') - .05;
+  const s = scene('s3', a, b), hit = snap(Wd(3, 'decru'));
   const dots = mk('dots', s, { left: W / 2 - 520, top: 700, width: 1040, height: 1040 }); gsap.set(dots, { opacity: 0, scale: .94 });
   tl.to(dots, { opacity: 1, scale: 1, duration: 1.2, ease: 'power3.out' }, hit);
   const { logo, letters } = logoWord(s, 108, 215, 176, false);
-  tl.to(letters, { yPercent: 0, duration: 1.0, ease: 'expo.out', stagger: .055 }, hit); sfx('thud', hit + .05, 1);
+  tl.to(letters, { yPercent: 0, duration: 1.0, ease: 'expo.out', stagger: .055 }, hit); sfx('impact', hit, 1);
   const l1 = lab(s, 'Independent brands', 108, 408, 28); pop(l1, Wd(3, 'independent') - .15, { y: 12, d: .6 });
   const l2 = txt(s, 'Never ranked by ad spend.', 108, 458, 62); rise(l2, Wd(3, 'ranked') - .2, { st: .05 }); sfx('tick', Wd(3, 'ranked') - .1, .6);
   // the real home feed, one swipe per beat of the sentence
   const t0 = hit + .9, gap = (b - .3 - t0) / 3, segs = [[a, a + .1, .6, .6]];
   [0, 1, 2].forEach(i => segs.push([t0 + i * gap, t0 + i * gap + (SW1[i] - SW0[i]), SW0[i], SW1[i]]));
-  const r = rec(s, 'feed', FEEDBOX.x, FEEDBOX.y, FEEDBOX.w, FEEDBOX.h, segs, { r: 36 }); wipeIn(r.box, hit + .35, 'bottom', 1.1); sfx('swish', hit + .3, .55);
+  const r = rec(s, 'feed', FEEDBOX.x, FEEDBOX.y, FEEDBOX.w, FEEDBOX.h, segs, { r: 36, cropTop: FEED_C }); wipeIn(r.box, hit + .35, 'bottom', 1.1); sfx('swish', hit + .3, .55);
   tl.to(dots, { opacity: .6, duration: .6 }, b - .8);
   [l1, l2, logo].forEach(e => 0); tl.to([l1], { opacity: 0, duration: .3, ease: 'power2.in' }, b - .3);
   sink(l2, b - .35, { d: .3 }); tl.to(logo, { opacity: 0, y: -40, duration: .3, ease: 'power2.in' }, b - .3);
@@ -247,15 +250,15 @@ function S3([a, b]) {
 /* ---------- 04 · Taste, style, location: brands from India, Australia, the UK and Lagos ---------- */
 function S4([a, b]) {
   const s = scene('s4', a, b);
-  const FB = { x: 327, y: 170, w: 426, h: 860 };
+  const FB = { x: 310, y: 170, w: 460, h: fh(460) };
   const segs = [[a, a + .05, SW1[2], SW1[2]], [Wd(4, 'taste') - .25, Wd(4, 'taste') - .25 + (SW1[3] - SW0[3]), SW0[3], SW1[3]], [Wd(5, 'australia') - .2, Wd(5, 'australia') - .2 + (SW1[4] - SW0[4]), SW0[4], SW1[4]]];
   segs[0][2] = segs[0][3] = SW1[2]; segs[1][2] = SW0[3];
-  const r = rec(s, 'feed', FEEDBOX.x, FEEDBOX.y, FEEDBOX.w, FEEDBOX.h, segs, { r: 36 });
+  const r = rec(s, 'feed', FEEDBOX.x, FEEDBOX.y, FEEDBOX.w, FEEDBOX.h, segs, { r: 36, cropTop: FEED_C });
   tl.to(r.box, { left: FB.x, top: FB.y, width: FB.w, height: FB.h, duration: 1.1, ease: 'expo.inOut' }, a + .05); sfx('swish', a, .45);
-  // where the brands are from (each place on its word)
-  const place = ['India', 'Australia', 'UK', 'Lagos'].map(p => { const e = lab(s, p, 108, 1068, 30); gsap.set(e, { opacity: 0 }); return [p, e]; });
-  place.forEach(([p, e], i) => { const t = Wd(5, p.toLowerCase()) - .1; tl.fromTo(e, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .4, ease: 'power3.out' }, t); sfx('tick', t, .45);
-    if (i < 3) tl.to(e, { opacity: 0, y: -10, duration: .25, ease: 'power2.in' }, Wd(5, ['australia', 'uk', 'lagos'][i]) - .15); });
+  // where the brands are from: one row, each place lights up on its word (they are said less than a beat apart)
+  const placeRow = mk('abs', s, { left: 108, top: 1066, display: 'flex', gap: 34, whiteSpace: 'nowrap' }); placeRow.dataset.safe = 1;
+  const place = ['India', 'Australia', 'UK', 'Lagos'].map(p => { const e = mk('lab', placeRow, { position: 'relative', fontSize: 26 }, 'span'); e.textContent = p; gsap.set(e, { opacity: 0 }); return [p, e]; });
+  place.forEach(([p, e]) => { const t = Wd(5, p.toLowerCase()) - .1; tl.fromTo(e, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .4, ease: 'power3.out' }, t); sfx('tick', t, .45); });
   const fs = 72, y0 = 1120, dy = 86;
   const words = ['Your taste.', 'Your style.', 'Your location.'].map((w, i) => txt(s, w, 108, y0 + i * dy, fs));
   ['taste', 'style', 'where'].forEach((k, i) => { rise(words[i], Wd(4, k) - .25, { st: .05 }); sfx('tick', Wd(4, k) - .15, .55); if (i) tl.to(words.slice(0, i), { opacity: .3, duration: .5, ease: 'power2.out' }, Wd(4, k) - .2); });
@@ -267,7 +270,7 @@ function S4([a, b]) {
   ['riran', 'kahani', 'monzlapur', 'zatchels', 'esme', 'simihaze'].forEach((n, i) => { const c = mk('card', row, { left: 108 + i * (tw + 22), top: 0, width: tw, height: th, borderRadius: 14 });
     const im = mk('', c, {}, 'img'); im.src = `${A}rec/tile_${n}.jpg`; pop(c, Wd(5, 'so') + i * .09, { y: 30, d: .8 }); });
   tl.fromTo(row, { x: 0 }, { x: -(3 * (tw + 22)), duration: b - Wd(5, 'so') - .3, ease: 'sine.inOut' }, Wd(5, 'so'));
-  tl.to([r.box, strip, ...words, ...place.map(p => p[1])], { opacity: 0, duration: .3, ease: 'power2.in' }, b - .3);
+  tl.to([r.box, strip, ...words, placeRow], { opacity: 0, duration: .3, ease: 'power2.in' }, b - .3);
 }
 
 /* ---------- 05 · Visual search: photo, capture, search, pieces ---------- */
@@ -280,23 +283,25 @@ function S5([a, b]) {
     if (i < 3) tl.to(L[i], { opacity: 0, y: -12, duration: .25, ease: 'power2.in' }, steps[i + 1][1] - .12); });
   const prog = mk('rule', s, { left: 108, top: 264, width: 864, height: 2 }); gsap.set(prog, { scaleX: 0, transformOrigin: '0% 50%' });
   [[a + .3, .25], [tc - .1, .5], [ts - .1, .75], [td - .1, 1]].forEach(([t, v]) => tl.to(prog, { scaleX: v, duration: .6, ease: 'power3.inOut' }, t));
-  const P0 = { x: 108, y: 330, w: 500, h: 792 };
+  const P0 = { x: 270, y: 400, w: 540, h: 856 };
   const p = photo(s, JACKET, P0.x, P0.y, P0.w, P0.h); wipeIn(p.box, a + .05, 'bottom', 1.0); kb(p.im, a, b - a, { s: 1.0 }, { s: 1.05, y: -1 });
   const T = { x0: P0.x + P0.w * .17, y0: P0.y + P0.h * .13, x1: P0.x + P0.w * .74, y1: P0.y + P0.h * .48 };
   const bks = brackets(s, T, tc - .12);
   tl.fromTo(p.box, { filter: 'brightness(1)' }, { filter: 'brightness(1.18)', duration: .08, ease: 'power1.out', yoyo: true, repeat: 1 }, tc + .25); sfx('shutter', tc + .22, .9);
-  const tag = mk('chip', s, { left: T.x0, top: T.y0 - 50, fontSize: 21 }); tag.textContent = 'Jacket'; pop(tag, tc + .3, { y: 8, d: .45 });
+  const tag = mk('chip', s, { left: T.x0, top: T.y0 - 58, fontSize: 26 }); tag.textContent = 'Jacket'; pop(tag, tc + .3, { y: 8, d: .45 });
   const kk = keypoints(s, P0, ts - .05); sfx('tick', ts - .1, .5);
-  const attrs = ['Jacket', 'Tailored', 'Structured', 'Wide leg', 'Neutral tone'], cx0 = 640, cy0 = P0.y + 170, cdy = 70;
-  const chips = attrs.map((t, i) => { const c = mk('chip', s, { left: cx0, top: cy0 + i * cdy, fontSize: 22 }); c.textContent = t; return c; });
+  const attrs = ['Jacket', 'Tailored', 'Structured', 'Wide leg', 'Neutral tone'];
+  const chips = attrs.map((t, i) => { const c = mk('chip', s, { left: 0, top: 1320, fontSize: 26 }); c.textContent = t; return c; });
+  stageRefs.push(() => [[0, 1, 2], [3, 4]].forEach((row, r) => { const gap = 14, tot = row.reduce((a, i) => a + chips[i].offsetWidth, 0) + gap * (row.length - 1);   // two centred rows under the photo
+    let x = (W - tot) / 2; row.forEach(i => { css(chips[i], { left: x, top: 1320 + r * 66 }); x += chips[i].offsetWidth + gap; }); }));
   [tj, Wd(7, 'cut'), Wd(7, 'cut') + .2, tn, tn + .2].forEach((t, i) => { pop(chips[i], t - .05, { y: 14, d: .5 }); sfx('tick', t, .4); });
   // discovery: the photo steps aside, the chips settle under it, the real results screen rises
   tl.to([...bks, tag, ...kk], { opacity: 0, duration: .25, ease: 'power2.in' }, td - .35);
-  tl.to(p.box, { left: PS.x, top: 330, width: PS.w, height: PS.h, duration: .95, ease: 'expo.inOut' }, td - .3);
-  chips.forEach((c, i) => tl.to(c, { left: 108, top: 1000 + i * 62, duration: .95, ease: 'expo.inOut' }, td - .3 + i * .04));
-  const rw = 440, rh = Math.round(rw * 1113 / 512), res = mk('scr', s, { left: 532, top: 330, width: rw, height: rh, borderRadius: 30 });
-  const ri = mk('', res, {}, 'img'); ri.src = A + 'site/mock_discover.webp'; wipeIn(res, td + .1, 'bottom', 1.0); sfx('swish', td + .05, .5);
-  kb(ri, td + .2, b - td, { s: 1.0 }, { s: 1.03, y: -.8 });
+  tl.to(p.box, { left: PS.x, top: 400, width: PS.w, height: PS.h, duration: .95, ease: 'expo.inOut' }, td - .3);
+  chips.forEach((c, i) => tl.to(c, { left: 108, top: 1070 + i * 70, duration: .95, ease: 'expo.inOut' }, td - .3 + i * .04));
+  const rw = 440, rh = Math.round(rw * 1113 / 512), res = mk('scr', s, { left: 532, top: 400, width: rw, height: rh, borderRadius: 30 });
+  const ri = mk('', res, {}, 'img'); ri.src = A + 'site/mock_discover.webp'; wipeIn(res, td + .4, 'bottom', 1.0); sfx('swish', td + .35, .5);
+  kb(ri, td + .4, b - td - .2, { s: 1.0 }, { s: 1.03, y: -.8 });
   tl.to([p.box, res, ...chips, ...L, prog], { opacity: 0, duration: .3, ease: 'power2.in' }, b - .3);
 }
 
@@ -308,7 +313,7 @@ function S6([a, b]) {
   const cw = 210, chh = Math.round(cw * 1.46), g = 18, sy = 930;
   const strip = mk('abs', s, { left: 0, top: sy - 30, width: W, height: chh + 60, overflow: 'hidden' });
   const row = mk('abs', strip, { left: 90, top: 30, width: slugs.length * (cw + g), height: chh });
-  const cards = slugs.map((sl, i) => card(row, sl, i * (cw + g), 0, cw, chh, { fs: 14 }));
+  const cards = slugs.map((sl, i) => card(row, sl, i * (cw + g), 0, cw, chh, { fs: 20 }));
   pop(cards.slice(0, 6), a + .1, { y: 40, d: .8, st: .06 });
   const saved = [0, 2, 3, 5, 6, 8], tS = [a + .35, a + .6, a + .85, te + .35, te + .6, te + .85];
   saved.forEach((ci, k) => { tl.to(cards[ci], { y: -18, boxShadow: '0 24px 40px rgba(26,22,20,.22), 0 0 0 3px #1A1614', duration: .35, ease: 'back.out(2)' }, tS[k]); sfx('tick', tS[k] + .03, .55); });
@@ -316,7 +321,7 @@ function S6([a, b]) {
   const wall = { x: 150, y: 930, w: 248, h: 280, g: 18 };
   cards.forEach((c, i) => { if (!saved.includes(i)) tl.to(c, { y: 80, opacity: 0, duration: .45, ease: 'power2.in' }, tb - .2 + (i % 4) * .04); });
   saved.forEach((ci, j) => { const tx = wall.x + (j % 3) * (wall.w + wall.g), ty = wall.y + Math.floor(j / 3) * (wall.h + wall.g);
-    const fromX = 90 + ci * (cw + g) - 4 * (cw + g), fromY = sy - 18, ghost = card(s, slugs[ci], fromX, fromY, cw, chh, { fs: 14 }); gsap.set(ghost, { autoAlpha: 0 });
+    const fromX = 90 + ci * (cw + g) - 4 * (cw + g), fromY = sy - 18, ghost = card(s, slugs[ci], fromX, fromY, cw, chh, { fs: 20 }); gsap.set(ghost, { autoAlpha: 0 });
     tl.set(ghost, { autoAlpha: 1, boxShadow: '0 24px 40px rgba(26,22,20,.22), 0 0 0 3px #1A1614' }, tb); tl.set(cards[ci], { autoAlpha: 0 }, tb);
     tl.to(ghost, { left: tx, top: ty, width: wall.w, height: wall.h, boxShadow: '0 10px 24px rgba(26,22,20,.10), 0 0 0 0px #1A1614', duration: 1.0, ease: 'expo.inOut' }, tb + .05 + j * .05); });
   tl.to(strip, { autoAlpha: 0, duration: .01 }, tb + .5); sfx('swish', tb, .5);
@@ -334,9 +339,9 @@ function S7([a, b]) {
   tl.to(bks, { opacity: 0, duration: .22, ease: 'power2.in' }, tN - .3);
   tl.to(p.box, { left: PS.x, top: PS.y, width: PS.w, height: PS.h, duration: 1.0, ease: 'expo.inOut' }, tN - .3);
   const slugs = ['activeist', 'songmont', 'kajalnyc'], cwid = 440, chh = 292, g = 28, cx = 532, cy0 = PS.y;
-  const cards = slugs.map((sl, i) => card(s, sl, cx, cy0 + i * (chh + g), cwid, chh, { fs: 20 }));
+  const cards = slugs.map((sl, i) => card(s, sl, cx, cy0 + i * (chh + g), cwid, chh, { fs: 24 }));
   tl.fromTo(cards, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: .8, ease: 'expo.out', stagger: .12 }, tw - .25); sfx('swish', tw - .25, .45);
-  const chips = cards.map((c, i) => { const e = mk('chip', s, { left: cx + cwid - 176, top: cy0 + i * (chh + g) + 18, fontSize: 20 }); e.textContent = 'Saved'; return e; });
+  const chips = cards.map((c, i) => { const e = mk('chip', s, { left: cx + cwid - 176, top: cy0 + i * (chh + g) + 18, fontSize: 26 }); e.textContent = 'Saved'; return e; });
   chips.forEach((e, i) => { const t = tw + .3 + i * .13; pop(e, t, { y: 10, d: .4 }); sfx('tick', t + .02, .6); });
   tl.to([p.box, ...cards, ...chips], { opacity: 0, duration: .25, ease: 'power2.in' }, b - .25);
 }
@@ -347,9 +352,10 @@ function S8([a, b]) {
   const dots = mk('dots', s, { left: W / 2 - 520, top: cy - 420, width: 1040, height: 1040 }); gsap.set(dots, { opacity: 0, scale: .94 });
   tl.to(dots, { opacity: 1, scale: 1, duration: 1.2, ease: 'power3.out' }, a);
   const { logo, letters } = logoWord(s, W / 2, cy, fs, true);
-  tl.to(letters, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: .06 }, a + .02); sfx('thud', a + .05, .8);
+  tl.to(letters, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: .06 }, a + .02); sfx('resolve', a, 1);
   const t1 = txt(s, 'Fashion, found.', W / 2, cy + fs * .82 + 70, 76, { align: 'center' }), t2 = txt(s, 'Not fed.', W / 2, cy + fs * .82 + 160, 76, { align: 'center' });
-  rise(t1, Wd(10, 'fashion') - .1, { st: .08 }); rise(t2, Wd(10, 'not') - .1, { st: .08 }); sfx('tick', Wd(10, 'fashion'), .7); sfx('tick', Wd(10, 'not'), .7);
+  const tF = a + .5, tN = Math.max(Wd(10, 'not'), a + 1.0);
+  rise(t1, tF, { st: .08 }); rise(t2, tN, { st: .08 }); sfx('tick', tF + .1, .7); sfx('tick', tN + .1, .7);
   const url = lab(s, 'decru.co', W / 2, cy + fs * .82 + 320, 32, { align: 'center' }), bio = lab(s, 'Link in bio', W / 2, cy + fs * .82 + 380, 32, { align: 'center' });
   pop(url, Wd(11, 'download') - .1, { y: 12, d: .7 }); pop(bio, Wd(11, 'link') - .1, { y: 12, d: .7 }); sfx('tick', Wd(11, 'link'), .6);
   tl.to(logo, { scale: 1.015, duration: b - a, ease: 'sine.inOut' }, a);   // breathing hold

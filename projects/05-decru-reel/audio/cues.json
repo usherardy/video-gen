@@ -1,0 +1,217 @@
+[
+ {
+  "kind": "shutter",
+  "t": 0.85,
+  "gain": 0.8
+ },
+ {
+  "kind": "tick",
+  "t": 1.4,
+  "gain": 0.55
+ },
+ {
+  "kind": "swish",
+  "t": 2.35,
+  "gain": 0.6
+ },
+ {
+  "kind": "tick",
+  "t": 3.25,
+  "gain": 0.5
+ },
+ {
+  "kind": "swish",
+  "t": 4,
+  "gain": 0.6
+ },
+ {
+  "kind": "thud",
+  "t": 6.4,
+  "gain": 0.45
+ },
+ {
+  "kind": "tick",
+  "t": 8,
+  "gain": 0.8
+ },
+ {
+  "kind": "impact",
+  "t": 9,
+  "gain": 1
+ },
+ {
+  "kind": "swish",
+  "t": 9.3,
+  "gain": 0.55
+ },
+ {
+  "kind": "tick",
+  "t": 12.4,
+  "gain": 0.6
+ },
+ {
+  "kind": "swish",
+  "t": 13.5,
+  "gain": 0.45
+ },
+ {
+  "kind": "tick",
+  "t": 14.85,
+  "gain": 0.55
+ },
+ {
+  "kind": "tick",
+  "t": 15.35,
+  "gain": 0.55
+ },
+ {
+  "kind": "tick",
+  "t": 16.1,
+  "gain": 0.55
+ },
+ {
+  "kind": "tick",
+  "t": 18.15,
+  "gain": 0.45
+ },
+ {
+  "kind": "tick",
+  "t": 18.4,
+  "gain": 0.45
+ },
+ {
+  "kind": "tick",
+  "t": 19.15,
+  "gain": 0.45
+ },
+ {
+  "kind": "tick",
+  "t": 19.65,
+  "gain": 0.45
+ },
+ {
+  "kind": "shutter",
+  "t": 22.97,
+  "gain": 0.9
+ },
+ {
+  "kind": "tick",
+  "t": 24.15,
+  "gain": 0.5
+ },
+ {
+  "kind": "tick",
+  "t": 26,
+  "gain": 0.4
+ },
+ {
+  "kind": "tick",
+  "t": 26.5,
+  "gain": 0.4
+ },
+ {
+  "kind": "tick",
+  "t": 26.7,
+  "gain": 0.4
+ },
+ {
+  "kind": "tick",
+  "t": 27.25,
+  "gain": 0.4
+ },
+ {
+  "kind": "tick",
+  "t": 27.45,
+  "gain": 0.4
+ },
+ {
+  "kind": "swish",
+  "t": 28.45,
+  "gain": 0.5
+ },
+ {
+  "kind": "tick",
+  "t": 29.38,
+  "gain": 0.55
+ },
+ {
+  "kind": "tick",
+  "t": 29.63,
+  "gain": 0.55
+ },
+ {
+  "kind": "swish",
+  "t": 29.8,
+  "gain": 0.45
+ },
+ {
+  "kind": "tick",
+  "t": 29.88,
+  "gain": 0.55
+ },
+ {
+  "kind": "tick",
+  "t": 30.33,
+  "gain": 0.55
+ },
+ {
+  "kind": "tick",
+  "t": 30.58,
+  "gain": 0.55
+ },
+ {
+  "kind": "tick",
+  "t": 30.83,
+  "gain": 0.55
+ },
+ {
+  "kind": "swish",
+  "t": 31.6,
+  "gain": 0.5
+ },
+ {
+  "kind": "swish",
+  "t": 33,
+  "gain": 0.5
+ },
+ {
+  "kind": "swish",
+  "t": 35.75,
+  "gain": 0.45
+ },
+ {
+  "kind": "tick",
+  "t": 36.32,
+  "gain": 0.6
+ },
+ {
+  "kind": "tick",
+  "t": 36.45,
+  "gain": 0.6
+ },
+ {
+  "kind": "tick",
+  "t": 36.58,
+  "gain": 0.6
+ },
+ {
+  "kind": "resolve",
+  "t": 37,
+  "gain": 1
+ },
+ {
+  "kind": "tick",
+  "t": 37.6,
+  "gain": 0.7
+ },
+ {
+  "kind": "tick",
+  "t": 38.1,
+  "gain": 0.7
+ },
+ {
+  "kind": "tick",
+  "t": 39.25,
+  "gain": 0.6
+ }
+]

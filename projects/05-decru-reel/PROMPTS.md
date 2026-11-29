@@ -1,8 +1,19 @@
 # 05 DECRU reel: prompts, tools & skills
 
-Status: **brief only, not built yet.** The prompt below was tested with the `viral-video-writing` skill before any
-code was written. Two house decisions apply everywhere: the name is **spoken "Dee-kroo"**, and the logo and every
-on-screen mention are **capital DECRU**.
+Status: **built and rendered, without a voiceover.** The prompt below was tested with the `viral-video-writing` skill before any
+code was written. Two house decisions apply everywhere: the name is **spoken "Dee-kroo"** (only if a voice is ever added), and
+the logo and every on-screen mention are **capital DECRU**.
+
+## What changed from the brief
+
+The brief below asks for an ElevenLabs voiceover and music. The ElevenLabs connector was not available in the session, and
+the instruction was then: **"let's not use ElevenLabs, only generate the video."** So:
+- **No voiceover.** `script.txt` became the pacing guide (about 3.6 words/s, every word snapped to the 120 bpm 16th-note
+  grid); the message is carried by the on-screen type.
+- **Sound is synthesized** (CLAUDE.md allows it): `audio/synth.py` writes a felt-piano score with percussion, a riser and an
+  impact on the DECRU reveal, and a resolving chord; `audio/mix.py` adds the picture's own effects and masters to -14 LUFS.
+- **The home feed recording's top 7.5% is cropped** so the app's own ornate logo does not appear next to the DECRU wordmark.
+- The word-timing step ("Scribe") and the "Dee-kroo" pronunciation test were not run.
 
 ## The brief
 
@@ -104,8 +115,19 @@ this script into roughly 60 s. The brief asks for a faster read with pauses trim
 **Skills:** `viral-video-writing` (script and checks). `famous-reel-editor` was read and not used: it edits a raw
 talking-head clip, and these films are rendered from code. `product-launch-motion` is the motion direction.
 
-## Generation prompts (ElevenLabs connector)
+## Generation prompts
 
-Not generated yet. Plan: TTS `eleven_v4`, one take of `script_tts.txt`, a warm and confident female voice, with a
-short pronunciation test of "Dee-kroo" first; Scribe for word timings; Music v2.5 instrumental; every call priced with
-`estimate_only` before generating.
+None. There is no ElevenLabs call in this film. The score and effects are code: `audio/synth.py` (seeded numpy, no samples)
+and `audio/mix.py`.
+
+If a voiceover is added later, the plan was: TTS `eleven_v4`, one take of `script_tts.txt` (the name written "Dee-kroo"),
+a warm and confident female voice, a short pronunciation test first, Scribe word timings into `timeline.json`, every call
+priced with `estimate_only` before generating.
+
+## Tools and skills used
+
+- HTML + GSAP (vendored in film 04), one paused master timeline, `window.seek(t)`; Playwright headless Chromium, ffmpeg
+- numpy, `wave`, ffmpeg `loudnorm` and `ebur128` for the sound (scipy, librosa and soundfile were not installable in the session)
+- Skills: `viral-video-writing` (script and checks), `product-launch-motion` (motion direction); `famous-reel-editor` was read and
+  not used (it edits a raw talking-head clip)
+- Brand sources: decru.co (via film 04's assets) and DECRU's two app screen recordings

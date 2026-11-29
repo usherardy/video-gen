@@ -69,6 +69,8 @@ const W = 1080, H = 1920;
 let tl, built = false, recs = [], grainCtx, grainTiles = [], stageRefs = [];
 const FR = { mall: 288, feed: 261 };            // frames in assets/rec/frames/<name> (60 fps)
 const SCR = { w: 576, h: 1164 };                // the feed recording, cropped
+const FEED_C = .075;                           // top 7.5% of the feed recording is cut away: it holds the app's own logo and cart
+const fh = w => Math.round(w * SCR.h / SCR.w * (1 - FEED_C));   // screen height that keeps the recording's true proportions
 const A = '../04-decru-launch/assets/';
 const BR = s => `${A}brands/${s}.webp`;
 const BRAND = { hoff: 'HOFF', horton: 'Horton', bhavyaramesh: 'Bhavya Ramesh', maygelcoronel: 'Maygel Coronel', songmont: 'Songmont', kallmeyer: 'Kallmeyer', 'la-fuori': 'Là Fuori',
@@ -127,6 +129,7 @@ function card(parent, slug, x, y, w, h, o = {}) {
 function rec(parent, name, x, y, w, h, segs, o = {}) {
   const box = mk('scr', parent, { left: x, top: y, width: w, height: h, borderRadius: o.r ?? 30 });
   const im = mk('', box, {}, 'img'); im.decoding = 'sync';
+  if (o.cropTop) css(im, { height: 'auto', top: `-${(o.cropTop / (1 - o.cropTop) * 100).toFixed(3)}%` });
   const r = { im, name, segs, scene: parent.closest('.scene'), i: 0 }; recs.push(r); return { box, im };
 }
 function recTime(segs, t) { let r = segs[0][2]; for (const [a, b, r0, r1] of segs) { if (t < a) return r; if (t <= b) return r0 + (r1 - r0) * (t - a) / Math.max(1e-6, b - a); r = r1; } return r; }
@@ -167,10 +170,10 @@ function logoWord(parent, x, y, fs, centered) {   // the wordmark: always capita
 }
 
 /* ---------- scene windows (from the voice) ---------- */
+const snap = t => Math.round(t / TL.beat) * TL.beat;   // cuts and hits land on the 120 bpm grid
 function windows() {
-  const s = i => Ln(i).t0, D = TL.duration;
-  return { s1: [0, s(2) - .05], s2: [s(2) - .05, s(3) - .12], s3: [s(3) - .12, s(4) - .1], s4: [s(4) - .1, s(6) - .12],
-    s5: [s(6) - .12, s(8) - .12], s6: [s(8) - .12, s(9) - .1], s7: [s(9) - .1, s(10) - .1], s8: [s(10) - .1, D] };
+  const s = i => snap(Ln(i).t0 - .1), D = TL.duration;
+  return { s1: [0, s(2)], s2: [s(2), s(3)], s3: [s(3), s(4)], s4: [s(4), s(6)], s5: [s(6), s(8)], s6: [s(8), s(9)], s7: [s(9), s(10)], s8: [s(10), D] };
 }
 const PH = { x: 252, y: 560, w: 720, h: 1141 };            // the jacket photo, large (the opening frame)
 const PS = { x: 108, y: 640, w: 392, h: 621 };             // the jacket photo, small (beside results)
@@ -184,7 +187,7 @@ function S1([a, b]) {
   const T = { x0: PH.x + PH.w * .17, y0: PH.y + PH.h * .13, x1: PH.x + PH.w * .74, y1: PH.y + PH.h * .48 };
   const bks = brackets(s, T, 0, 70);
   tl.fromTo(p.box, { filter: 'brightness(1)' }, { filter: 'brightness(1.16)', duration: .08, yoyo: true, repeat: 1, ease: 'power1.out' }, tPh + .1); sfx('shutter', tPh + .1, .8);
-  const tag = mk('chip', s, { left: T.x0, top: T.y0 - 50, fontSize: 21 }); tag.textContent = 'Jacket'; pop(tag, tJ - .1, { y: 8, d: .45 });
+  const tag = mk('chip', s, { left: T.x0, top: T.y0 - 58, fontSize: 26 }); tag.textContent = 'Jacket'; pop(tag, tJ - .1, { y: 8, d: .45 });
   const kk = keypoints(s, { x: PH.x, y: PH.y, w: PH.w, h: PH.h }, tJ + .15); sfx('tick', tJ + .15, .55);
   // it finds you pieces: the photo steps aside, the real results screen rises
   tl.to([...bks, tag, ...kk], { opacity: 0, duration: .25, ease: 'power2.in' }, tF - .35);
@@ -221,24 +224,24 @@ function S2([a, b]) {
   const t1 = txt(plate, 'The same\nthree products.', 108, 92, 100); t1.dataset.safe = 1;
   tl.fromTo(plate, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: .8, ease: 'expo.out' }, tS - .25); rise(t1, tS - .05, { st: .08 }); sfx('thud', tS - .1, .45);
   tl.to(f.tags, { backgroundColor: '#1A1614', color: '#F1EFE9', duration: .3, ease: 'power2.out', stagger: .02 }, stop + .02); sfx('tick', stop + .05, .8);
-  tl.to([plate], { opacity: 0, duration: .3, ease: 'power2.in' }, b - .3);
+  tl.to(zoom, { opacity: 0, duration: .25, ease: 'power2.in' }, b - .3);
 }
 
 /* ---------- 03 · DECRU: independent brands, never ranked by ad spend ---------- */
-const FEEDBOX = { x: 292, y: 640, w: 496, h: 1002 };   // the real home feed, shared by scenes 3 and 4
+const FEEDBOX = { x: 292, y: 650, w: 496, h: fh(496) };   // the real home feed, shared by scenes 3 and 4
 const SW0 = [.667, 1.183, 1.817, 2.25, 2.817], SW1 = [1.06, 1.6, 2.15, 2.66, 3.15];   // measured swipe windows in the recording
 function S3([a, b]) {
-  const s = scene('s3', a, b), hit = Wd(3, 'decru') - .05;
+  const s = scene('s3', a, b), hit = snap(Wd(3, 'decru'));
   const dots = mk('dots', s, { left: W / 2 - 520, top: 700, width: 1040, height: 1040 }); gsap.set(dots, { opacity: 0, scale: .94 });
   tl.to(dots, { opacity: 1, scale: 1, duration: 1.2, ease: 'power3.out' }, hit);
   const { logo, letters } = logoWord(s, 108, 215, 176, false);
-  tl.to(letters, { yPercent: 0, duration: 1.0, ease: 'expo.out', stagger: .055 }, hit); sfx('thud', hit + .05, 1);
+  tl.to(letters, { yPercent: 0, duration: 1.0, ease: 'expo.out', stagger: .055 }, hit); sfx('impact', hit, 1);
   const l1 = lab(s, 'Independent brands', 108, 408, 28); pop(l1, Wd(3, 'independent') - .15, { y: 12, d: .6 });
   const l2 = txt(s, 'Never ranked by ad spend.', 108, 458, 62); rise(l2, Wd(3, 'ranked') - .2, { st: .05 }); sfx('tick', Wd(3, 'ranked') - .1, .6);
   // the real home feed, one swipe per beat of the sentence
   const t0 = hit + .9, gap = (b - .3 - t0) / 3, segs = [[a, a + .1, .6, .6]];
   [0, 1, 2].forEach(i => segs.push([t0 + i * gap, t0 + i * gap + (SW1[i] - SW0[i]), SW0[i], SW1[i]]));
-  const r = rec(s, 'feed', FEEDBOX.x, FEEDBOX.y, FEEDBOX.w, FEEDBOX.h, segs, { r: 36 }); wipeIn(r.box, hit + .35, 'bottom', 1.1); sfx('swish', hit + .3, .55);
+  const r = rec(s, 'feed', FEEDBOX.x, FEEDBOX.y, FEEDBOX.w, FEEDBOX.h, segs, { r: 36, cropTop: FEED_C }); wipeIn(r.box, hit + .35, 'bottom', 1.1); sfx('swish', hit + .3, .55);
   tl.to(dots, { opacity: .6, duration: .6 }, b - .8);
   [l1, l2, logo].forEach(e => 0); tl.to([l1], { opacity: 0, duration: .3, ease: 'power2.in' }, b - .3);
   sink(l2, b - .35, { d: .3 }); tl.to(logo, { opacity: 0, y: -40, duration: .3, ease: 'power2.in' }, b - .3);
@@ -247,15 +250,15 @@ function S3([a, b]) {
 /* ---------- 04 · Taste, style, location: brands from India, Australia, the UK and Lagos ---------- */
 function S4([a, b]) {
   const s = scene('s4', a, b);
-  const FB = { x: 327, y: 170, w: 426, h: 860 };
+  const FB = { x: 310, y: 170, w: 460, h: fh(460) };
   const segs = [[a, a + .05, SW1[2], SW1[2]], [Wd(4, 'taste') - .25, Wd(4, 'taste') - .25 + (SW1[3] - SW0[3]), SW0[3], SW1[3]], [Wd(5, 'australia') - .2, Wd(5, 'australia') - .2 + (SW1[4] - SW0[4]), SW0[4], SW1[4]]];
   segs[0][2] = segs[0][3] = SW1[2]; segs[1][2] = SW0[3];
-  const r = rec(s, 'feed', FEEDBOX.x, FEEDBOX.y, FEEDBOX.w, FEEDBOX.h, segs, { r: 36 });
+  const r = rec(s, 'feed', FEEDBOX.x, FEEDBOX.y, FEEDBOX.w, FEEDBOX.h, segs, { r: 36, cropTop: FEED_C });
   tl.to(r.box, { left: FB.x, top: FB.y, width: FB.w, height: FB.h, duration: 1.1, ease: 'expo.inOut' }, a + .05); sfx('swish', a, .45);
-  // where the brands are from (each place on its word)
-  const place = ['India', 'Australia', 'UK', 'Lagos'].map(p => { const e = lab(s, p, 108, 1068, 30); gsap.set(e, { opacity: 0 }); return [p, e]; });
-  place.forEach(([p, e], i) => { const t = Wd(5, p.toLowerCase()) - .1; tl.fromTo(e, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .4, ease: 'power3.out' }, t); sfx('tick', t, .45);
-    if (i < 3) tl.to(e, { opacity: 0, y: -10, duration: .25, ease: 'power2.in' }, Wd(5, ['australia', 'uk', 'lagos'][i]) - .15); });
+  // where the brands are from: one row, each place lights up on its word (they are said less than a beat apart)
+  const placeRow = mk('abs', s, { left: 108, top: 1066, display: 'flex', gap: 34, whiteSpace: 'nowrap' }); placeRow.dataset.safe = 1;
+  const place = ['India', 'Australia', 'UK', 'Lagos'].map(p => { const e = mk('lab', placeRow, { position: 'relative', fontSize: 26 }, 'span'); e.textContent = p; gsap.set(e, { opacity: 0 }); return [p, e]; });
+  place.forEach(([p, e]) => { const t = Wd(5, p.toLowerCase()) - .1; tl.fromTo(e, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .4, ease: 'power3.out' }, t); sfx('tick', t, .45); });
   const fs = 72, y0 = 1120, dy = 86;
   const words = ['Your taste.', 'Your style.', 'Your location.'].map((w, i) => txt(s, w, 108, y0 + i * dy, fs));
   ['taste', 'style', 'where'].forEach((k, i) => { rise(words[i], Wd(4, k) - .25, { st: .05 }); sfx('tick', Wd(4, k) - .15, .55); if (i) tl.to(words.slice(0, i), { opacity: .3, duration: .5, ease: 'power2.out' }, Wd(4, k) - .2); });
@@ -267,7 +270,7 @@ function S4([a, b]) {
   ['riran', 'kahani', 'monzlapur', 'zatchels', 'esme', 'simihaze'].forEach((n, i) => { const c = mk('card', row, { left: 108 + i * (tw + 22), top: 0, width: tw, height: th, borderRadius: 14 });
     const im = mk('', c, {}, 'img'); im.src = `${A}rec/tile_${n}.jpg`; pop(c, Wd(5, 'so') + i * .09, { y: 30, d: .8 }); });
   tl.fromTo(row, { x: 0 }, { x: -(3 * (tw + 22)), duration: b - Wd(5, 'so') - .3, ease: 'sine.inOut' }, Wd(5, 'so'));
-  tl.to([r.box, strip, ...words, ...place.map(p => p[1])], { opacity: 0, duration: .3, ease: 'power2.in' }, b - .3);
+  tl.to([r.box, strip, ...words, placeRow], { opacity: 0, duration: .3, ease: 'power2.in' }, b - .3);
 }
 
 /* ---------- 05 · Visual search: photo, capture, search, pieces ---------- */
@@ -280,23 +283,25 @@ function S5([a, b]) {
     if (i < 3) tl.to(L[i], { opacity: 0, y: -12, duration: .25, ease: 'power2.in' }, steps[i + 1][1] - .12); });
   const prog = mk('rule', s, { left: 108, top: 264, width: 864, height: 2 }); gsap.set(prog, { scaleX: 0, transformOrigin: '0% 50%' });
   [[a + .3, .25], [tc - .1, .5], [ts - .1, .75], [td - .1, 1]].forEach(([t, v]) => tl.to(prog, { scaleX: v, duration: .6, ease: 'power3.inOut' }, t));
-  const P0 = { x: 108, y: 330, w: 500, h: 792 };
+  const P0 = { x: 270, y: 400, w: 540, h: 856 };
   const p = photo(s, JACKET, P0.x, P0.y, P0.w, P0.h); wipeIn(p.box, a + .05, 'bottom', 1.0); kb(p.im, a, b - a, { s: 1.0 }, { s: 1.05, y: -1 });
   const T = { x0: P0.x + P0.w * .17, y0: P0.y + P0.h * .13, x1: P0.x + P0.w * .74, y1: P0.y + P0.h * .48 };
   const bks = brackets(s, T, tc - .12);
   tl.fromTo(p.box, { filter: 'brightness(1)' }, { filter: 'brightness(1.18)', duration: .08, ease: 'power1.out', yoyo: true, repeat: 1 }, tc + .25); sfx('shutter', tc + .22, .9);
-  const tag = mk('chip', s, { left: T.x0, top: T.y0 - 50, fontSize: 21 }); tag.textContent = 'Jacket'; pop(tag, tc + .3, { y: 8, d: .45 });
+  const tag = mk('chip', s, { left: T.x0, top: T.y0 - 58, fontSize: 26 }); tag.textContent = 'Jacket'; pop(tag, tc + .3, { y: 8, d: .45 });
   const kk = keypoints(s, P0, ts - .05); sfx('tick', ts - .1, .5);
-  const attrs = ['Jacket', 'Tailored', 'Structured', 'Wide leg', 'Neutral tone'], cx0 = 640, cy0 = P0.y + 170, cdy = 70;
-  const chips = attrs.map((t, i) => { const c = mk('chip', s, { left: cx0, top: cy0 + i * cdy, fontSize: 22 }); c.textContent = t; return c; });
+  const attrs = ['Jacket', 'Tailored', 'Structured', 'Wide leg', 'Neutral tone'];
+  const chips = attrs.map((t, i) => { const c = mk('chip', s, { left: 0, top: 1320, fontSize: 26 }); c.textContent = t; return c; });
+  stageRefs.push(() => [[0, 1, 2], [3, 4]].forEach((row, r) => { const gap = 14, tot = row.reduce((a, i) => a + chips[i].offsetWidth, 0) + gap * (row.length - 1);   // two centred rows under the photo
+    let x = (W - tot) / 2; row.forEach(i => { css(chips[i], { left: x, top: 1320 + r * 66 }); x += chips[i].offsetWidth + gap; }); }));
   [tj, Wd(7, 'cut'), Wd(7, 'cut') + .2, tn, tn + .2].forEach((t, i) => { pop(chips[i], t - .05, { y: 14, d: .5 }); sfx('tick', t, .4); });
   // discovery: the photo steps aside, the chips settle under it, the real results screen rises
   tl.to([...bks, tag, ...kk], { opacity: 0, duration: .25, ease: 'power2.in' }, td - .35);
-  tl.to(p.box, { left: PS.x, top: 330, width: PS.w, height: PS.h, duration: .95, ease: 'expo.inOut' }, td - .3);
-  chips.forEach((c, i) => tl.to(c, { left: 108, top: 1000 + i * 62, duration: .95, ease: 'expo.inOut' }, td - .3 + i * .04));
-  const rw = 440, rh = Math.round(rw * 1113 / 512), res = mk('scr', s, { left: 532, top: 330, width: rw, height: rh, borderRadius: 30 });
-  const ri = mk('', res, {}, 'img'); ri.src = A + 'site/mock_discover.webp'; wipeIn(res, td + .1, 'bottom', 1.0); sfx('swish', td + .05, .5);
-  kb(ri, td + .2, b - td, { s: 1.0 }, { s: 1.03, y: -.8 });
+  tl.to(p.box, { left: PS.x, top: 400, width: PS.w, height: PS.h, duration: .95, ease: 'expo.inOut' }, td - .3);
+  chips.forEach((c, i) => tl.to(c, { left: 108, top: 1070 + i * 70, duration: .95, ease: 'expo.inOut' }, td - .3 + i * .04));
+  const rw = 440, rh = Math.round(rw * 1113 / 512), res = mk('scr', s, { left: 532, top: 400, width: rw, height: rh, borderRadius: 30 });
+  const ri = mk('', res, {}, 'img'); ri.src = A + 'site/mock_discover.webp'; wipeIn(res, td + .4, 'bottom', 1.0); sfx('swish', td + .35, .5);
+  kb(ri, td + .4, b - td - .2, { s: 1.0 }, { s: 1.03, y: -.8 });
   tl.to([p.box, res, ...chips, ...L, prog], { opacity: 0, duration: .3, ease: 'power2.in' }, b - .3);
 }
 
@@ -308,7 +313,7 @@ function S6([a, b]) {
   const cw = 210, chh = Math.round(cw * 1.46), g = 18, sy = 930;
   const strip = mk('abs', s, { left: 0, top: sy - 30, width: W, height: chh + 60, overflow: 'hidden' });
   const row = mk('abs', strip, { left: 90, top: 30, width: slugs.length * (cw + g), height: chh });
-  const cards = slugs.map((sl, i) => card(row, sl, i * (cw + g), 0, cw, chh, { fs: 14 }));
+  const cards = slugs.map((sl, i) => card(row, sl, i * (cw + g), 0, cw, chh, { fs: 20 }));
   pop(cards.slice(0, 6), a + .1, { y: 40, d: .8, st: .06 });
   const saved = [0, 2, 3, 5, 6, 8], tS = [a + .35, a + .6, a + .85, te + .35, te + .6, te + .85];
   saved.forEach((ci, k) => { tl.to(cards[ci], { y: -18, boxShadow: '0 24px 40px rgba(26,22,20,.22), 0 0 0 3px #1A1614', duration: .35, ease: 'back.out(2)' }, tS[k]); sfx('tick', tS[k] + .03, .55); });
@@ -316,7 +321,7 @@ function S6([a, b]) {
   const wall = { x: 150, y: 930, w: 248, h: 280, g: 18 };
   cards.forEach((c, i) => { if (!saved.includes(i)) tl.to(c, { y: 80, opacity: 0, duration: .45, ease: 'power2.in' }, tb - .2 + (i % 4) * .04); });
   saved.forEach((ci, j) => { const tx = wall.x + (j % 3) * (wall.w + wall.g), ty = wall.y + Math.floor(j / 3) * (wall.h + wall.g);
-    const fromX = 90 + ci * (cw + g) - 4 * (cw + g), fromY = sy - 18, ghost = card(s, slugs[ci], fromX, fromY, cw, chh, { fs: 14 }); gsap.set(ghost, { autoAlpha: 0 });
+    const fromX = 90 + ci * (cw + g) - 4 * (cw + g), fromY = sy - 18, ghost = card(s, slugs[ci], fromX, fromY, cw, chh, { fs: 20 }); gsap.set(ghost, { autoAlpha: 0 });
     tl.set(ghost, { autoAlpha: 1, boxShadow: '0 24px 40px rgba(26,22,20,.22), 0 0 0 3px #1A1614' }, tb); tl.set(cards[ci], { autoAlpha: 0 }, tb);
     tl.to(ghost, { left: tx, top: ty, width: wall.w, height: wall.h, boxShadow: '0 10px 24px rgba(26,22,20,.10), 0 0 0 0px #1A1614', duration: 1.0, ease: 'expo.inOut' }, tb + .05 + j * .05); });
   tl.to(strip, { autoAlpha: 0, duration: .01 }, tb + .5); sfx('swish', tb, .5);
@@ -334,9 +339,9 @@ function S7([a, b]) {
   tl.to(bks, { opacity: 0, duration: .22, ease: 'power2.in' }, tN - .3);
   tl.to(p.box, { left: PS.x, top: PS.y, width: PS.w, height: PS.h, duration: 1.0, ease: 'expo.inOut' }, tN - .3);
   const slugs = ['activeist', 'songmont', 'kajalnyc'], cwid = 440, chh = 292, g = 28, cx = 532, cy0 = PS.y;
-  const cards = slugs.map((sl, i) => card(s, sl, cx, cy0 + i * (chh + g), cwid, chh, { fs: 20 }));
+  const cards = slugs.map((sl, i) => card(s, sl, cx, cy0 + i * (chh + g), cwid, chh, { fs: 24 }));
   tl.fromTo(cards, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: .8, ease: 'expo.out', stagger: .12 }, tw - .25); sfx('swish', tw - .25, .45);
-  const chips = cards.map((c, i) => { const e = mk('chip', s, { left: cx + cwid - 176, top: cy0 + i * (chh + g) + 18, fontSize: 20 }); e.textContent = 'Saved'; return e; });
+  const chips = cards.map((c, i) => { const e = mk('chip', s, { left: cx + cwid - 176, top: cy0 + i * (chh + g) + 18, fontSize: 26 }); e.textContent = 'Saved'; return e; });
   chips.forEach((e, i) => { const t = tw + .3 + i * .13; pop(e, t, { y: 10, d: .4 }); sfx('tick', t + .02, .6); });
   tl.to([p.box, ...cards, ...chips], { opacity: 0, duration: .25, ease: 'power2.in' }, b - .25);
 }
@@ -347,9 +352,10 @@ function S8([a, b]) {
   const dots = mk('dots', s, { left: W / 2 - 520, top: cy - 420, width: 1040, height: 1040 }); gsap.set(dots, { opacity: 0, scale: .94 });
   tl.to(dots, { opacity: 1, scale: 1, duration: 1.2, ease: 'power3.out' }, a);
   const { logo, letters } = logoWord(s, W / 2, cy, fs, true);
-  tl.to(letters, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: .06 }, a + .02); sfx('thud', a + .05, .8);
+  tl.to(letters, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: .06 }, a + .02); sfx('resolve', a, 1);
   const t1 = txt(s, 'Fashion, found.', W / 2, cy + fs * .82 + 70, 76, { align: 'center' }), t2 = txt(s, 'Not fed.', W / 2, cy + fs * .82 + 160, 76, { align: 'center' });
-  rise(t1, Wd(10, 'fashion') - .1, { st: .08 }); rise(t2, Wd(10, 'not') - .1, { st: .08 }); sfx('tick', Wd(10, 'fashion'), .7); sfx('tick', Wd(10, 'not'), .7);
+  const tF = a + .5, tN = Math.max(Wd(10, 'not'), a + 1.0);
+  rise(t1, tF, { st: .08 }); rise(t2, tN, { st: .08 }); sfx('tick', tF + .1, .7); sfx('tick', tN + .1, .7);
   const url = lab(s, 'decru.co', W / 2, cy + fs * .82 + 320, 32, { align: 'center' }), bio = lab(s, 'Link in bio', W / 2, cy + fs * .82 + 380, 32, { align: 'center' });
   pop(url, Wd(11, 'download') - .1, { y: 12, d: .7 }); pop(bio, Wd(11, 'link') - .1, { y: 12, d: .7 }); sfx('tick', Wd(11, 'link'), .6);
   tl.to(logo, { scale: 1.015, duration: b - a, ease: 'sine.inOut' }, a);   // breathing hold
