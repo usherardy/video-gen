@@ -4,7 +4,7 @@ A 40-second vertical (9:16) launch reel for DECRU, written to hold attention: a 
 every 2 to 3 seconds, the strongest feature (visual search) in the middle, and a callback ending. **No voiceover:** ElevenLabs
 is not used, so the on-screen type carries the message and the sound is a score and effects synthesized in code.
 
-**Watch:** the light copy goes in `videos/decru-reel-9x16.mp4` once the rendered MP4 is verified (the CRF 16 master is regenerated into `out/`). *Pending at this commit.*
+**Watch:** [`videos/decru-reel-9x16.mp4`](videos/decru-reel-9x16.mp4) (light copy, 7 MB, 30 fps; the 60 fps CRF 16 master, 111 MB, is regenerated into `out/`).
 
 | Time | Scene | On screen |
 |---|---|---|
@@ -62,10 +62,13 @@ node render.mjs
 
 ## Review (CLAUDE.md loop)
 
-Four contact-sheet passes, the safe-zone check (0 violations) and a phone-size (390 px) readability check. Scores before the
-rendered MP4 is checked: hook 8, readability at phone size 8, motion 7 (judged from stills and cut-seam frames, not yet from the
-MP4), variety 8, brand accuracy 8, sound sync 8. Sound sync is by construction (every effect sits at the exact time of its picture
-event; scene cuts, the impact and the resolve are on the 120 bpm grid; measured kick onsets are within 30 ms of the grid). **The sound has been measured, not
+Four contact-sheet passes, the safe-zone check (0 violations), a phone-size (390 px) readability check, and checks on the
+rendered MP4 itself: 1080x1920, 60 fps, yuv420p, 40.5 s, AAC; -14.0 LUFS and -2.0 dBFS true peak (the 30 fps light copy
+measures -14.3 LUFS, -1.7 dBFS); a 1-per-second storyboard; a frame-difference scan with smooth transitions at every cut
+except one intended hard cut at 4 s, no flicker and no frozen frames. Final scores: hook 8, readability at phone size 8,
+motion 8, variety 8, brand accuracy 8, sound sync 8. Sound sync is by construction (every effect sits at the exact time of its
+picture event; scene cuts, the impact and the resolve are on the 120 bpm grid; measured kick onsets are within 30 ms of the
+grid). **The sound has been measured, not
 listened to.**
 
 ## To confirm with DECRU before this is published
