@@ -10,8 +10,9 @@ The brief below asks for an ElevenLabs voiceover and music. The ElevenLabs conne
 the instruction was then: **"let's not use ElevenLabs, only generate the video."** So:
 - **No voiceover.** `script.txt` became the pacing guide (about 3.6 words/s, every word snapped to the 120 bpm 16th-note
   grid); the message is carried by the on-screen type.
-- **Sound is synthesized** (CLAUDE.md allows it): `audio/synth.py` writes a felt-piano score with percussion, a riser and an
-  impact on the DECRU reveal, and a resolving chord; `audio/mix.py` adds the picture's own effects and masters to -14 LUFS.
+- **Sound is synthesized** (CLAUDE.md allows it): `audio/synth.py` writes the score; `audio/mix.py` adds the picture's own
+  effects and masters to -14 LUFS. A later request, **"use an upbeat music for the video"**, replaced the first, calm score
+  with an upbeat piano-house one (piano riff and stabs, octave bass, four-on-the-floor kick, claps, hats, a drop on DECRU).
 - **The home feed recording's top 7.5% is cropped** so the app's own ornate logo does not appear next to the DECRU wordmark.
 - The word-timing step ("Scribe") and the "Dee-kroo" pronunciation test were not run.
 
