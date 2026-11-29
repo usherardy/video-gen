@@ -339,7 +339,7 @@ function sMall(t) {
     if (t > tSave + .55) { ctx.fillStyle = BURG; ctx.beginPath(); ctx.arc(fx, fy, ph.w * .07, 0, 7); ctx.fill(); T('✓', fx, fy + ph.w * .028, ph.w * .08, { w: 800, c: PAPER, a: 'center' }); }
     cursor(cx, cy);
     Tm('SAVE', Z.tx, Z.ty, PORT ? 110 : LAND ? 140 : 96, eExpo(seg(t, tSave - .02, tSave + .2)), { w: 800, ls: -.03, a: Z.ta === 'center' ? 'center' : 'left' });
-    Tm('your favorite brands.', Z.tx, Z.ty + (PORT ? 80 : LAND ? 90 : 64), PORT ? 64 : LAND ? 64 : 48, eExpo(seg(t, w(8, 1), w(8, 1) + .2)), { w: 300, a: Z.ta === 'center' ? 'center' : 'left' });
+    Tm('your favorite brands.', Z.tx, Z.ty + (PORT ? 80 : LAND ? 90 : 64), PORT ? 64 : LAND ? 64 : Math.min(48, fit('your favorite brands.', Z.tw * .96, { w: 300 })), eExpo(seg(t, w(8, 1), w(8, 1) + .2)), { w: 300, a: Z.ta === 'center' ? 'center' : 'left' });
     return;
   }
   if (t < tBuild - .05) {               // Explore new ones: the number
