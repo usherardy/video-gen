@@ -10,8 +10,13 @@ Sources: live decru.co (Playwright, 2x, captured 2026-11-29) and files already i
 ## Live captures (`site-live/`)
 desktop-fold.png (2880x1800), desktop-full.png, mobile-fold.png, mobile-full.png.
 
-## Logo (`logo/`)
-wordmark.png 1213x383 (Montserrat SemiBold DECRU), dmark.png 261x272, dcruw.png / full-logow.png / small-logow.png / favi-icon.png (2000x2000 RGBA).
+## Logo
+**Current identity (live decru.co, used in the film):** `logo/live/icon9.png` (the D-arrow mark, white on alpha;
+also `icon.png`, `apple-icon.png`, `opengraph.png` from the site) + "DECRU" set in Montserrat SemiBold caps.
+
+**Retired, not used (client instruction):** the serif "DeCru" files `logo/wordmark.png`, `logo/dcruw.png`.
+`logo/full-logow.png` and `logo/small-logow.png` are another brand (HOMGRWN). The app's feed recording is cropped below
+its header row (`prep_assets.py`) because that row still shows the old serif logo.
 
 ## Real app UI
 - `rec/feed.mp4`, `rec/mall.mp4`: DECRU's own screen recordings (home feed with brand swipes; Your Mall).
