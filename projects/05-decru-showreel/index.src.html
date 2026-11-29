@@ -114,7 +114,7 @@ const gray = on => { ctx.filter = on ? 'grayscale(1) contrast(1.05)' : 'none'; }
 
 // ---------- layout
 const Z = PORT ? { px: W / 2, py: H * .62, ph: H * .72, tx: W / 2, ty: H * .105, tw: W * .86, ta: 'center' }
-  : { px: W * (LAND ? .72 : .70), py: H / 2, ph: H * .86, tx: W * .07, ty: H * .30, tw: W * (LAND ? .46 : .42), ta: 'left' };
+  : { px: W * .72, py: H / 2, ph: H * (LAND ? .86 : .84), tx: W * .07, ty: H * .30, tw: W * (LAND ? .46 : .40), ta: 'left' };
 
 // ================= SCENES =================
 // S1 hook 0-3.0 : five words of kinetic type on ink
@@ -241,8 +241,8 @@ function sIntro(t) {
   if (t < pa) { Tm('Introducing', W / 2, H / 2 + 20, Math.min(W * .1, 120), eExpo(seg(t, 15.2, 15.45)), { w: 300, ls: .02, a: 'center', c: PAPER }); return; }
   // the new DECRU lockup slams in on ink, then lifts and shrinks as the app assembles
   const mv = eIO(seg(t, w(4, 0) - .42, w(4, 0) + .08));
-  const ly = lerp(H / 2, PORT ? H * .095 : H * .5, mv), lx = lerp(W / 2, LAND ? W * .27 : W / 2, mv);
-  const lw = W * (PORT ? .62 : LAND ? .32 : .5) * (LAND ? lerp(1, .8, mv) : lerp(1, .42, mv));
+  const ly = lerp(H / 2, PORT ? H * .095 : H * .5, mv), lx = lerp(W / 2, PORT ? W / 2 : W * (LAND ? .27 : .26), mv);
+  const lw = W * (PORT ? .62 : LAND ? .32 : .5) * (PORT ? lerp(1, .42, mv) : lerp(1, .8, mv));
   const [dx, dy] = shake(t, tHit, 18); ctx.save(); ctx.translate(dx, dy);
   lockup(lx, ly, lw, PAPER, seg(t, tHit - .04, tHit + .3), eExpo(seg(t, tHit + .1, tHit + .32))); ctx.restore();
   // UI assembling: six real slices of the app screen fly in and snap
@@ -275,14 +275,14 @@ function sDiscover(t) {
   const sx = ph.x + ph.w * .5, kf = [[w(5, 0) - .2, sx, ph.y + ph.h * .78], [w(5, 0) + .45, sx, ph.y + ph.h * .78], [w(5, 0) + .9, sx, ph.y + ph.h * .3], [w(5, 2) + .1, sx, ph.y + ph.h * .72], [w(5, 2) + .6, sx, ph.y + ph.h * .28], [w(5, 10), sx, ph.y + ph.h * .74], [w(5, 10) + .5, sx, ph.y + ph.h * .26], [w(5, 14), ph.x + ph.w * .9, ph.y + ph.h * .69]];
   const [cx, cy] = path(kf, t); cursor(cx, cy); ripple(cx, cy, t, w(5, 14) + .1);
   // words on the beat: taste / style / location
-  const sz = PORT ? 118 : 90, tx = Z.tx, ty = Z.ty;
+  const sz = PORT ? 118 : LAND ? 132 : 90, tx = Z.tx, ty = Z.ty;
   [['YOUR TASTE.', 10], ['YOUR STYLE.', 12], ['WHERE YOU ARE.', 14]].forEach(([s, i], k) => {
     const p = eExpo(seg(t, w(5, i) - .02, w(5, i) + .2)); if (p <= 0) return;
     const fs = Math.min(fit(s, Z.tw, { w: 800, ls: -.03 }), sz), act = t < w(5, [12, 14, 16][k] ) + .05 || k === 2;
-    Tm(s, tx, ty + k * (PORT ? 132 : 104), fs, p, { w: 800, ls: -.03, a: Z.ta === 'center' ? 'center' : 'left', c: k === 2 ? BURG : INK, al: 1 });
+    Tm(s, tx, ty + k * (PORT ? 132 : LAND ? 140 : 104), fs, p, { w: 800, ls: -.03, a: Z.ta === 'center' ? 'center' : 'left', c: k === 2 ? BURG : INK, al: 1 });
   });
   // storefront tiles from the app (Your Mall) fly in under "where you are"
-  const tiles = ['rec/tile_riran.jpg', 'rec/tile_simihaze.jpg', 'rec/tile_kahani.jpg'], tw0 = PORT ? W * .3 : W * .16;
+  const tiles = ['rec/tile_riran.jpg', 'rec/tile_simihaze.jpg', 'rec/tile_kahani.jpg'], tw0 = PORT ? W * .3 : W * (LAND ? .16 : .12);
   tiles.forEach((p, i) => { const ti = w(5, 14) + .15 + i * .18, u = eOut(seg(t, ti, ti + .4)); if (u <= 0) return;
     const im = img(p), th = tw0 * .76, x = PORT ? W * .06 + i * (tw0 + W * .03) : Z.tx + i * (tw0 + 16), y = PORT ? H * .86 : H * .7, dy = (1 - u) * 300;
     ctx.save(); ctx.translate(x, y + dy); cover(im, 0, 0, tw0, th, 1, .5, .5, 14); ctx.restore(); });
@@ -306,9 +306,9 @@ function sCapture(t) {
     const kp = [[.5, .22], [.38, .38], [.62, .38], [.5, .62], [.42, .86], [.58, .86]];
     kp.forEach(([fx, fy], i) => { const u = seg(t, tC - .25 + i * .04, tC + .15 + i * .04); if (u <= 0) return; ctx.fillStyle = PAPER; ctx.beginPath(); ctx.arc(bx + bw * fx, by + bh * fy, 9 * eBack(u), 0, 7); ctx.fill(); });
     const fl = 1 - seg(t, tC, tC + .1); if (fl > 0 && t >= tC) { ctx.fillStyle = `rgba(241,239,233,${fl})`; ctx.fillRect(0, 0, W, H); }
-    Tm('CAPTURE', Z.tx, PORT ? H * .1 : H * .14, PORT ? 118 : 90, eExpo(seg(t, tC - .05, tC + .2)), { w: 800, ls: -.02, c: PAPER, a: Z.ta === 'center' ? 'center' : 'left' });
+    Tm('CAPTURE', Z.tx, PORT ? H * .1 : H * .14, PORT ? 118 : LAND ? 120 : 90, eExpo(seg(t, tC - .05, tC + .2)), { w: 800, ls: -.02, c: PAPER, a: Z.ta === 'center' ? 'center' : 'left' });
     { const g = ctx.createLinearGradient(0, H * .72, 0, H); g.addColorStop(0, 'rgba(26,22,20,0)'); g.addColorStop(1, 'rgba(26,22,20,.82)'); ctx.fillStyle = g; ctx.fillRect(0, H * .72, W, H * .28); }
-    if (t < w(6, 3) + .6) Tm('Found something you love?', Z.tx, H * (PORT ? .93 : .92), PORT ? 64 : 50, eExpo(seg(t, w(6, 0), w(6, 0) + .25)), { w: 600, c: PAPER, a: Z.ta === 'center' ? 'center' : 'left' });
+    if (t < w(6, 3) + .6) Tm('Found something you love?', Z.tx, H * (PORT ? .93 : .92), PORT ? 64 : LAND ? 64 : 50, eExpo(seg(t, w(6, 0), w(6, 0) + .25)), { w: 600, c: PAPER, a: Z.ta === 'center' ? 'center' : 'left' });
     return;
   }
   // phase 2: the real discover screen, cursor taps search, results, heart
@@ -321,8 +321,9 @@ function sCapture(t) {
   // highlight the tapped result (the product tile the heart belongs to)
   if (t > tD + .35) { ctx.save(); ctx.strokeStyle = BURG; ctx.lineWidth = 6; rr(fx(.337), fy(.20), ph.w * .33, ph.h * .22, 8); ctx.stroke(); ctx.restore(); }
   cursor(cx, cy);
-  Tm('SEARCH', Z.tx, Z.ty, PORT ? 118 : 90, eExpo(seg(t, tS - .02, tS + .2)), { w: 800, ls: -.03, a: Z.ta === 'center' ? 'center' : 'left' });
-  Tm('DISCOVER', Z.tx, Z.ty + (PORT ? 120 : 92), PORT ? 118 : 90, eExpo(seg(t, tD - .02, tD + .2)), { w: 800, ls: -.03, c: BURG, a: Z.ta === 'center' ? 'center' : 'left' });
+  const dsz = PORT ? 118 : Math.min(LAND ? 140 : 90, fit('DISCOVER', Z.tw, { w: 800, ls: -.03 }));
+  Tm('SEARCH', Z.tx, Z.ty, dsz, eExpo(seg(t, tS - .02, tS + .2)), { w: 800, ls: -.03, a: Z.ta === 'center' ? 'center' : 'left' });
+  Tm('DISCOVER', Z.tx, Z.ty + (PORT ? 120 : dsz * 1.02), dsz, eExpo(seg(t, tD - .02, tD + .2)), { w: 800, ls: -.03, c: BURG, a: Z.ta === 'center' ? 'center' : 'left' });
 }
 cue(w(6, 0), 'whoosh', .6); cue(w(7, 1), 'shutter', 1); cue(w(7, 3) + .4, 'click', 1); cue(w(7, 6) + .35, 'click', 1);
 
@@ -337,8 +338,8 @@ function sMall(t) {
     const [cx, cy] = path(kf, t); ripple(fx, fy, t, tSave + .55, 70);
     if (t > tSave + .55) { ctx.fillStyle = BURG; ctx.beginPath(); ctx.arc(fx, fy, ph.w * .07, 0, 7); ctx.fill(); T('✓', fx, fy + ph.w * .028, ph.w * .08, { w: 800, c: PAPER, a: 'center' }); }
     cursor(cx, cy);
-    Tm('SAVE', Z.tx, Z.ty, PORT ? 110 : 96, eExpo(seg(t, tSave - .02, tSave + .2)), { w: 800, ls: -.03, a: Z.ta === 'center' ? 'center' : 'left' });
-    Tm('your favorite brands.', Z.tx, Z.ty + (PORT ? 80 : 64), PORT ? 64 : 48, eExpo(seg(t, w(8, 1), w(8, 1) + .2)), { w: 300, a: Z.ta === 'center' ? 'center' : 'left' });
+    Tm('SAVE', Z.tx, Z.ty, PORT ? 110 : LAND ? 140 : 96, eExpo(seg(t, tSave - .02, tSave + .2)), { w: 800, ls: -.03, a: Z.ta === 'center' ? 'center' : 'left' });
+    Tm('your favorite brands.', Z.tx, Z.ty + (PORT ? 80 : LAND ? 90 : 64), PORT ? 64 : LAND ? 64 : 48, eExpo(seg(t, w(8, 1), w(8, 1) + .2)), { w: 300, a: Z.ta === 'center' ? 'center' : 'left' });
     return;
   }
   if (t < tBuild - .05) {               // Explore new ones: the number
@@ -346,14 +347,14 @@ function sMall(t) {
     const u = eOut(seg(t, tExp, tBuild - .15)), n = Math.round(N28 * u);
     const sz = Math.min(fit('28', W * .8, { w: 800, ls: -.04 }), H * .5);
     Tm(String(n), W / 2, H * (PORT ? .44 : .55) + sz * .12, sz, eExpo(seg(t, tExp - .05, tExp + .15)), { w: 800, ls: -.04, c: PAPER, a: 'center' });
-    Tm('brands. Zero ad spend.', W / 2, H * (PORT ? .44 : .55) + sz * .12 + (PORT ? 90 : 80), PORT ? 58 : 44, eExpo(seg(t, tExp + .25, tExp + .45)), { w: 600, ls: .01, c: PAPER, a: 'center' });
+    Tm('brands. Zero ad spend.', W / 2, H * (PORT ? .44 : .55) + sz * .12 + (PORT ? 90 : 80), PORT ? 58 : LAND ? 52 : 44, eExpo(seg(t, tExp + .25, tExp + .45)), { w: 600, ls: .01, c: PAPER, a: 'center' });
     strip(t, H * (PORT ? .8 : .84), H * (PORT ? .1 : .13), 220, 0);
     return;
   }
   // Build your own personal fashion mall: the real Your Mall recording scrolls
   const tr = (t - (tBuild - .2)) * 2.0 * 60, ph = phone(Z.px, Z.py, Z.ph, (x, y, pw, h) => cover(mallFrame(tr), x, y, pw, h, 1, .5, .5));
   const sx = ph.x + ph.w * .5, [cx, cy] = path([[tBuild - .2, sx, ph.y + ph.h * .8], [tBuild + .4, sx, ph.y + ph.h * .25], [tBuild + 1.0, sx, ph.y + ph.h * .75], [tBuild + 1.6, sx, ph.y + ph.h * .3]], t); cursor(cx, cy);
-  Tm('YOUR MALL.', Z.tx, Z.ty, Math.min(fit('YOUR MALL.', Z.tw, { w: 800, ls: -.03 }), PORT ? 120 : 100), eExpo(seg(t, tBuild - .02, tBuild + .2)), { w: 800, ls: -.03, c: BURG, a: Z.ta === 'center' ? 'center' : 'left' });
+  Tm('YOUR MALL.', Z.tx, Z.ty, Math.min(fit('YOUR MALL.', Z.tw, { w: 800, ls: -.03 }), PORT ? 120 : LAND ? 140 : 100), eExpo(seg(t, tBuild - .02, tBuild + .2)), { w: 800, ls: -.03, c: BURG, a: Z.ta === 'center' ? 'center' : 'left' });
 }
 cue(w(8, 0) + .55, 'click', 1); cue(w(8, 4), 'impact', .8); for (let k = 0; k < 18; k++) cue(w(8, 4) + k * (w(8, 7) - .15 - w(8, 4)) / 18, 'tick', .5); cue(w(8, 7), 'whoosh', .7);
 
@@ -376,12 +377,13 @@ cue(we(9, 2), 'hit', 1.2); cue(w(9, 4), 'whoosh', .8);
 // S9 "We use technology for you, not against you." 39.6-42.7
 function sForYou(t) {
   ctx.fillStyle = INK; ctx.fillRect(0, 0, W, H);
-  const o = { w: 800, ls: -.03 }, a = w(10, 3), b = w(10, 5), sz = Math.min(fit('AGAINST', W * .86, o), H * .18), u = Math.min(fit('TECHNOLOGY', W * .9, o), H * .14);
-  const y0 = H * (PORT ? .16 : .2);
+  const o = { w: 800, ls: -.03 }, a = w(10, 3), b = w(10, 5); let sz = Math.min(fit('AGAINST', W * .86, o), H * .18); let u = Math.min(fit('TECHNOLOGY', W * .9, o), H * .14);
+  let y0 = H * .16, fsz = Math.min(fit('FOR YOU.', W * .86, o), H * .2);
+  if (!PORT) { const tot = u * .5 + u * 1.05 + sz * 4.85, k = Math.min(1, H * .84 / tot); u *= k; sz *= k; fsz *= k; y0 = (H - tot * k) / 2 + u * .5; }
   Tm('We use', W / 2, y0, u * .5, eExpo(seg(t, 39.6, 39.85)), { ...o, w: 300, a: 'center', c: PAPER, al: .7 });
   Tm('TECHNOLOGY', W / 2, y0 + u * 1.05, u, eExpo(seg(t, w(10, 2) - .03, w(10, 2) + .2)), { ...o, a: 'center', c: PAPER });
   const fy = y0 + u * 1.05 + sz * 1.25;
-  Tm('FOR YOU.', W / 2, fy, Math.min(fit('FOR YOU.', W * .86, o), H * .2), eExpo(seg(t, a - .03, a + .2)), { ...o, a: 'center', c: PAPER });
+  Tm('FOR YOU.', W / 2, fy, fsz, eExpo(seg(t, a - .03, a + .2)), { ...o, a: 'center', c: PAPER });
   const ny = fy + sz * 1.45;
   Tm('NOT', W / 2, ny, sz * .5, eExpo(seg(t, b - .02, b + .2)), { ...o, a: 'center', c: PAPER, al: .6 });
   Tm('AGAINST', W / 2, ny + sz * 1.0, sz, eExpo(seg(t, w(10, 6) - .02, w(10, 6) + .2)), { ...o, a: 'center', c: PAPER });
@@ -449,11 +451,11 @@ cue(w(13, 6), 'hit', .9); for (let k = 0; k < 10; k++) cue(w(14, 2) + k * .17, '
 // S12 lockup 55.6-60
 function sEnd(t) {
   ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
-  const tHit = w(15, 0), cy = H * (PORT ? .4 : .38), lwd = W * (PORT ? .7 : .36);
+  const tHit = w(15, 0), cy = H * (PORT ? .4 : .36), lwd = W * (PORT ? .7 : LAND ? .3 : .5);
   const [dx, dy] = shake(t, tHit, 18); ctx.save(); ctx.translate(dx, dy);
   const base = lockup(W / 2, cy, lwd, INK, seg(t, 55.62, 56.0), eExpo(seg(t, tHit - .02, tHit + .22))); ctx.restore();
   const lh = 0;
-  const ty = base + H * (PORT ? .085 : .13), ts = Math.min(W * (PORT ? .1 : .045), 108);
+  const ty = base + H * (PORT ? .085 : .13), ts = Math.min(W * (PORT ? .1 : LAND ? .04 : .075), 108);
   Tm('Fashion, found.', W / 2, ty, ts, eExpo(seg(t, w(16, 0), w(16, 0) + .22)), { w: 300, ls: .01, a: 'center' });
   Tm('Not fed.', W / 2, ty + ts * 1.3, ts, eExpo(seg(t, w(16, 2), w(16, 2) + .22)), { w: 300, ls: .01, a: 'center', c: BURG });
   Tm('decru.co', W / 2, ty + ts * 1.3 + H * (PORT ? .09 : .1), ts * .52, eExpo(seg(t, we(16, 3) + .1, we(16, 3) + .35)), { w: 600, ls: .22, a: 'center' });

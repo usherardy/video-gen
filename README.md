@@ -13,6 +13,7 @@ measured beat grid. The house rules for every project are in [`CLAUDE.md`](CLAUD
 | 02 | [**PromptItIn v2**](projects/02-promptitin/v2): "Your prompt is 40% there" | 20 s | 9:16 · 1:1 · 16:9 | [9:16](projects/02-promptitin/v2/videos/promptitin-v2-9x16.mp4) · [1:1](projects/02-promptitin/v2/videos/promptitin-v2-1x1.mp4) · [16:9](projects/02-promptitin/v2/videos/promptitin-v2-16x9.mp4) | [prompts](projects/02-promptitin/PROMPTS.md#v2-rebuilt-from-scratch) |
 | 03 | [**DECRU launch film**](projects/03-decru): white, minimal, "Fashion, found. Not fed." | 30 s | 16:9 · 9:16 | [16:9](projects/03-decru/videos/decru-16x9.mp4) · [9:16](projects/03-decru/videos/decru-9x16.mp4) | [prompts](projects/03-decru/PROMPTS.md) |
 | 04 | [**DECRU launch film V3**](projects/04-decru-launch): 11 scenes, real app recordings, cut to the voice | 69 s | 16:9 · 9:16 | in progress (rough cut) | [prompts](projects/04-decru-launch/PROMPTS.md) |
+| 05 | [**DECRU showreel**](projects/05-decru-showreel): "Everyone looks the same now", showreel-energy cut on a 120 BPM grid, new D-arrow identity | 60 s | 9:16 · 1:1 · 16:9 | [9:16](projects/05-decru-showreel/videos/decru-showreel-9x16.mp4) · [1:1](projects/05-decru-showreel/videos/decru-showreel-1x1.mp4) · [16:9](projects/05-decru-showreel/videos/decru-showreel-16x9.mp4) | [prompts](projects/05-decru-showreel/PROMPTS.md) |
 
 The `videos/` copies are light H.264 encodes, with voiceover, for watching and sharing. Full-quality CRF 16 masters
 are regenerated into each project's `out/`, which is git-ignored.
@@ -44,6 +45,12 @@ real Montserrat SemiBold wordmark, the site's halftone texture and hero lockup, 
 "Apple × luxury fashion house", real app footage only. The voice came first (Bernadette, chosen from three auditions;
 "Deh-kroo"), and every cut and line of type is timed to its words. The app scenes use DECRU's own screen recordings and
 decru.co's brand images; the ElevenLabs score is aligned so its groove enters on "DECRU".
+
+**05 DECRU showreel.** Prompt: the showreel brief (*"real screenshots… never redraw the product UI… hook in 5 words…
+three features with a cursor… 120 BPM synthesized in code… 9:16, 1:1 and 16:9 from the same timeline"*) plus the DECRU
+script. One ElevenLabs take (Melissa, punchy, "dee-cru") is placed sentence by sentence on the beat grid so all 150 words
+fit 60 s; the score and every click/whoosh are synthesized from the picture's own cue list. The client's new identity
+(the D-arrow mark + Montserrat "DECRU") replaces the retired serif logo, which is also cropped out of the app recording.
 
 Every prompt, verbatim, is in each project's `PROMPTS.md`. The studio setup prompts and four prompt patterns not yet
 produced are in the root [`PROMPTS.md`](PROMPTS.md).
@@ -88,7 +95,8 @@ video-gen/
     │   ├── v1/
     │   └── v2/
     ├── 03-decru/
-    └── 04-decru-launch/
+    ├── 04-decru-launch/
+    └── 05-decru-showreel/
 ```
 
 Each film folder has the same shape:
