@@ -1,0 +1,466 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>DECRU showreel</title>
+<style>
+html,body{margin:0;background:#1A1614;overflow:hidden}
+canvas{display:block}
+#play{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#1A1614;color:#F1EFE9;font:300 28px Montserrat,sans-serif;letter-spacing:.2em;cursor:pointer}
+</style></head><body>
+<canvas id="c"></canvas><div id="play" style="display:none">PLAY</div>
+<audio id="aud" preload="auto"></audio>
+<script>
+// Every frame is a pure function of t: window.seek(t) paints it. No transitions, timers or state between frames.
+const TL = /*TIMELINE_JSON*/null, ASSETS = /*ASSETS_JSON*/null;
+const Q = new URLSearchParams(location.search), FMT = Q.get('fmt') || '9x16', RENDER = Q.has('render');
+const [W, H] = FMT === '9x16' ? [1080, 1920] : FMT === '1x1' ? [1080, 1080] : [1920, 1080];
+const PORT = H > W * 1.2, LAND = W > H * 1.2;
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const ctx = cv.getContext('2d');
+const PAPER = '#F1EFE9', INK = '#1A1614', BURG = '#6B2028', GREY = '#E4E0D7';
+const DUR = TL.duration;
+
+// ---------- timing helpers
+const w = (l, i) => TL.words[l][i].t, we = (l, i) => TL.words[l][i].e;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, u) => a + (b - a) * u;
+const eOut = u => 1 - Math.pow(1 - u, 4), eExpo = u => u >= 1 ? 1 : 1 - Math.pow(2, -10 * u);
+const eIn = u => u * u * u, eIO = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+const eBack = u => { const c = 1.9; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const shake = (t, t0, amp = 16, dur = .28) => { const u = (t - t0) / dur; if (u < 0 || u > 1) return [0, 0]; const d = amp * (1 - u) * (1 - u); return [Math.sin(u * 47) * d, Math.cos(u * 53) * d]; };
+
+// ---------- sound cues (the film's own moments; audio/synth.py reads audio/cues.json)
+const CUES = [];
+const cue = (t, k, g = 1) => CUES.push({ t: +t.toFixed(3), k, g });
+
+// ---------- images: lazy, decoded, evicted (frames)
+const IM = new Map(), pending = [];
+function img(p) {
+  let e = IM.get(p);
+  if (!e) {
+    const im = new Image(); e = { im, ok: false, last: 0 }; IM.set(p, e); im.src = 'assets/' + p;
+    pending.push(im.decode().then(() => { e.ok = true; }, () => { e.ok = false; e.bad = true; }));
+  }
+  e.last = frameNo; return e.ok ? e.im : null;
+}
+let frameNo = 0;
+function evict() { const fr = [...IM.entries()].filter(([k]) => k.startsWith('rec/frames')); if (fr.length > 60) fr.sort((a, b) => a[1].last - b[1].last).slice(0, fr.length - 40).forEach(([k]) => IM.delete(k)); }
+const pad4 = n => String(n).padStart(4, '0');
+const feedFrame = i => img(`rec/frames/feed/${pad4(clamp(Math.floor(i), 0, ASSETS.feedFrames - 1) + 1)}.jpg`);
+const mallFrame = i => img(`rec/frames/mall/${pad4(clamp(Math.floor(i), 0, ASSETS.mallFrames - 1) + 1)}.jpg`);
+const BR = ASSETS.brands.map(f => 'brands/' + f), HOME = ASSETS.site.filter(f => f.startsWith('home_')).map(f => 'site/' + f), LOOK = ASSETS.lookbook.filter(f => f !== 'image1.jpg').map(f => 'lookbook/' + f);
+
+// ---------- drawing helpers
+function rr(x, y, w_, h_, r) { ctx.beginPath(); ctx.roundRect(x, y, w_, h_, r); }
+function cover(im, x, y, w_, h_, z = 1, ox = .5, oy = .5, r = 0) {
+  if (!im) { ctx.fillStyle = GREY; ctx.fillRect(x, y, w_, h_); return; }
+  ctx.save(); if (r) rr(x, y, w_, h_, r); else { ctx.beginPath(); ctx.rect(x, y, w_, h_); } ctx.clip();
+  const s = Math.max(w_ / im.width, h_ / im.height) * z, dw = im.width * s, dh = im.height * s;
+  ctx.drawImage(im, x + (w_ - dw) * ox, y + (h_ - dh) * oy, dw, dh); ctx.restore();
+}
+function T(s, x, y, size, o = {}) {
+  ctx.save(); ctx.font = `${o.w || 300} ${size}px Montserrat, sans-serif`; ctx.letterSpacing = ((o.ls || 0) * size) + 'px';
+  ctx.fillStyle = o.c || INK; ctx.textAlign = o.a || 'left'; ctx.textBaseline = 'alphabetic'; if (o.al != null) ctx.globalAlpha = o.al;
+  if (o.stroke) { ctx.lineWidth = o.stroke; ctx.strokeStyle = o.c || INK; ctx.strokeText(s, x, y); } else ctx.fillText(s, x, y); ctx.restore();
+}
+function TW(s, size, o = {}) { ctx.save(); ctx.font = `${o.w || 300} ${size}px Montserrat, sans-serif`; ctx.letterSpacing = ((o.ls || 0) * size) + 'px'; const m = ctx.measureText(s).width; ctx.restore(); return m; }
+function fit(s, maxW, o = {}) { return maxW / TW(s, 100, o) * 100; }
+// text that rises out of a mask (no fade): p 0..1
+function Tm(s, x, y, size, p, o = {}) {
+  if (p <= 0) return; const wd = TW(s, size, o) + size * .2, ax = o.a === 'center' ? x - wd / 2 : o.a === 'right' ? x - wd : x;
+  ctx.save(); ctx.beginPath(); ctx.rect(ax - size * .1, y - size * .98, wd + size * .2, size * 1.25); ctx.clip();
+  T(s, x, y + (1 - p) * size * 1.15, size, o); ctx.restore();
+}
+function cursor(x, y, k = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(1.55 * k, 1.55 * k); ctx.beginPath();
+  ctx.moveTo(0, 0); ctx.lineTo(0, 24); ctx.lineTo(6, 18.5); ctx.lineTo(10.5, 28.5); ctx.lineTo(14.5, 26.7); ctx.lineTo(10, 17); ctx.lineTo(18, 17); ctx.closePath();
+  ctx.fillStyle = INK; ctx.strokeStyle = PAPER; ctx.lineWidth = 2.2; ctx.lineJoin = 'round'; ctx.stroke(); ctx.fill(); ctx.restore();
+}
+function ripple(x, y, t, t0, r = 70) { const u = (t - t0) / .45; if (u < 0 || u > 1) return; ctx.save(); ctx.globalAlpha = 1 - u; ctx.strokeStyle = INK; ctx.lineWidth = 5 * (1 - u) + 1; ctx.beginPath(); ctx.arc(x, y, r * eOut(u), 0, 7); ctx.stroke(); ctx.restore(); }
+// cursor path through keyframes [t, x, y]
+function path(kf, t) {
+  if (t <= kf[0][0]) return [kf[0][1], kf[0][2]]; for (let i = 1; i < kf.length; i++) if (t <= kf[i][0]) { const a = kf[i - 1], b = kf[i], u = eIO(seg(t, a[0], b[0])); return [lerp(a[1], b[1], u), lerp(a[2], b[2], u)]; }
+  const l = kf[kf.length - 1]; return [l[1], l[2]];
+}
+function phone(cx, cy, h, fn, tilt = 0) {
+  const pw = h * .497, r = pw * .115, x = cx - pw / 2, y = cy - h / 2;
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(tilt); ctx.translate(-cx, -cy);
+  ctx.fillStyle = INK; rr(x - 9, y - 9, pw + 18, h + 18, r + 9); ctx.fill();
+  ctx.save(); rr(x, y, pw, h, r); ctx.clip(); ctx.fillStyle = '#000'; ctx.fillRect(x, y, pw, h); fn(x, y, pw, h); ctx.restore(); ctx.restore();
+  return { x, y, w: pw, h };
+}
+const gray = on => { ctx.filter = on ? 'grayscale(1) contrast(1.05)' : 'none'; };
+
+// ---------- layout
+const Z = PORT ? { px: W / 2, py: H * .62, ph: H * .72, tx: W / 2, ty: H * .105, tw: W * .86, ta: 'center' }
+  : { px: W * (LAND ? .72 : .70), py: H / 2, ph: H * .86, tx: W * .07, ty: H * .30, tw: W * (LAND ? .46 : .42), ta: 'left' };
+
+// ================= SCENES =================
+// S1 hook 0-3.0 : five words of kinetic type on ink
+function sHook(t) {
+  ctx.fillStyle = INK; ctx.fillRect(0, 0, W, H);
+  const rows = [['EVERYONE', 0], ['LOOKS', .5], ['THE SAME', 1], ['NOW.', 2.25]];
+  const mw = W * (PORT ? .9 : LAND ? .6 : .88), o = { w: 800, ls: -.03 };
+  const sz = rows.map(r => Math.min(fit(r[0], mw, o), H * (PORT ? .2 : .19)));
+  const lh = sz.map(s => s * .98), tot = lh.reduce((a, b) => a + b, 0); let y = (H - tot) / 2 + (PORT ? 0 : 0);
+  const [sx, sy] = [0, 0];
+  let sameRect = null;
+  rows.forEach((r, i) => {
+    y += lh[i]; const base = y - lh[i] * .12;
+    if (i === 2) {                                         // THE (t=1.0) then SAME (t=1.5), same line
+      const wThe = TW('THE ', sz[i], o), wAll = TW(r[0], sz[i], o), x0 = W / 2 - wAll / 2;
+      const [dx, dy] = shake(t, 1.5, 22);
+      Tm('THE', x0, base, sz[i], eExpo(seg(t, 1.0, 1.2)), { ...o, c: PAPER });
+      const p = eExpo(seg(t, 1.5, 1.7)); if (p > 0) {
+        const bw = TW('SAME', sz[i], o) + sz[i] * .26, bx = x0 + wThe - sz[i] * .12, by = base - sz[i] * .86, bh = sz[i] * 1.02;
+        ctx.save(); ctx.translate(dx, dy); ctx.fillStyle = PAPER; ctx.fillRect(bx, by, bw * p, bh); ctx.restore();
+        ctx.save(); ctx.beginPath(); ctx.rect(bx, by, bw * p, bh); ctx.clip(); T('SAME', x0 + wThe + sz[i] * .01, base, sz[i], { ...o, c: INK }); ctx.restore();
+        sameRect = [bx, by, bw, bh];
+      }
+    } else {
+      const [dx, dy] = shake(t, r[1], 18);
+      ctx.save(); ctx.translate(dx, dy); Tm(r[0], W / 2, base, sz[i], eExpo(seg(t, r[1], r[1] + .2)), { ...o, a: 'center', c: PAPER }); ctx.restore();
+    }
+  });
+  // the SAME block swallows the screen (match cut into the ad feed)
+  const e = eIn(seg(t, 2.62, 3.0)); if (e > 0 && sameRect) { const [bx, by, bw, bh] = sameRect; ctx.fillStyle = PAPER; ctx.fillRect(lerp(bx, 0, e), lerp(by, 0, e), lerp(bw, W, e), lerp(bh, H, e)); }
+}
+[0, .5, 1, 1.5, 2.25].forEach((b, i) => cue(b, 'hit', i === 3 ? 1.2 : 1)); cue(2.62, 'whoosh', .8);
+
+// S2 the feed 3.0-10.4 : endless, sponsored, repeated -> discovering struck, following
+const AD = ['site/home_hazan.webp', 'site/pick_bag.webp', 'site/home_nomcore.webp'];
+function scrollY(t, a, b) { // closed-form integral of a velocity ramp: base 520 px/s + 2900 during a..b, then settling to 0 by stop time
+  const base = 520 * t, A = Math.max(0, t - a), d = b - a;
+  const ramp = t < a ? 0 : t < b ? d * (Math.pow((t - a) / d, 3) - Math.pow((t - a) / d, 4) / 2) : d * .5 + (t - b);
+  return base + 2900 * ramp;
+}
+function adFeed(t, scroll, o = {}) {
+  const n = PORT ? 2 : LAND ? 5 : 3, gap = 26, cw = (W - gap * (n + 1)) / n, ch = cw * 1.38, rowH = ch + 120 + gap;
+  ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
+  const fall = o.fall || (() => ({ dy: 0 }));
+  for (let c = 0; c < n; c++) {
+    const sp = [1, .8, 1.15, .9, 1.05][c % 5], off = (scroll * sp + c * 210) % rowH, x = gap + c * (cw + gap);
+    for (let k = -1; k * rowH - off < H + rowH; k++) {
+      const y = k * rowH - off + 0, id = Math.abs(k + c * 2), im = img(AD[id % 3]);
+      const f = fall(c, k, id); if (f.hide) continue;
+      ctx.save(); ctx.translate(x + cw / 2, y + (ch + 120) / 2 + f.dy); ctx.rotate(f.rot || 0); ctx.translate(-cw / 2, -(ch + 120) / 2);
+      gray(o.gray); ctx.fillStyle = '#fff'; rr(0, 0, cw, ch + 120, 14); ctx.fill(); cover(im, 0, 0, cw, ch, 1, .5, .4, 14); gray(false);
+      T('SPONSORED', 20, ch + 36, 20, { w: 600, ls: .16, c: INK, al: .55 });
+      ctx.fillStyle = GREY; ctx.fillRect(20, ch + 54, cw * .62, 14); ctx.fillRect(20, ch + 80, cw * .38, 14);
+      ctx.restore();
+    }
+  }
+}
+function sFeed(t) {
+  const a = w(1, 3), b = we(1, 4), stopA = w(1, 11), stopB = w(1, 12) + .15;
+  let sc = scrollY(Math.min(t, stopA), a, b);
+  if (t > stopA) { const u = seg(t, stopA, stopB); sc += (scrollY(stopA + .01, a, b) - scrollY(stopA, a, b)) * 100 * (u - u * u / 2) * (stopB - stopA); }   // decelerate to a halt
+  adFeed(t, sc, { gray: t > w(1, 10) });
+  // SPONSORED stamp
+  const s0 = w(1, 5), p = eBack(seg(t, s0, s0 + .22));
+  if (t > s0 && t < w(1, 8) - .05) {
+    ctx.save(); ctx.translate(W / 2, H * (PORT ? .42 : .5)); ctx.rotate(-.12); ctx.scale(lerp(1.5, 1, p), lerp(1.5, 1, p));
+    const sz = Math.min(fit('SPONSORED', W * .8, { w: 800, ls: -.02 }), 200), ww = TW('SPONSORED', sz, { w: 800, ls: -.02 });
+    ctx.fillStyle = INK; ctx.fillRect(-ww / 2 - 40, -sz * .8, ww + 80, sz * 1.2); T('SPONSORED', 0, 0, sz, { w: 800, ls: -.02, c: PAPER, a: 'center' }); ctx.restore();
+  }
+  // AGAIN. AGAIN. AGAIN. echo on "repetitive recommendations"
+  const r0 = w(1, 8);
+  if (t > r0 && t < w(1, 10) + .1) {
+    const sz = Math.min(fit('AGAIN.', W * .86, { w: 800, ls: -.03 }), 300), cy0 = H * (PORT ? .45 : .5);
+    ctx.fillStyle = PAPER; ctx.fillRect(0, cy0 - sz * 1.2, W, sz * 2.6);
+    [0, 1, 2].forEach(i => { const ti = r0 + i * .2, p2 = eExpo(seg(t, ti, ti + .12)); if (p2 > 0) Tm('AGAIN.', W / 2, cy0 + (i - 1) * sz * .98 + sz * .3, sz, p2, { w: 800, ls: -.03, a: 'center', c: i === 2 ? INK : INK, stroke: i < 2 ? 3 : 0 }); });
+  }
+  // discovering struck, following
+  if (t > w(1, 11) - .1) {
+    const sz = Math.min(fit('DISCOVERING', W * .9, { w: 800, ls: -.03 }), 230), y0 = H * (PORT ? .45 : .5);
+    ctx.fillStyle = PAPER; ctx.fillRect(0, y0 - sz * 1.45, W, sz * 2.9);
+    const k = t > w(1, 14) - .05;
+    if (!k) { Tm('DISCOVERING', W / 2, y0 + sz * .3, sz, eExpo(seg(t, w(1, 11) - .1, w(1, 11) + .12)), { w: 800, ls: -.03, a: 'center' });
+      const sk = eOut(seg(t, w(1, 11) + .05, w(1, 11) + .3)), ww = TW('DISCOVERING', sz, { w: 800, ls: -.03 }); ctx.fillStyle = BURG; ctx.fillRect(W / 2 - ww / 2 - 20, y0 - sz * .05, (ww + 40) * sk, sz * .14); }
+    else { const fs = Math.min(fit('FOLLOWING.', W * .9, { w: 800, ls: -.03 }), 230); Tm('FOLLOWING.', W / 2, y0 + fs * .3, fs, eExpo(seg(t, w(1, 14) - .05, w(1, 14) + .2)), { w: 800, ls: -.03, a: 'center', c: BURG });
+      T('DISCOVERING', W / 2, y0 - fs * .78, fs * .36, { w: 300, ls: .1, a: 'center', c: INK, al: .45 }); }
+  }
+}
+cue(3.0, 'whoosh', .7); cue(4.1, 'riser', .7); cue(w(1, 5), 'hit', 1); [0, .2, .4].forEach(d => cue(w(1, 8) + d, 'hit', .7)); cue(w(1, 11), 'hit', 1); cue(w(1, 14), 'hit', 1.1);
+
+// S3 "More personal. More expressive. More you." 10.4-15.2 : three panels, wipes on the words
+const P3 = ['lookbook/mossdoom.jpg', 'lookbook/lea.jpg'];
+function sMore(t) {
+  ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
+  const sz0 = Math.min(fit('should be', W * .8, { w: 300, ls: -.03 }), H * .12);
+  if (t < w(2, 5)) { const lx = W * (PORT ? .08 : .1), y0 = H * (PORT ? .38 : .36);
+    Tm('We believe', lx, y0, sz0, eExpo(seg(t, w(2, 0) - .02, w(2, 0) + .2)), { w: 300, ls: -.03 });
+    Tm('fashion', lx, y0 + sz0 * 1.55, sz0 * 1.7, eExpo(seg(t, w(2, 2) - .02, w(2, 2) + .2)), { w: 800, ls: -.04 });
+    Tm('should be', lx, y0 + sz0 * 2.65, sz0, eExpo(seg(t, w(2, 3) - .02, w(2, 3) + .2)), { w: 300, ls: -.03 }); }
+  const panel = (i, tA, tB, im, word, col, bg) => {
+    const p = eExpo(seg(t, tA, tA + .3)); if (p <= 0 || t >= tB) return;
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W * p, H); ctx.clip();
+    if (bg) { ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H); } else cover(img(im), 0, 0, W, H, 1.08 - .08 * seg(t, tA, tB), .5, .35);
+    if (!bg) { ctx.fillStyle = 'rgba(26,22,20,.22)'; ctx.fillRect(0, 0, W, H); }
+    const sz = Math.min(fit(word[1], W * .86, { w: 300, ls: -.03 }), H * .26), by = H * (PORT ? .86 : .88);
+    Tm(word[0], W * .07, by - sz * 1.0, sz * .5, eExpo(seg(t, tA + .05, tA + .3)), { w: 600, ls: .12, c: col });
+    Tm(word[1], W * .07, by, sz, eExpo(seg(t, tA + .08, tA + .38)), { w: 300, ls: -.03, c: col }); ctx.restore();
+  };
+  panel(0, w(2, 5), w(2, 7), P3[0], ['MORE', 'personal.'], PAPER);
+  panel(1, w(2, 7), w(2, 9), P3[1], ['MORE', 'expressive.'], PAPER);
+  // MORE YOU: paper, huge burgundy "you." with a real look cut into the counter
+  const p = eExpo(seg(t, w(2, 9), w(2, 9) + .3)); if (p > 0) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W * p, H); ctx.clip(); ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
+    const sz = Math.min(fit('you.', W * .84, { w: 300, ls: -.04 }), H * .42);
+    Tm('MORE', W * .08, H * .36, Math.min(W * .08, 120), eExpo(seg(t, w(2, 9) + .05, w(2, 9) + .3)), { w: 600, ls: .14 });
+    Tm('you.', W * .06, H * (PORT ? .36 : .5) + sz * .68, sz, eExpo(seg(t, w(2, 10) - .02, w(2, 10) + .3)), { w: 300, ls: -.04, c: BURG });
+    ctx.restore(); }
+}
+cue(10.4, 'whoosh', .6); [5, 7, 9].forEach(i => cue(w(2, i), 'hit', .9));
+
+// S4 "Introducing DECRU." 15.2-19.3 : wordmark slam, then the real feed assembles from slices of the recording
+const FEED0 = 'rec/frames/feed/0001.jpg';
+function sIntro(t) {
+  const tHit = w(3, 1), pa = tHit - .02;
+  ctx.fillStyle = INK; ctx.fillRect(0, 0, W, H);
+  if (t < pa) { Tm('Introducing', W / 2, H / 2 + 20, Math.min(W * .1, 120), eExpo(seg(t, w(3, 0) - .05, w(3, 0) + .25)), { w: 300, ls: .02, a: 'center', c: PAPER }); return; }
+  // the app's own logo (white) slams in on ink
+  const wm = img('logo/wordmark.png'), u = eBack(seg(t, tHit, tHit + .32));
+  const lw = W * (PORT ? .78 : .46) * lerp(1.18, 1, u), lh = wm ? lw * wm.height / wm.width : 0;
+  const mv = eIO(seg(t, w(4, 0) - .42, w(4, 0) + .08));               // logo moves up before the phone's slices arrive
+  const ly = lerp(H / 2, PORT ? H * .1 : H * .5, mv), lx = lerp(W / 2, LAND ? W * .27 : W / 2, mv), ks = LAND ? lerp(1, .8, mv) : lerp(1, .55, mv);
+  if (wm) ctx.drawImage(wm, lx - lw * ks / 2, ly - lh * ks / 2, lw * ks, lh * ks);
+  // UI assembling: six real slices of the app screen fly in and snap
+  if (t > w(4, 0) - .1) {
+    const bands = [[0, 150], [150, 470], [470, 800], [800, 960], [960, 1075], [1075, 1164]], fr = img(FEED0);
+    const ph = Z.ph * (PORT ? 1.1 : 1), pw = ph * .497, x0 = Z.px - pw / 2, y0 = Z.py - ph / 2 + (PORT ? H * .06 : 0), sc = ph / 1164;
+    ctx.save(); const rad = pw * .115; rr(x0, y0, pw, ph, rad); ctx.clip();
+    bands.forEach(([a, b], i) => {
+      const ti = w(4, 0) + i * .13, p = eOut(seg(t, ti, ti + .34)), dir = i % 2 ? 1 : -1;
+      if (p <= 0) return; ctx.save(); ctx.beginPath(); ctx.rect(x0, y0 + a * sc, pw, (b - a) * sc); ctx.clip();
+      ctx.translate(dir * (1 - p) * pw * 1.2, (i === 5 ? (1 - p) * 200 : 0)); if (fr) ctx.drawImage(fr, 0, a, 576, b - a, x0, y0 + a * sc, pw, (b - a) * sc); ctx.restore();
+    });
+    ctx.restore();
+  }
+}
+cue(w(3, 1), 'impact', 1); [0, 1, 2, 3, 4, 5].forEach(i => cue(w(4, 0) + i * .13 + .2, 'tick', .7));
+
+// ---- feature moments (phone + real recordings)
+function strip(t, y, h, speed, off) {      // brand marquee made of the site's real brand images
+  const cw = h * .72, n = BR.length; ctx.save(); ctx.beginPath(); ctx.rect(0, y, W, h); ctx.clip();
+  for (let k = 0; k < n + 3; k++) { const x = ((k * (cw + 14) - t * speed + off) % (n * (cw + 14))) - cw; cover(img(BR[k % n]), x, y, cw, h, 1, .5, .3, 10); } ctx.restore();
+}
+// S5 "Discover fashion brands..." 19.3-25.3 : the real feed plays, cursor swipes; taste / style / location
+function sDiscover(t) {
+  ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
+  const tr = t - (w(5, 0) - .1);
+  if (PORT) { strip(t, H * .035, H * .075, 160, 0); strip(t, H * .93, H * .06, -140, 400); }
+  const ph = phone(Z.px, Z.py, Z.ph, (x, y, pw, ph_) => cover(feedFrame(tr * 60), x, y, pw, ph_, 1, .5, .5));
+  // cursor: a real swipe-up on the screen, repeated with the recording's own swipes
+  const sx = ph.x + ph.w * .5, kf = [[w(5, 0) - .2, sx, ph.y + ph.h * .78], [w(5, 0) + .45, sx, ph.y + ph.h * .78], [w(5, 0) + .9, sx, ph.y + ph.h * .3], [w(5, 2) + .1, sx, ph.y + ph.h * .72], [w(5, 2) + .6, sx, ph.y + ph.h * .28], [w(5, 10), sx, ph.y + ph.h * .74], [w(5, 10) + .5, sx, ph.y + ph.h * .26], [w(5, 14), ph.x + ph.w * .9, ph.y + ph.h * .69]];
+  const [cx, cy] = path(kf, t); cursor(cx, cy); ripple(cx, cy, t, w(5, 14) + .1);
+  // words on the beat: taste / style / location
+  const sz = PORT ? 118 : 90, tx = Z.tx, ty = Z.ty;
+  [['YOUR TASTE.', 10], ['YOUR STYLE.', 12], ['WHERE YOU ARE.', 14]].forEach(([s, i], k) => {
+    const p = eExpo(seg(t, w(5, i) - .02, w(5, i) + .2)); if (p <= 0) return;
+    const fs = Math.min(fit(s, Z.tw, { w: 800, ls: -.03 }), sz * 1.3), act = t < w(5, [12, 14, 16][k] ) + .05 || k === 2;
+    Tm(s, tx, ty + k * fs * 1.1, fs, p, { w: 800, ls: -.03, a: Z.ta === 'center' ? 'center' : 'left', c: k === 2 ? BURG : INK, al: 1 });
+  });
+  // storefront tiles from the app (Your Mall) fly in under "where you are"
+  const tiles = ['rec/tile_riran.jpg', 'rec/tile_simihaze.jpg', 'rec/tile_kahani.jpg'], tw0 = PORT ? W * .3 : W * .16;
+  tiles.forEach((p, i) => { const ti = w(5, 14) + .15 + i * .18, u = eOut(seg(t, ti, ti + .4)); if (u <= 0) return;
+    const im = img(p), th = tw0 * .76, x = PORT ? W * .06 + i * (tw0 + W * .03) : Z.tx + i * (tw0 + 16), y = PORT ? H * .86 : H * .7, dy = (1 - u) * 300;
+    ctx.save(); ctx.translate(x, y + dy); cover(im, 0, 0, tw0, th, 1, .5, .5, 14); ctx.restore(); });
+}
+[10, 12, 14].forEach(i => cue(w(5, i), 'hit', .8)); [0, 2, 10].forEach(i => cue(w(5, i) + .45, 'whoosh', .4)); cue(w(5, 14) + .1, 'click', 1);
+
+// S6 "Found something you love?  Simply capture it, search it..." 25.3-30.8
+function sCapture(t) {
+  ctx.fillStyle = INK; ctx.fillRect(0, 0, W, H);
+  const tC = w(7, 1), tS = w(7, 3), tD = w(7, 6);
+  const photo = 'lookbook/image1.jpg';
+  // phase 1: the look, a viewfinder locks on (capture it)
+  if (t < tS - .05) {
+    const z = 1.02 + .05 * seg(t, 25.3, tC);
+    cover(img('lookbook/aremindia.jpg'), 0, 0, W, H, z, .5, .3);
+    const bw = W * (PORT ? .66 : .34), bh = bw * 1.3, bx = W / 2 - bw / 2 + (LAND ? W * .0 : 0), by = H * .5 - bh / 2, p = eOut(seg(t, w(6, 0), w(6, 0) + .5)), L = 60 * (2 - p);
+    const x0 = bx - (1 - p) * 120, y0 = by - (1 - p) * 120, x1 = bx + bw + (1 - p) * 120, y1 = by + bh + (1 - p) * 120;
+    ctx.strokeStyle = PAPER; ctx.lineWidth = 6; ctx.lineCap = 'square'; ctx.beginPath();
+    [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]].forEach(([x, y, sx, sy]) => { ctx.moveTo(x + sx * L, y); ctx.lineTo(x, y); ctx.lineTo(x, y + sy * L); }); ctx.stroke();
+    // keypoints the vision model reads (jacket, wide leg...)
+    const kp = [[.5, .22], [.38, .38], [.62, .38], [.5, .62], [.42, .86], [.58, .86]];
+    kp.forEach(([fx, fy], i) => { const u = seg(t, tC - .25 + i * .04, tC + .15 + i * .04); if (u <= 0) return; ctx.fillStyle = PAPER; ctx.beginPath(); ctx.arc(bx + bw * fx, by + bh * fy, 9 * eBack(u), 0, 7); ctx.fill(); });
+    const fl = 1 - seg(t, tC, tC + .1); if (fl > 0 && t >= tC) { ctx.fillStyle = `rgba(241,239,233,${fl})`; ctx.fillRect(0, 0, W, H); }
+    Tm('CAPTURE', Z.tx, PORT ? H * .1 : H * .14, PORT ? 86 : 70, eExpo(seg(t, tC - .05, tC + .2)), { w: 800, ls: -.02, c: PAPER, a: Z.ta === 'center' ? 'center' : 'left' });
+    { const g = ctx.createLinearGradient(0, H * .72, 0, H); g.addColorStop(0, 'rgba(26,22,20,0)'); g.addColorStop(1, 'rgba(26,22,20,.82)'); ctx.fillStyle = g; ctx.fillRect(0, H * .72, W, H * .28); }
+    if (t < w(6, 3) + .6) Tm('Found something you love?', Z.tx, H * (PORT ? .93 : .92), PORT ? 64 : 50, eExpo(seg(t, w(6, 0), w(6, 0) + .25)), { w: 600, c: PAPER, a: Z.ta === 'center' ? 'center' : 'left' });
+    return;
+  }
+  // phase 2: the real discover screen, cursor taps search, results, heart
+  ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
+  const ui = img('site/mock_discover.webp');
+  const slide = eOut(seg(t, tS - .05, tS + .35)), ph = phone(Z.px, Z.py + (1 - slide) * H * .5, Z.ph, (x, y, pw, h) => cover(ui, x, y, pw, h, 1, .5, 0));
+  const fx = f => ph.x + ph.w * f, fy = f => ph.y + ph.h * f;
+  const kf = [[tS - .1, fx(.8), fy(.6)], [tS + .35, fx(.5), fy(.107)], [tD - .1, fx(.5), fy(.107)], [tD + .35, fx(.6), fy(.23)], [we(7, 12), fx(.6), fy(.23)]];
+  const [cx, cy] = path(kf, t); ripple(fx(.5), fy(.107), t, tS + .4, 60); ripple(fx(.6), fy(.23), t, tD + .4, 50);
+  // highlight the tapped result (the product tile the heart belongs to)
+  if (t > tD + .35) { ctx.save(); ctx.strokeStyle = BURG; ctx.lineWidth = 6; rr(fx(.337), fy(.20), ph.w * .33, ph.h * .22, 8); ctx.stroke(); ctx.restore(); }
+  cursor(cx, cy);
+  Tm('SEARCH', Z.tx, Z.ty, PORT ? 118 : 90, eExpo(seg(t, tS - .02, tS + .2)), { w: 800, ls: -.03, a: Z.ta === 'center' ? 'center' : 'left' });
+  Tm('DISCOVER', Z.tx, Z.ty + (PORT ? 120 : 92), PORT ? 118 : 90, eExpo(seg(t, tD - .02, tD + .2)), { w: 800, ls: -.03, c: BURG, a: Z.ta === 'center' ? 'center' : 'left' });
+}
+cue(w(6, 0), 'whoosh', .6); cue(w(7, 1), 'shutter', 1); cue(w(7, 3) + .4, 'click', 1); cue(w(7, 6) + .35, 'click', 1);
+
+// S7 "Save... Explore... Build your personal fashion mall" 30.8-35.8 : follow tap, the number, the mall
+const N28 = 28;
+function sMall(t) {
+  ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
+  const tSave = w(8, 0), tExp = w(8, 4), tBuild = w(8, 7);
+  if (t < tExp - .05) {                 // Save your favorite brands: real feed frame, cursor taps Follow
+    const fr = feedFrame(100), ph = phone(Z.px, Z.py, Z.ph, (x, y, pw, h) => cover(fr, x, y, pw, h));
+    const fx = ph.x + ph.w * .905, fy = ph.y + ph.h * .689, kf = [[tSave - .1, ph.x + ph.w * .6, ph.y + ph.h * .9], [tSave + .5, fx, fy]];
+    const [cx, cy] = path(kf, t); ripple(fx, fy, t, tSave + .55, 70);
+    if (t > tSave + .55) { ctx.fillStyle = BURG; ctx.beginPath(); ctx.arc(fx, fy, ph.w * .07, 0, 7); ctx.fill(); T('✓', fx, fy + ph.w * .028, ph.w * .08, { w: 800, c: PAPER, a: 'center' }); }
+    cursor(cx, cy);
+    Tm('SAVE', Z.tx, Z.ty, PORT ? 110 : 96, eExpo(seg(t, tSave - .02, tSave + .2)), { w: 800, ls: -.03, a: Z.ta === 'center' ? 'center' : 'left' });
+    Tm('your favorite brands.', Z.tx, Z.ty + (PORT ? 70 : 60), PORT ? 52 : 44, eExpo(seg(t, w(8, 1), w(8, 1) + .2)), { w: 300, a: Z.ta === 'center' ? 'center' : 'left' });
+    return;
+  }
+  if (t < tBuild - .05) {               // Explore new ones: the number
+    ctx.fillStyle = INK; ctx.fillRect(0, 0, W, H);
+    const u = eOut(seg(t, tExp, tBuild - .15)), n = Math.round(N28 * u);
+    const sz = Math.min(fit('28', W * .8, { w: 800, ls: -.04 }), H * .5);
+    Tm(String(n), W / 2, H * (PORT ? .44 : .55) + sz * .12, sz, eExpo(seg(t, tExp - .05, tExp + .15)), { w: 800, ls: -.04, c: PAPER, a: 'center' });
+    Tm('independent brands. 0 ad spend.', W / 2, H * (PORT ? .44 : .55) + sz * .12 + (PORT ? 90 : 80), PORT ? 44 : 40, eExpo(seg(t, tExp + .25, tExp + .45)), { w: 300, ls: .02, c: PAPER, a: 'center' });
+    strip(t, H * (PORT ? .8 : .84), H * (PORT ? .1 : .13), 220, 0);
+    return;
+  }
+  // Build your own personal fashion mall: the real Your Mall recording scrolls
+  const tr = (t - (tBuild - .2)) * 2.0 * 60, ph = phone(Z.px, Z.py, Z.ph, (x, y, pw, h) => cover(mallFrame(tr), x, y, pw, h, 1, .5, .5));
+  const sx = ph.x + ph.w * .5, [cx, cy] = path([[tBuild - .2, sx, ph.y + ph.h * .8], [tBuild + .4, sx, ph.y + ph.h * .25], [tBuild + 1.0, sx, ph.y + ph.h * .75], [tBuild + 1.6, sx, ph.y + ph.h * .3]], t); cursor(cx, cy);
+  Tm('YOUR MALL.', Z.tx, Z.ty, Math.min(fit('YOUR MALL.', Z.tw, { w: 800, ls: -.03 }), PORT ? 120 : 100), eExpo(seg(t, tBuild - .02, tBuild + .2)), { w: 800, ls: -.03, c: BURG, a: Z.ta === 'center' ? 'center' : 'left' });
+}
+cue(w(8, 0) + .55, 'click', 1); cue(w(8, 4), 'impact', .8); for (let k = 0; k < 18; k++) cue(w(8, 4) + k * (w(8, 7) - .15 - w(8, 4)) / 18, 'tick', .5); cue(w(8, 7), 'whoosh', .7);
+
+// S8 "No endless scrolling. No advertising deciding what you should wear." 35.8-39.6
+function sNoAds(t) {
+  const a = w(9, 0), stop = we(9, 2), fallT = w(9, 4);
+  const sc = scrollY(Math.min(t, stop), a - 1, a + .3) + 0;
+  const fall = (c, k, id) => { if (t < fallT) return { dy: 0 }; const d = fallT + ((c * 3 + Math.abs(k)) % 5) * .12, u = t - d; if (u < 0) return { dy: 0 }; return { dy: u * u * 2600, rot: (c % 2 ? 1 : -1) * u * .6, hide: false }; };
+  adFeed(t, sc, { fall });
+  if (t > stop) { /* frozen */ }
+  // five distinct brands remain after the ads drop away
+  const p = eOut(seg(t, fallT + .9, fallT + 1.5));
+  if (p > 0) { ctx.fillStyle = PAPER; ctx.fillRect(0, H * (1 - p) * 0, W, H); const n = 5, g = 22, cw = (W - g * (n + 1)) / n, ch = cw * 1.5; for (let i = 0; i < n; i++) { const ti = fallT + .9 + i * .1, u = eOut(seg(t, ti, ti + .4)); cover(img(BR[(i * 5 + 3) % BR.length]), g + i * (cw + g), lerp(H, (H - ch) / 2, u), cw, ch, 1, .5, .3, 10); } }
+  ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H * (PORT ? .22 : .25));
+  Tm('No endless scrolling.', W / 2, H * (PORT ? .16 : .17), Math.min(fit('No endless scrolling.', W * .9, { w: 600, ls: -.03 }), 100), eExpo(seg(t, a, a + .2)), { w: 600, ls: -.03, a: 'center' });
+  if (t > w(9, 3)) { ctx.save(); const by = H * (PORT ? .82 : .84), s2 = Math.min(fit('No advertising deciding', W * .86, { w: 300, ls: -.02 }), 64); ctx.fillStyle = PAPER; ctx.fillRect(0, by - s2 * 1.1, W, s2 * 2.8); Tm('No advertising deciding', W / 2, by, s2, eExpo(seg(t, w(9, 3), w(9, 3) + .2)), { w: 300, ls: -.02, a: 'center' }); Tm('what you should wear.', W / 2, by + s2 * 1.2, s2, eExpo(seg(t, w(9, 6), w(9, 6) + .2)), { w: 300, ls: -.02, a: 'center' }); ctx.restore(); }
+}
+cue(we(9, 2), 'hit', 1.2); cue(w(9, 4), 'whoosh', .8);
+
+// S9 "We use technology for you, not against you." 39.6-42.7
+function sForYou(t) {
+  ctx.fillStyle = INK; ctx.fillRect(0, 0, W, H);
+  const o = { w: 800, ls: -.03 }, a = w(10, 3), b = w(10, 5), sz = Math.min(fit('AGAINST', W * .86, o), H * .18), u = Math.min(fit('TECHNOLOGY', W * .9, o), H * .14);
+  const y0 = H * (PORT ? .16 : .2);
+  Tm('We use', W / 2, y0, u * .5, eExpo(seg(t, w(10, 0) - .02, w(10, 0) + .2)), { ...o, w: 300, a: 'center', c: PAPER, al: .7 });
+  Tm('TECHNOLOGY', W / 2, y0 + u * 1.05, u, eExpo(seg(t, w(10, 2) - .03, w(10, 2) + .2)), { ...o, a: 'center', c: PAPER });
+  const fy = y0 + u * 1.05 + sz * 1.25;
+  Tm('FOR YOU.', W / 2, fy, Math.min(fit('FOR YOU.', W * .86, o), H * .2), eExpo(seg(t, a - .03, a + .2)), { ...o, a: 'center', c: PAPER });
+  const ny = fy + sz * 1.45;
+  Tm('NOT', W / 2, ny, sz * .5, eExpo(seg(t, b - .02, b + .2)), { ...o, a: 'center', c: PAPER, al: .6 });
+  Tm('AGAINST', W / 2, ny + sz * 1.0, sz, eExpo(seg(t, w(10, 6) - .02, w(10, 6) + .2)), { ...o, a: 'center', c: PAPER });
+  const k = eOut(seg(t, w(10, 7) - .05, w(10, 7) + .25)), ww = TW('AGAINST', sz, o);
+  ctx.fillStyle = BURG; ctx.fillRect(W / 2 - ww / 2 - 16, ny + sz * .5, (ww + 32) * k, sz * .13);
+  Tm('YOU.', W / 2, ny + sz * 2.15, sz * .9, eExpo(seg(t, w(10, 7), w(10, 7) + .25)), { ...o, a: 'center', c: PAPER });
+}
+cue(w(10, 2), 'hit', 1);
+cue(w(10, 3), 'hit', 1); cue(w(10, 5), 'hit', .8); cue(w(10, 6), 'hit', 1); cue(w(10, 7), 'impact', .8);
+
+// S10 "Intelligence that understands your taste, without putting it in a box. Just intelligent discovery, driven by your intent." 42.7-49.8
+function sIntel(t) {
+  ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
+  const tBox = w(11, 8), tOpen = w(12, 1), t0 = 42.7, cols = PORT ? 3 : LAND ? 6 : 4, g = 16, cw = (W - g * (cols + 1)) / cols, ch = cw * 1.42, per = ch + g;
+  const sp = [70, 130, 95, 150, 80, 120], off = [0, 310, 120, 470, 220, 60];
+  const sett = eIO(seg(t, tOpen, tOpen + .9));
+  for (let c = 0; c < cols; c++) {
+    const free = off[c] + (Math.min(t, tOpen) - t0) * sp[c], fin = Math.round(free / per) * per, O = lerp(free, fin, sett);
+    for (let k = -1; k * per - (O % per) < H; k++) { const idx = Math.floor(O / per) + k, y = k * per - (O % per) + g; cover(img(LOOK[((idx % 40 + 40) * 7 + c * 5) % LOOK.length]), g + c * (cw + g), y, cw, ch, 1, .5, .3, 10); }
+  }
+  // the box: draws round the middle, then opens outward
+  const bw = W * (PORT ? .74 : .4), bh = H * (PORT ? .42 : .6), bx = W / 2 - bw / 2, by = H * (PORT ? .46 : .5) - bh / 2, pb = eOut(seg(t, tBox, tBox + .45)), po = eExpo(seg(t, tOpen, tOpen + .5));
+  if (pb > 0 && po < 1) {
+    ctx.save(); ctx.strokeStyle = INK; ctx.lineWidth = 12; ctx.lineCap = 'square';
+    const sides = [[bx, by, bx + bw, by], [bx + bw, by, bx + bw, by + bh], [bx + bw, by + bh, bx, by + bh], [bx, by + bh, bx, by]], total = pb * 4;
+    sides.forEach((q, i) => { const u = clamp(total - i); if (u <= 0) return; const ox = (i === 1 ? po * W : i === 3 ? -po * W : 0), oy = (i === 0 ? -po * H : i === 2 ? po * H : 0);
+      ctx.beginPath(); ctx.moveTo(q[0] + ox, q[1] + oy); ctx.lineTo(lerp(q[0], q[2], u) + ox, lerp(q[1], q[3], u) + oy); ctx.stroke(); });
+    ctx.restore(); }
+  // captions on paper plates (always legible)
+  const plate = (s, y, sz, o, p) => { if (p <= 0) return; const ww = TW(s, sz, o) + sz * .9, x = W / 2 - ww / 2; ctx.save(); ctx.beginPath(); ctx.rect(x, y - sz * 1.0, ww, sz * 1.45); ctx.clip(); ctx.fillStyle = PAPER; ctx.fillRect(x, y - sz * 1.0, ww, sz * 1.45); T(s, W / 2, y + (1 - p) * sz * 1.5, sz, { ...o, a: 'center' }); ctx.restore(); };
+  const o1 = { w: 800, ls: -.03 }, s1 = Math.min(fit('YOUR TASTE.', W * .8, o1), 110);
+  if (t < tOpen) plate('YOUR TASTE.', H * (PORT ? .1 : .14), s1, o1, eExpo(seg(t, w(11, 3), w(11, 3) + .22)));
+  if (t > w(11, 5) && t < tOpen) plate('NOT IN A BOX.', H * (PORT ? .92 : .9), Math.min(fit('NOT IN A BOX.', W * .8, o1), 110), o1, eExpo(seg(t, w(11, 5), w(11, 5) + .22)));
+  const o2 = { w: 800, ls: -.03, c: PAPER }, s2 = Math.min(fit('YOUR INTENT.', W * .88, o2), H * .14);
+  if (t > w(12, 2)) { plate('INTELLIGENT', H * (PORT ? .1 : .14), s1, o1, eExpo(seg(t, w(12, 1), w(12, 1) + .22)));
+    const p = eExpo(seg(t, w(12, 5), w(12, 5) + .25)); if (p > 0) { ctx.fillStyle = INK; ctx.fillRect(0, H * (PORT ? .8 : .78), W, H); Tm('YOUR INTENT.', W / 2, H * (PORT ? .9 : .92), s2, p, { ...o2, a: 'center' }); } }
+}
+cue(w(11, 8), 'hit', 1); cue(w(12, 1), 'whoosh', 1); cue(w(12, 5), 'impact', .8);
+
+// S11 "Because fashion isn't about finding what everyone else is wearing. It's about discovering what makes you, you." 49.8-55.6
+function sYou(t) {
+  ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
+  const tSame = w(13, 6), tBack = w(14, 2), tYou = w(14, 6);
+  const cols = PORT ? 3 : LAND ? 6 : 4, rows = PORT ? 5 : 2, g = 14, cw = (W - g * (cols + 1)) / cols, ch = (H - g * (rows + 1)) / rows;
+  const N = cols * rows, order = Array.from({ length: N }, (_, i) => i); const r = rng(5); order.sort(() => r() - .5);
+  const clones = Math.min(N, 1 + Math.floor(seg(t, tSame - .2, tSame + 1.2) * (N - 1) * 1.2)), clone = 'site/home_hazan.webp';
+  for (let i = 0; i < N; i++) {
+    const c = i % cols, rw = Math.floor(i / cols), x = g + c * (cw + g), y = g + rw * (ch + g), k = order.indexOf(i);
+    if (t < tSame - .35 ) { if (k > 0) continue; }
+    const shown = k < clones || k === 0, back = tBack + k * .17, isNew = t > back, p = eOut(seg(t, back, back + .3));
+    if (!shown) continue;
+    const grow = k === 0 ? 1 - eIO(seg(t, tSame - .3, tSame + .15)) : 0;        // the first look starts full-screen, then multiplies
+    gray(!isNew); cover(img(isNew ? LOOK[(i * 2 + 4) % LOOK.length] : clone), lerp(x, 0, grow), lerp(y, 0, grow), lerp(cw, W, grow), lerp(ch, H, grow), 1, .5, .3); gray(false);
+    if (isNew && p < 1) { ctx.fillStyle = PAPER; ctx.fillRect(x, y, cw, ch * (1 - p)); }
+  }
+  Tm('everyone else', Z.tx, H * (PORT ? .08 : .12), PORT ? 54 : 46, eExpo(seg(t, w(13, 6), w(13, 6) + .2)), { w: 600, ls: .06, a: Z.ta === 'center' ? 'center' : 'left', c: INK });
+  const u = eIO(seg(t, tYou - .1, tYou + .45));
+  if (u > 0) { const k0 = order.indexOf(Math.floor(N / 2)); const c = Math.floor(N / 2) % cols, rw = Math.floor(N / 2 / cols), x = g + c * (cw + g), y = g + rw * (ch + g);
+    ctx.save(); const X = lerp(x, 0, u), Y = lerp(y, 0, u), Wd = lerp(cw, W, u), Hd = lerp(ch, H, u); cover(img(LOOK[(Math.floor(N / 2) * 2 + 4) % LOOK.length]), X, Y, Wd, Hd, 1, .5, .3); ctx.fillStyle = 'rgba(26,22,20,.25)'; ctx.fillRect(X, Y, Wd, Hd);
+    const sz = Math.min(fit('you.', W * .8, { w: 300, ls: -.04 }), H * .4); Tm('you.', W * .08, H * (PORT ? .8 : .85), sz, eExpo(seg(t, tYou + .2, tYou + .5)), { w: 300, ls: -.04, c: PAPER }); ctx.restore(); }
+}
+cue(w(13, 6), 'hit', .9); for (let k = 0; k < 10; k++) cue(w(14, 2) + k * .17, 'click', .5); cue(w(14, 6), 'impact', 1);
+
+// S12 lockup 55.6-60
+function sEnd(t) {
+  ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
+  const tHit = w(15, 0), u = eBack(seg(t, tHit, tHit + .35)), wmo = { w: 600, ls: -.055 };
+  const wsz = Math.min(fit('DECRU', W * (PORT ? .84 : .5), wmo), H * .3) * lerp(1.15, 1, u), lh = wsz * .72, cy = H * (PORT ? .43 : .42);
+  if (t >= tHit) { const [dx, dy] = shake(t, tHit, 20); ctx.save(); ctx.translate(dx, dy); T('DECRU', W / 2, cy + lh / 2, wsz, { ...wmo, a: 'center' }); ctx.restore(); }
+  const ty = cy + lh / 2 + H * (PORT ? .07 : .1), ts = Math.min(W * (PORT ? .075 : .036), 74);
+  Tm('Fashion, found.', W / 2, ty, ts, eExpo(seg(t, w(16, 0), w(16, 0) + .22)), { w: 300, ls: .01, a: 'center' });
+  Tm('Not fed.', W / 2, ty + ts * 1.3, ts, eExpo(seg(t, w(16, 2), w(16, 2) + .22)), { w: 300, ls: .01, a: 'center', c: BURG });
+  Tm('decru.co', W / 2, ty + ts * 1.3 + H * (PORT ? .09 : .1), ts * .52, eExpo(seg(t, we(16, 3) + .1, we(16, 3) + .35)), { w: 600, ls: .22, a: 'center' });
+}
+cue(w(15, 0), 'impact', 1.2); cue(w(16, 0), 'hit', .7); cue(w(16, 2), 'hit', .8);
+
+// ---------- scene table (cuts on the beat grid)
+const SCENES = [[0, 3.0, sHook], [3.0, 10.35, sFeed], [10.35, 15.2, sMore], [15.2, 19.3, sIntro], [19.3, 25.3, sDiscover], [25.3, 30.8, sCapture],
+  [30.8, 35.8, sMall], [35.8, 39.6, sNoAds], [39.6, 42.7, sForYou], [42.7, 49.8, sIntel], [49.8, 55.6, sYou], [55.6, 1e9, sEnd]];
+function draw(t) {
+  frameNo++; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.globalAlpha = 1;
+  const s = SCENES.find(([a, b]) => t >= a && t < b) || SCENES[SCENES.length - 1]; s[2](t);
+}
+window.SAFE = () => [W * .1, H * .06, W * .9, H * .94];
+window.cues = () => CUES.sort((a, b) => a.t - b.t);
+window.seek = async t => {
+  for (let pass = 0; pass < 6; pass++) { pending.length = 0; draw(t); if (!pending.length) break; await Promise.all(pending); }
+  evict();
+};
+window.ready = (async () => {
+  const f = new FontFace('Montserrat', 'url(assets/fonts/Montserrat.woff2)', { weight: '100 900' }); await f.load(); document.fonts.add(f);
+  ['logo/wordmark.png', 'site/mock_discover.webp', 'site/mock_feed.webp', ...AD, ...BR.slice(0, 28), 'lookbook/image1.jpg', 'lookbook/aremindia.jpg', 'rec/tile_riran.jpg', 'rec/tile_simihaze.jpg', 'rec/tile_kahani.jpg', FEED0, 'rec/frames/feed/0100.jpg'].forEach(img);
+  await Promise.all(pending); pending.length = 0; await window.seek(0);
+})();
+
+// ---------- live preview (no render flag): plays with sound
+if (!RENDER) {
+  const aud = document.getElementById('aud'); aud.src = 'audio/mix.mp3'; const pl = document.getElementById('play'); pl.style.display = 'flex';
+  let t0 = 0, run = false;
+  const loop = async () => { if (!run) return; const t = (performance.now() - t0) / 1000; await window.seek(Math.min(t, DUR)); if (t < DUR) requestAnimationFrame(loop); };
+  pl.onclick = async () => { await window.ready; pl.style.display = 'none'; try { aud.currentTime = 0; await aud.play(); } catch (e) {} t0 = performance.now(); run = true; loop(); };
+}
+</script></body></html>

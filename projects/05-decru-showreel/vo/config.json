@@ -1,0 +1,111 @@
+{
+ "take": "vo/take_fast.mp3",
+ "music": "audio/score_raw.wav",
+ "beats": "beats.json",
+ "out": "mix",
+ "voice": "Melissa (56AXTUrP5111zTiNzpK0), eleven_v4, punchy take; name spoken from \"Dee-cru\"",
+ "phrases": [
+  [
+   0.037,
+   2.663,
+   0.5,
+   "Fashion was never meant to look the same on everyone."
+  ],
+  [
+   2.93,
+   10.08,
+   6.5,
+   "Yet somewhere between endless scrolling, sponsored posts, and repetitive recommendations, we stopped discovering and started following."
+  ],
+  [
+   10.464,
+   14.74,
+   21.5,
+   "We believe fashion should be more personal, more expressive, more you."
+  ],
+  [
+   15.105,
+   16.507,
+   30.5,
+   "Introducing D-crew,"
+  ],
+  [
+   16.678,
+   18.585,
+   34.0,
+   "a new way to experience fashion."
+  ],
+  [
+   18.833,
+   24.507,
+   38.5,
+   "Discover fashion brands from around the world curated around your taste, your style, and where you are."
+  ],
+  [
+   24.833,
+   25.847,
+   50.5,
+   "Found something you love?"
+  ],
+  [
+   26.057,
+   30.099,
+   53.0,
+   "Simply capture it, search it, and discover pieces that speak to your style."
+  ],
+  [
+   30.367,
+   35.109,
+   61.5,
+   "Save your favorite brands. Explore new ones. Build your own personal fashion mall."
+  ],
+  [
+   35.435,
+   39.012,
+   71.5,
+   "No endless scrolling, no advertising deciding what you should wear."
+  ],
+  [
+   39.28,
+   41.905,
+   79.5,
+   "We use technology for you, not against you."
+  ],
+  [
+   42.134,
+   45.575,
+   85.5,
+   "Intelligence that understands your taste without putting it in a box."
+  ],
+  [
+   45.804,
+   48.837,
+   93.0,
+   "Just intelligent discovery driven by your intent."
+  ],
+  [
+   48.969,
+   52.022,
+   99.5,
+   "Because fashion isn't about finding what everyone else is wearing."
+  ],
+  [
+   52.212,
+   54.701,
+   106.0,
+   "It's about discovering what makes you, you."
+  ],
+  [
+   54.969,
+   55.497,
+   111.5,
+   "D-crew,"
+  ],
+  [
+   55.843,
+   57.944,
+   113.0,
+   "fashion found, not fed."
+  ]
+ ]
+}
