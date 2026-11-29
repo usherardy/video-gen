@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DECRU manifesto</title>
+<script src="../04-decru-launch/assets/vendor/gsap.min.js"></script>
+<style>
+@font-face{font-family:Mont;font-weight:100 900;src:url(../04-decru-launch/assets/Montserrat.woff2) format("woff2")}
+:root{--ink:#1A1614;--paper:#F1EFE9;--paper2:#EBE8E3;--wine:#6B2028;--rule:rgba(26,22,20,.16)}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#vp{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000}
+#stage{position:relative;overflow:hidden;flex:none;transform-origin:center center;color:var(--ink);font-family:Mont,system-ui,sans-serif;
+  background:radial-gradient(ellipse 75% 70% at 50% 46%,#F5F3EF 0%,var(--paper) 58%,#E9E5DF 100%)}
+#stage *{box-sizing:border-box}
+.scene{position:absolute;inset:0;overflow:hidden}
+.abs,.ph,.scr,.t,.lab,.card,.chip,.feed,.cam,.phone,.dots,.box,.rule{position:absolute;left:0;top:0}
+.ph{overflow:hidden;background:#DCD8D2}
+.ph img,.scr img,.card img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
+.scr{overflow:hidden;background:#111;border-radius:28px;box-shadow:0 40px 90px rgba(26,22,20,.20),0 10px 26px rgba(26,22,20,.10)}
+.t{white-space:nowrap;color:var(--ink);line-height:1.08}
+.light{font-weight:300;letter-spacing:-0.022em}
+.logo{font-weight:600;letter-spacing:-0.055em;line-height:.82}
+.t em{font-style:normal;color:var(--wine)}
+.ln{display:block}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .24em;margin-bottom:-.24em}
+.w+.w{margin-left:.22em}
+.w>span{display:inline-block;will-change:transform}
+.lab{font-weight:500;letter-spacing:.35em;text-transform:uppercase;white-space:nowrap;color:var(--ink)}
+.card{overflow:hidden;border-radius:16px;background:#D9D5CF}
+.card .nm{position:absolute;left:0;right:0;bottom:0;padding:0 0 18px 18px;color:#fff;font-weight:500;letter-spacing:.3em;text-transform:uppercase;white-space:nowrap;
+  background:linear-gradient(180deg,rgba(26,22,20,0),rgba(26,22,20,.42));padding-top:60px}
+.fcard{position:absolute;left:0;top:0;border-radius:14px;background:#FBFAF8;overflow:hidden;box-shadow:0 1px 0 rgba(26,22,20,.05)}
+.fcard .im{position:absolute;left:10px;top:10px;right:10px;border-radius:9px;background:#fff;overflow:hidden}
+.fcard .im img{width:100%;height:100%;object-fit:contain;display:block}
+.fcard .im img.cover{object-fit:cover}
+.fcard .bar{position:absolute;left:14px;height:9px;border-radius:5px;background:#E2DED8}
+.fcard .sp{position:absolute;left:20px;top:20px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.94);color:rgba(26,22,20,.66);
+  font-weight:500;font-size:15px;letter-spacing:.02em;box-shadow:0 1px 4px rgba(26,22,20,.08)}
+.chip{background:var(--ink);color:var(--paper);font-weight:500;letter-spacing:.3em;text-transform:uppercase;white-space:nowrap;padding:9px 14px 9px 16px;border-radius:2px}
+.phone{border:9px solid #141210;border-radius:62px;background:#141210;overflow:hidden;box-shadow:0 60px 120px rgba(26,22,20,.26),0 18px 40px rgba(26,22,20,.14)}
+.phone .notch{position:absolute;left:50%;top:14px;width:30%;height:30px;border-radius:15px;background:#141210;transform:translateX(-50%);z-index:2}
+.dots{background-image:radial-gradient(rgba(26,22,20,.16) 1.4px,transparent 0);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,transparent 72%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,transparent 72%)}
+.rule{background:var(--ink)}
+.bk{position:absolute;width:46px;height:46px;border:0 solid var(--ink)}
+.kp{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--wine);box-shadow:0 0 0 2px #fff}
+svg.ov{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+#grain{position:absolute;inset:0;opacity:.03;pointer-events:none;mix-blend-mode:multiply}
+#black{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+#play{position:fixed;inset:0;margin:auto;width:220px;height:68px;border-radius:34px;border:1px solid rgba(26,22,20,.25);background:rgba(241,239,233,.94);
+  color:#1A1614;font:500 15px/1 Mont,system-ui,sans-serif;letter-spacing:.35em;text-transform:uppercase;cursor:pointer;z-index:10}
+#play:hover{background:#1A1614;color:#F1EFE9}
+.render #play{display:none}
+</style>
+</head>
+<body>
+<div id="vp"><div id="stage"></div></div>
+<button id="play" type="button">▶ Play</button>
+<script>
+/* DECRU manifesto (16:9, 20.6 s, 128 bpm). Type-led; no voiceover. One paused GSAP master timeline; window.seek(t) paints frame t (and waits for the app-recording frame).
+   Every app frame is a real screen recording or a real decru.co asset. Every scene starts on a bar line of the score (timeline.json).
+   Shared brand assets live in ../04-decru-launch/assets. The wordmark is always capital DECRU. */
+const TL = {"duration":20.625,"fps":60,"bpm":128,"beat":0.46875,"bar":1.875,"bars":[0,1.875,3.75,5.625,7.5,9.375,11.25,13.125,15,16.875,18.75],"copy":[{"bar":1,"beat":0,"t":0,"text":"Your feed"},{"bar":2,"beat":0,"t":1.875,"text":"is an ad."},{"bar":3,"beat":0,"t":3.75,"text":"Your taste"},{"bar":3,"beat":2,"t":4.6875,"text":"isn't."},{"bar":4,"beat":0,"t":5.625,"text":"DECRU"},{"bar":4,"beat":2,"t":6.5625,"text":"Start finding."},{"bar":5,"beat":1,"t":7.96875,"text":"Independent brands."},{"bar":6,"beat":1,"t":9.84375,"text":"From Lagos to New York."},{"bar":7,"beat":0.5,"t":11.48438,"text":"Snap a look."},{"bar":8,"beat":0.5,"t":13.35938,"text":"Find the piece."},{"bar":9,"beat":1,"t":15.46875,"text":"Save what you love."},{"bar":10,"beat":0,"t":16.875,"text":"Ranked by your taste."},{"bar":10,"beat":2,"t":17.8125,"text":"Never by ad spend."},{"bar":11,"beat":0,"t":18.75,"text":"DECRU"},{"bar":11,"beat":2,"t":19.6875,"text":"Fashion, found. Not fed."},{"bar":11,"beat":3,"t":20.15625,"text":"decru.co"}]};
+const Q = new URLSearchParams(location.search), RENDER = Q.has('render');
+if (RENDER) document.documentElement.classList.add('render');
+const stage = document.getElementById('stage');
+const W = 1920, H = 1080;
+let tl, built = false, recs = [], grainCtx, grainTiles = [], stageRefs = [];
+const FR = { mall: 288, feed: 261 };            // frames in assets/rec/frames/<name> (60 fps)
+const SCR = { w: 576, h: 1164 };                // the feed recording, cropped
+const FEED_C = .075;                           // top 7.5% of the feed recording is cut away: it holds the app's own logo and cart
+const fh = w => Math.round(w * SCR.h / SCR.w * (1 - FEED_C));   // screen height that keeps the recording's true proportions
+const A = '../04-decru-launch/assets/';
+const BR = s => `${A}brands/${s}.webp`;
+const BRAND = { hoff: 'HOFF', horton: 'Horton', bhavyaramesh: 'Bhavya Ramesh', maygelcoronel: 'Maygel Coronel', songmont: 'Songmont', kallmeyer: 'Kallmeyer', 'la-fuori': 'Là Fuori',
+  kajalnyc: 'Kajal NYC', 'grover-red': 'Grover Red', maisoneli: 'Maison Eli', 'tann-ed': 'Tann-ed', activeist: 'Activeist', kwameadusei: 'Kwame Adusei' };
+const JACKET = BR('kwameadusei');                // decru.co's own vision-model example photo
+const PROD = ['pick_sage-satin-dress.webp', 'pick_two-tone-mules.webp', 'pick_bag.webp'].map(f => A + 'site/' + f);
+
+/* ---------- helpers ---------- */
+let CUES = [];
+const sfx = (kind, t, gain = 1) => CUES.push({ kind, t: +t.toFixed(3), gain });   // tick | shutter | swish | thud
+const NUM = new Set(['opacity', 'zIndex', 'fontWeight', 'lineHeight', 'flex']);
+function css(e, o) { for (const k in o) e.style[k] = (typeof o[k] === 'number' && !NUM.has(k)) ? o[k] + 'px' : o[k]; return e; }
+function mk(cls, parent, o = {}, tag = 'div') { const e = document.createElement(tag); if (cls) e.className = cls; css(e, o); (parent || stage).appendChild(e); return e; }
+function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const Ln = i => TL.lines[i - 1];
+const Wd = (i, w, n = 0) => { const m = Ln(i).words.filter(x => x.w === w.toLowerCase()); if (!m[n]) throw new Error(`word "${w}" not in line ${i}`); return m[n].t0; };
+
+function scene(id, a, b) { const s = mk('scene', stage); s.id = id; gsap.set(s, { autoAlpha: a <= 0 ? 1 : 0 }); if (a > 0) tl.set(s, { autoAlpha: 1 }, a); tl.set(s, { autoAlpha: 0 }, b); return s; }
+function photo(parent, src, x, y, w, h, o = {}) {
+  const box = mk('ph', parent, { left: x, top: y, width: w, height: h, borderRadius: o.r || 0 });
+  const im = mk('', box, {}, 'img'); im.src = src; im.decoding = 'sync'; if (o.pos) im.style.objectPosition = o.pos;
+  return { box, im };
+}
+function kb(im, t0, dur, a = {}, b = {}) {   // slow push on every still (never linear)
+  const A0 = { scale: a.s ?? 1.03, xPercent: a.x ?? 0, yPercent: a.y ?? 0 }; gsap.set(im, A0);
+  tl.fromTo(im, A0, { scale: b.s ?? 1.10, xPercent: b.x ?? 0, yPercent: b.y ?? 0, duration: dur, ease: 'sine.inOut', immediateRender: false }, t0);
+}
+function wipeIn(box, t, from = 'bottom', d = .95) {
+  const c = { bottom: 'inset(100% 0% 0% 0%)', top: 'inset(0% 0% 100% 0%)', left: 'inset(0% 100% 0% 0%)', right: 'inset(0% 0% 0% 100%)' }[from];
+  tl.fromTo(box, { clipPath: c, y: from === 'bottom' ? 40 : from === 'top' ? -40 : 0, x: from === 'left' ? -40 : from === 'right' ? 40 : 0 },
+    { clipPath: 'inset(0% 0% 0% 0%)', y: 0, x: 0, duration: d, ease: 'power3.out' }, t);
+}
+function txt(parent, str, x, y, size, o = {}) {
+  const e = mk('t ' + (o.cls || 'light'), parent, { left: x, top: y, fontSize: size });
+  e.dataset.safe = 1;
+  if (o.align === 'center') { e.style.textAlign = 'center'; gsap.set(e, { xPercent: -50 }); }
+  if (o.lh) e.style.lineHeight = o.lh;
+  str.split('\n').forEach(line => { const ln = mk('ln', e);
+    line.split(' ').forEach(w => { const wr = mk('w', ln, {}, 'span'), s = mk('', wr, {}, 'span'); s.innerHTML = w.replace(/\*(.+?)\*/g, '<em>$1</em>'); }); });
+  gsap.set(e.querySelectorAll('.w>span'), { yPercent: o.from ?? 105, opacity: o.from != null ? 1 : 0 });
+  return e;
+}
+function rise(e, t, o = {}) { tl.to(e.querySelectorAll('.w>span'), { yPercent: 0, opacity: 1, duration: o.d || .9, ease: o.ease || 'power3.out', stagger: o.st ?? .07 }, t); }
+function sink(e, t, o = {}) { tl.to(e.querySelectorAll('.w>span'), { yPercent: -80, opacity: 0, duration: o.d || .38, ease: 'power2.in', stagger: o.st ?? .03 }, t); }
+function lab(parent, str, x, y, size, o = {}) { const e = mk('lab', parent, { left: x, top: y, fontSize: size }); e.textContent = str; e.dataset.safe = 1;
+  if (o.align === 'center') gsap.set(e, { xPercent: -50 }); return e; }
+function pop(els, t, o = {}) {
+  tl.fromTo(els, { opacity: 0, y: o.y ?? 26, scale: o.s ?? .97 }, { opacity: 1, y: 0, scale: 1, duration: o.d || .7, ease: 'power3.out', stagger: o.st ?? .08 }, t);
+}
+function card(parent, slug, x, y, w, h, o = {}) {
+  const c = mk('card', parent, { left: x, top: y, width: w, height: h });
+  const im = mk('', c, {}, 'img'); im.src = BR(slug);
+  const nm = mk('nm', c, { fontSize: o.fs || 13 }); nm.textContent = BRAND[slug] || slug; if (o.fs) nm.style.paddingLeft = Math.round(o.fs * 1.3) + 'px';
+  c.im = im; return c;
+}
+function rec(parent, name, x, y, w, h, segs, o = {}) {
+  const box = mk('scr', parent, { left: x, top: y, width: w, height: h, borderRadius: o.r ?? 30 });
+  const im = mk('', box, {}, 'img'); im.decoding = 'sync';
+  if (o.cropTop) css(im, { height: 'auto', top: `-${(o.cropTop / (1 - o.cropTop) * 100).toFixed(3)}%` });
+  const r = { im, name, segs, scene: parent.closest('.scene'), i: 0 }; recs.push(r); return { box, im };
+}
+function recTime(segs, t) { let r = segs[0][2]; for (const [a, b, r0, r1] of segs) { if (t < a) return r; if (t <= b) return r0 + (r1 - r0) * (t - a) / Math.max(1e-6, b - a); r = r1; } return r; }
+function updateRecs(t) {
+  const ps = [];
+  for (const r of recs) {
+    if (r.scene && getComputedStyle(r.scene).visibility === 'hidden') continue;
+    const i = Math.min(FR[r.name], Math.max(1, Math.round(recTime(r.segs, t) * 60) + 1));
+    if (r.i !== i) { r.i = i; r.im.src = `assets/rec/frames/${r.name}/${String(i).padStart(4, '0')}.jpg`; ps.push(r.im.decode().catch(() => {})); }
+  }
+  return ps;
+}
+function svg(parent, w, h) { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'ov'); s.setAttribute('width', w); s.setAttribute('height', h); parent.appendChild(s); return s; }
+function line(s, x1, y1, x2, y2, stroke, wdt) { const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  Object.entries({ x1, y1, x2, y2, stroke, 'stroke-width': wdt, 'stroke-linecap': 'round' }).forEach(([k, v]) => l.setAttribute(k, v)); s.appendChild(l);
+  const len = Math.hypot(x2 - x1, y2 - y1); gsap.set(l, { attr: { 'stroke-dasharray': len, 'stroke-dashoffset': len } }); l.len = len; return l; }
+function draw(ls, t, d = .6, st = .06) { tl.to(ls, { attr: { 'stroke-dashoffset': 0 }, duration: d, ease: 'power2.inOut', stagger: st }, t); }
+function brackets(s, T, t, from = 90) {   // viewfinder corners closing in
+  const bw = 3, bks = [['Top', 'Left', T.x0, T.y0], ['Top', 'Right', T.x1 - 46, T.y0], ['Bottom', 'Left', T.x0, T.y1 - 46], ['Bottom', 'Right', T.x1 - 46, T.y1 - 46]].map(([v, h, x, y]) => {
+    const e = mk('bk', s, { left: x, top: y }); e.style['border' + v + 'Width'] = bw + 'px'; e.style['border' + h + 'Width'] = bw + 'px'; return e; });
+  const ox = [-1, 1, -1, 1], oy = [-1, -1, 1, 1];
+  tl.fromTo(bks, { opacity: 0, x: i => ox[i] * from, y: i => oy[i] * from }, { opacity: 1, x: 0, y: 0, duration: .55, ease: 'expo.out', stagger: .02 }, t);
+  return bks;
+}
+const KP = [[.34, .18], [.60, .18], [.23, .32], [.34, .43], [.52, .29], [.545, .36], [.625, .34], [.41, .44], [.40, .69], [.61, .67], [.67, .50]];
+const KE = [[0, 1], [0, 2], [2, 3], [1, 6], [4, 5], [5, 7], [6, 10], [7, 8], [6, 9]];
+function keypoints(s, p, t) {   // the garment is read: keypoints + lines (positions are fractions of the photo box)
+  const K = KP.map(([u, v]) => [p.x + u * p.w, p.y + v * p.h]), sv = svg(s, W, H);
+  const ls = KE.map(([i, j]) => line(sv, ...K[i], ...K[j], 'rgba(107,32,40,.7)', 1.4)); draw(ls, t, .5, .03);
+  const kps = K.map(([x, y]) => mk('kp', s, { left: x, top: y })); tl.fromTo(kps, { scale: 0 }, { scale: 1, duration: .35, ease: 'back.out(2)', stagger: .035 }, t - .05);
+  return [sv, ...kps];
+}
+function logoWord(parent, x, y, fs, centered) {   // the wordmark: always capital DECRU, Montserrat SemiBold, -0.055em
+  const logo = mk('t logo', parent, { left: x, top: y, fontSize: fs }); if (centered) gsap.set(logo, { xPercent: -50 }); logo.dataset.safe = 1;
+  const letters = 'DECRU'.split('').map(ch => { const w = mk('w', logo, {}, 'span'), sp = mk('', w, {}, 'span'); sp.textContent = ch; return sp; });
+  logo.querySelectorAll('.w').forEach(w => { w.style.marginLeft = '0'; w.style.padding = '0 0 .02em'; });
+  gsap.set(letters, { yPercent: 108 }); return { logo, letters };
+}
+
+/* ---------- the grid: 128 bpm, 11 bars; every scene starts on a bar line ---------- */
+const BT = TL.beat, BAR = k => TL.bars[k - 1], at = (k, beats = 0) => BAR(k) + beats * BT;
+const X0 = 192;                                    // left edge of the type (safe zone)
+function windows() { const D = TL.duration;
+  return { s1: [0, at(3)], s2: [at(3), at(4)], s3: [at(4), at(5)], s4: [at(5), at(6)], s5: [at(6), at(7)], s6: [at(7), at(9)],
+    s7: [at(9), at(10)], s8: [at(10), at(11)], s9: [at(11), D] }; }
+
+/* a feed of the same three products, clipped to a panel */
+function feed(parent, o) {
+  const cw = o.cw || 272, gap = 22, ch = Math.round(cw * 1.5), w = o.w;
+  const cols = Math.ceil((w + gap) / (cw + gap)) + 1, x0 = Math.round((w - (cols * cw + (cols - 1) * gap)) / 2);
+  const rows = Math.ceil((H + o.D) / (ch + gap)) + 2, wrap = mk('feed', parent, { width: w, height: 10 }), tags = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const x = x0 + c * (cw + gap), y = -ch * .35 + r * (ch + gap) + (c % 2) * Math.round(ch * .42), k = o.kind(r, c);
+    const e = mk('fcard', wrap, { left: x, top: y, width: cw, height: ch });
+    const ih = Math.round(cw * 1.13), box = mk('im', e, { height: ih }); const im = mk('', box, {}, 'img'); im.src = k.src;
+    mk('bar', e, { top: ih + 26, width: Math.round(cw * .58) }); mk('bar', e, { top: ih + 46, width: Math.round(cw * .34) });
+    if (k.ad) { const sp = mk('sp', e); sp.textContent = 'Sponsored'; tags.push(sp); }
+  }
+  return { wrap, tags };
+}
+
+/* ---------- 01 · Your feed is an ad. (frame 0 already moving) ---------- */
+function S1([a, b]) {
+  const s = scene('s1', a, b), D = 3600;
+  const panel = mk('abs', s, { left: 1250, top: 0, width: W - 1250, height: H, overflow: 'hidden' });
+  const f = feed(panel, { w: W - 1250, D, kind: (r, c) => ({ src: PROD[(r * 2 + c + 7) % 3], ad: ((r * 7 + c * 3) % 5) < 2 }) });
+  tl.fromTo(f.wrap, { y: -400 }, { y: -400 - D, duration: b - .25, ease: 'power1.in' }, 0);       // already racing at frame 0, faster and faster
+  const t1 = txt(s, 'Your feed', X0, 324, 200, { from: 24 }); rise(t1, 0, { d: .8, st: .08, ease: 'expo.out' });
+  const t2 = txt(s, 'is an ad.', X0, 540, 200); rise(t2, at(2) - .05, { st: .09 }); sfx('thud', at(2), .4);
+  tl.to(f.tags, { backgroundColor: '#1A1614', color: '#F1EFE9', duration: .25, ease: 'power2.out', stagger: .015 }, at(2)); sfx('tick', at(2) + .05, .8);
+  sfx('swish', 0, .4);
+  sink(t1, b - .3, { d: .26 }); sink(t2, b - .27, { d: .26 }); tl.to(panel, { opacity: 0, duration: .22, ease: 'power2.in' }, b - .25);
+}
+
+/* ---------- 02 · Your taste isn't. ---------- */
+function S2([a, b]) {
+  const s = scene('s2', a, b);
+  const dots = mk('dots', s, { left: 1050, top: 40, width: 1000, height: 1000 }); gsap.set(dots, { opacity: 0, scale: .94 });
+  tl.to(dots, { opacity: 1, scale: 1, duration: 1.4, ease: 'power3.out' }, a); tl.to(dots, { x: -60, duration: b - a, ease: 'sine.inOut' }, a);
+  const t1 = txt(s, 'Your taste', X0, 292, 230); rise(t1, a + .02, { st: .08, ease: 'expo.out' }); sfx('tick', a + .05, .6);
+  const t2 = txt(s, "*isn't.*", X0, 540, 230); rise(t2, at(3, 2) - .05, { st: 0, d: .7, ease: 'expo.out' }); sfx('thud', at(3, 2), .5);
+  tl.fromTo(t2, { scale: 1.06, transformOrigin: '0% 60%' }, { scale: 1, duration: .6, ease: 'power3.out', immediateRender: false }, at(3, 2));
+  sink(t1, b - .28, { d: .24 }); sink(t2, b - .25, { d: .24 }); tl.to(dots, { opacity: 0, duration: .25 }, b - .25);
+}
+
+/* ---------- 03 · Drop: DECRU. Start finding. ---------- */
+function S3([a, b]) {
+  const s = scene('s3', a, b);
+  const dots = mk('dots', s, { left: 980, top: 60, width: 960, height: 960 }); gsap.set(dots, { opacity: 0, scale: .9 });
+  tl.to(dots, { opacity: 1, scale: 1, duration: 1.0, ease: 'expo.out' }, a);
+  const { logo, letters } = logoWord(s, X0, 276, 400, false);
+  tl.to(letters, { yPercent: 0, duration: .8, ease: 'expo.out', stagger: .045 }, a); sfx('impact', a, 1);
+  const t = txt(s, 'Start finding.', X0, 664, 130); rise(t, at(4, 2) - .05, { st: .08 }); sfx('tick', at(4, 2), .6);
+  tl.to(logo, { scale: 1.02, transformOrigin: '0% 50%', duration: b - a, ease: 'sine.inOut' }, a);
+  tl.to(letters, { yPercent: -110, duration: .32, ease: 'power2.in', stagger: .02 }, b - .32); sink(t, b - .3, { d: .26 }); tl.to(dots, { opacity: 0, duration: .25 }, b - .25);
+}
+
+/* ---------- 04 · The real home feed: Independent brands. ---------- */
+const FEED_W = 452;
+const SW0 = [.667, 1.183, 1.817, 2.25, 2.817], SW1 = [1.06, 1.6, 2.15, 2.66, 3.15];   // measured swipe windows in the recording
+function S4([a, b]) {
+  const s = scene('s4', a, b), h = fh(FEED_W), x = 1728 - FEED_W, y = Math.round((H - h) / 2);
+  const segs = [[a, a + .05, .6, .6], [at(5, 1), at(5, 1) + (SW1[0] - SW0[0]), SW0[0], SW1[0]], [at(5, 2.6), at(5, 2.6) + (SW1[1] - SW0[1]), SW0[1], SW1[1]]];
+  const r = rec(s, 'feed', x, y, FEED_W, h, segs, { r: 34, cropTop: FEED_C }); wipeIn(r.box, a + .02, 'bottom', .8); sfx('swish', a, .5);
+  kb(r.im, a, b - a, { s: 1.0 }, { s: 1.02 });
+  const t = txt(s, 'Independent\nbrands.', X0, 330, 170); rise(t, at(5, 1) - .1, { st: .08 }); sfx('tick', at(5, 1), .6);
+  const l = lab(s, 'In the DECRU app', X0, 742, 40); pop(l, at(5, 2), { y: 12, d: .5 });
+  tl.to([r.box, l], { opacity: 0, duration: .22, ease: 'power2.in' }, b - .22); sink(t, b - .26, { d: .24 });
+}
+
+/* ---------- 05 · The app's own storefront tiles: From Lagos to New York. ---------- */
+function S5([a, b]) {
+  const s = scene('s5', a, b), tw = 420, th = Math.round(tw * 272 / 356), g = 26, ty = 600;
+  const strip = mk('abs', s, { left: 0, top: ty - 30, width: W, height: th + 60, overflow: 'hidden' });
+  const names = ['riran', 'kahani', 'monzlapur', 'zatchels', 'esme', 'simihaze'];
+  const row = mk('abs', strip, { top: 30, height: th, width: 12 * (tw + g) });
+  [...names, ...names].forEach((n, i) => { const c = mk('card', row, { left: X0 + i * (tw + g), top: 0, width: tw, height: th, borderRadius: 16 });
+    const im = mk('', c, {}, 'img'); im.src = `${A}rec/tile_${n}.jpg`; if (i < 5) pop(c, a + .04 + i * .06, { y: 40, d: .7 }); });
+  tl.fromTo(row, { x: 0 }, { x: -(3.2 * (tw + g)), duration: b - a, ease: 'sine.inOut' }, a); sfx('swish', a, .5);
+  const t = txt(s, 'From Lagos\nto New York.', X0, 190, 150); rise(t, at(6, 1) - .1, { st: .06 }); sfx('tick', at(6, 1), .6);
+  tl.to(strip, { opacity: 0, duration: .22, ease: 'power2.in' }, b - .22); sink(t, b - .26, { d: .24 });
+}
+
+/* ---------- 06 · Visual search: Snap a look. Find the piece. ---------- */
+function S6([a, b]) {
+  const s = scene('s6', a, b), m = at(8), P0 = { x: 1728 - 540, y: 120, w: 540, h: 856 };
+  const p = photo(s, JACKET, P0.x, P0.y, P0.w, P0.h); wipeIn(p.box, a + .02, 'right', .8); kb(p.im, a, b - a, { s: 1.0 }, { s: 1.05, y: -1 }); sfx('swish', a, .45);
+  const t1 = txt(s, 'Snap\na look.', X0, 335, 190); rise(t1, at(7, .5) - .05, { st: .08 }); sfx('tick', at(7, .5), .6);
+  const T = { x0: P0.x + P0.w * .17, y0: P0.y + P0.h * .13, x1: P0.x + P0.w * .74, y1: P0.y + P0.h * .48 };
+  const bks = brackets(s, T, at(7, 1.5));
+  tl.fromTo(p.box, { filter: 'brightness(1)' }, { filter: 'brightness(1.18)', duration: .07, ease: 'power1.out', yoyo: true, repeat: 1 }, at(7, 2)); sfx('shutter', at(7, 2), .9);
+  const tag = mk('chip', s, { left: T.x0, top: T.y0 - 58, fontSize: 26 }); tag.textContent = 'Jacket'; pop(tag, at(7, 2.2), { y: 8, d: .4 });
+  const kk = keypoints(s, P0, at(7, 3)); sfx('tick', at(7, 3), .45);
+  // bar 8: the photo steps left, the real results screen rises
+  sink(t1, m - .3, { d: .24 }); tl.to([...bks, tag, ...kk], { opacity: 0, duration: .2, ease: 'power2.in' }, m - .25);
+  const PB = { x: 1066, y: 330, w: 246, h: 390 };
+  tl.to(p.box, { left: PB.x, top: PB.y, width: PB.w, height: PB.h, duration: .8, ease: 'expo.inOut' }, m - .2);
+  const rh = 856, rw = Math.round(rh * 512 / 1113), res = mk('scr', s, { left: 1728 - rw, top: 112, width: rw, height: rh, borderRadius: 30 });
+  const ri = mk('', res, {}, 'img'); ri.src = A + 'site/mock_discover.webp'; wipeIn(res, m + .1, 'bottom', .8); sfx('swish', m + .05, .5);
+  kb(ri, m + .1, b - m, { s: 1.0 }, { s: 1.03, y: -.8 });
+  const t2 = txt(s, 'Find\nthe piece.', X0, 300, 150); rise(t2, at(8, .5), { st: .08 }); sfx('tick', at(8, .5) + .05, .6);
+  const attrs = ['Jacket', 'Tailored', 'Neutral tone'].map((t, i) => lab(s, t, X0, 680 + i * 60, 40)); pop(attrs, at(8, 1.5), { y: 12, d: .45, st: .1 });
+  tl.to([p.box, res, ...attrs], { opacity: 0, duration: .22, ease: 'power2.in' }, b - .22); sink(t2, b - .26, { d: .24 });
+}
+
+/* ---------- 07 · Save what you love: the real Your Mall + a storefront wall ---------- */
+function S7([a, b]) {
+  const s = scene('s7', a, b), mh = 856, mw = Math.round(mh * 384 / 696);
+  const m = rec(s, 'mall', 1728 - mw, 112, mw, mh, [[a + .1, b - .1, .3, 2.2]], { r: 30 }); wipeIn(m.box, a + .02, 'top', .8); sfx('swish', a, .45);
+  const t = txt(s, 'Save what\nyou love.', X0, 150, 150); rise(t, at(9, 1) - .1, { st: .07 }); sfx('tick', at(9, 1), .6);
+  const slugs = ['hoff', 'bhavyaramesh', 'songmont', 'la-fuori', 'kajalnyc', 'activeist'], cw = 236, ch = 200, g = 18, y0 = 540;
+  const cards = slugs.map((sl, i) => card(s, sl, X0 + (i % 3) * (cw + g), y0 + Math.floor(i / 3) * (ch + g), cw, ch, { fs: 16 }));
+  cards.forEach((c, i) => { const t0 = a + .25 + i * .11; tl.fromTo(c, { opacity: 0, y: 30, scale: .96 }, { opacity: 1, y: 0, scale: 1, duration: .5, ease: 'power3.out' }, t0);
+    tl.to(c, { boxShadow: '0 18px 30px rgba(26,22,20,.18), 0 0 0 3px #1A1614', duration: .25, ease: 'power2.out' }, t0 + .45); sfx('tick', t0 + .47, .45); });
+  tl.to([m.box, ...cards], { opacity: 0, duration: .22, ease: 'power2.in' }, b - .22); sink(t, b - .26, { d: .24 });
+}
+
+/* ---------- 08 · Ranked by your taste. Never by ad spend. (type only, on the break) ---------- */
+function S8([a, b]) {
+  const s = scene('s8', a, b);
+  const t1 = txt(s, 'Ranked by\nyour taste.', X0, 196, 150); rise(t1, a + .02, { st: .06, ease: 'expo.out' }); sfx('tick', a + .05, .6);
+  const t2 = txt(s, 'Never by\nad spend.', X0, 580, 150); rise(t2, at(10, 2) - .05, { st: .06, ease: 'expo.out' }); sfx('tick', at(10, 2), .6);
+  const rule = mk('rule', s, { left: X0, top: 545, width: 900, height: 3 }); gsap.set(rule, { scaleX: 0, transformOrigin: '0% 50%' });
+  tl.to(rule, { scaleX: 1, duration: .6, ease: 'power3.inOut' }, at(10, 1.4));
+  sink(t1, b - .28, { d: .24 }); sink(t2, b - .25, { d: .24 }); tl.to(rule, { scaleX: 0, transformOrigin: '100% 50%', duration: .25, ease: 'power2.in' }, b - .25);
+}
+
+/* ---------- 09 · Signature ---------- */
+function S9([a, b]) {
+  const s = scene('s9', a, b);
+  const dots = mk('dots', s, { left: 1000, top: 40, width: 1000, height: 1000 }); gsap.set(dots, { opacity: 0, scale: .94 });
+  tl.to(dots, { opacity: 1, scale: 1, duration: 1.2, ease: 'power3.out' }, a);
+  const { logo, letters } = logoWord(s, X0, 250, 380, false);
+  tl.to(letters, { yPercent: 0, duration: .9, ease: 'expo.out', stagger: .05 }, a); sfx('resolve', a, 1);
+  const t = txt(s, 'Fashion, found. Not fed.', X0, 618, 110); rise(t, at(11, 2) - .05, { st: .07 }); sfx('tick', at(11, 2), .6);
+  const url = lab(s, 'decru.co', X0, 790, 48); pop(url, at(11, 3), { y: 12, d: .6 }); sfx('tick', at(11, 3) + .05, .45);
+  tl.to(logo, { scale: 1.015, transformOrigin: '0% 50%', duration: b - a, ease: 'sine.inOut' }, a);
+}
+
+/* ---------- grain (seeded, 24 fps) ---------- */
+function makeGrain() {
+  const c = mk('', stage, {}, 'canvas'); c.id = 'grain'; c.width = W; c.height = H; grainCtx = c.getContext('2d');
+  for (let k = 0; k < 4; k++) { const t = document.createElement('canvas'); t.width = t.height = 256; const g = t.getContext('2d'), d = g.createImageData(256, 256), r = mulberry32(k * 977 + 3);
+    for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (r() - .5) * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); grainTiles.push(t); }
+}
+function drawGrain(t) { const gi = Math.floor(t * 24), r = mulberry32(gi + 11), tile = grainTiles[gi % 4], ox = -(r() * 256 | 0), oy = -(r() * 256 | 0);
+  for (let x = ox; x < W; x += 256) for (let y = oy; y < H; y += 256) grainCtx.drawImage(tile, x, y); }
+
+/* ---------- build / seek ---------- */
+async function build() {
+  stage.innerHTML = ''; recs = []; stageRefs = []; grainTiles = []; CUES = [];
+  css(stage, { width: W, height: H }); fit();
+  tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+  const Wn = windows();
+  S1(Wn.s1); S2(Wn.s2); S3(Wn.s3); S4(Wn.s4); S5(Wn.s5); S6(Wn.s6); S7(Wn.s7); S8(Wn.s8); S9(Wn.s9);
+  makeGrain();
+  tl.set({}, {}, TL.duration);
+  await Promise.all([...stage.querySelectorAll('img')].filter(i => i.src).map(i => i.decode().catch(() => {})));
+  stageRefs.forEach(f => f());
+  built = true; tl.seek(0, true); await seekTo(0);
+}
+function fit() { const s = Math.min(innerWidth / W, innerHeight / H); stage.style.transform = `scale(${s})`; }
+async function seekTo(t) { tl.seek(t, true); drawGrain(t); await Promise.all(updateRecs(t)); }
+
+/* ---------- live preview (one premixed track) ---------- */
+let live = false, aud;
+function play() { document.getElementById('play').style.display = 'none'; live = true;
+  if (!aud) { aud = new Audio('audio/mix.mp3'); aud.addEventListener('error', () => { aud._bad = true; }); }
+  try { aud.currentTime = 0; aud.play().catch(() => {}); } catch (e) {} tl.play(0); }
+const tlEnd = () => { live = false; const b = document.getElementById('play'); b.textContent = '↺ Replay'; b.style.display = ''; };
+gsap.ticker.add(() => { if (!built || RENDER || !live) return;
+  if (aud && !aud._bad && !aud.paused && aud.readyState > 2) { const d = aud.currentTime - tl.time(); if (Math.abs(d) > .04) tl.time(aud.currentTime, true); }
+  drawGrain(tl.time()); updateRecs(tl.time()); if (tl.time() >= TL.duration - .01) tlEnd(); });
+addEventListener('resize', fit);
+document.getElementById('play').addEventListener('click', play);
+window.SAFE = () => [192, 108, 1728, 972];
+window.ready = Promise.all([document.fonts.load('600 100px Mont'), document.fonts.load('300 100px Mont'), document.fonts.load('500 20px Mont')]).then(() => build()).then(() => true);
+window.seek = t => seekTo(t);
+window.cues = () => CUES.slice().sort((p, q) => p.t - q.t);
+</script>
+</body>
+</html>

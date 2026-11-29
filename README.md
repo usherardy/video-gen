@@ -14,6 +14,7 @@ measured beat grid. The house rules for every project are in [`CLAUDE.md`](CLAUD
 | 03 | [**DECRU launch film**](projects/03-decru): white, minimal, "Fashion, found. Not fed." | 30 s | 16:9 · 9:16 | [16:9](projects/03-decru/videos/decru-16x9.mp4) · [9:16](projects/03-decru/videos/decru-9x16.mp4) | [prompts](projects/03-decru/PROMPTS.md) |
 | 04 | [**DECRU launch film V3**](projects/04-decru-launch): 11 scenes, real app recordings, cut to the voice | 69 s | 16:9 · 9:16 | in progress (rough cut) | [prompts](projects/04-decru-launch/PROMPTS.md) |
 | 05 | [**DECRU reel**](projects/05-decru-reel): "ONE PHOTO.", a vertical reel with an upbeat synthesized score and no voiceover | 40 s | 9:16 | [9:16](projects/05-decru-reel/videos/decru-reel-9x16.mp4) | [prompts](projects/05-decru-reel/PROMPTS.md) |
+| 06 | [**DECRU manifesto**](projects/06-decru-manifesto): "Your feed is an ad. Your taste isn't.", type-led, upbeat synthesized score | 20.6 s | 16:9 | rendering | [prompts](projects/06-decru-manifesto/PROMPTS.md) |
 
 The `videos/` copies are light H.264 encodes, with voiceover, for watching and sharing. Full-quality CRF 16 masters
 are regenerated into each project's `out/`, which is git-ignored.
@@ -51,6 +52,10 @@ first seconds, a re-hook every few seconds, the strongest feature in the middle,
 so there is no voiceover: the on-screen type carries the message, and an upbeat score (piano riff and stabs, octave bass,
 four-on-the-floor kick, a drop on the DECRU reveal) and effects are synthesized in code on a 120 bpm grid. Scene cuts and every effect are on the grid.
 
+**06 DECRU manifesto.** Prompt: *"one more video with different format and text"*; the choices were 16:9, a type-led manifesto,
+about 20 s and a new upbeat track. Big kinetic type ("Your feed is an ad. Your taste isn't.") cut with the real app recordings,
+11 bars at 128 bpm with every scene on a bar line, and a swung piano-house score in A major synthesized in code. No voiceover.
+
 Every prompt, verbatim, is in each project's `PROMPTS.md`. The studio setup prompts and four prompt patterns not yet
 produced are in the root [`PROMPTS.md`](PROMPTS.md).
 
@@ -72,8 +77,8 @@ produced are in the root [`PROMPTS.md`](PROMPTS.md).
 | Fonts | Anton + JetBrains Mono (01); Geist + Geist Mono + Gelasio (02); Montserrat (03, 04) | |
 
 **Models:** Claude Sonnet 5.5 built the Showreel and PromptItIn v1. Claude Opus 5.5 built PromptItIn v2, every
-voiceover, and DECRU films 03 and 04. Claude Sonnet 5.5 built the DECRU reel (05).
-**Skills:** the `viral-video-writing` and `product-launch-motion` skills were used for 05. The `remotion-motion-graphics` skill's craft rules (easing, staggered entrances, faster exits, push-ins on
+voiceover, and DECRU films 03 and 04. Claude Sonnet 5.5 built the DECRU reel (05); Claude Opus 5.5 gave it its upbeat score and built the DECRU manifesto (06).
+**Skills:** the `viral-video-writing` and `product-launch-motion` skills were used for 05 and 06. The `remotion-motion-graphics` skill's craft rules (easing, staggered entrances, faster exits, push-ins on
 stills) were applied in 04; Remotion itself was not used, since every film here is a plain-HTML `seek(t)` pipeline. No other
 skills or plugins were used.
 

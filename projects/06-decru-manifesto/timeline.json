@@ -1,0 +1,118 @@
+{
+ "duration": 20.625,
+ "fps": 60,
+ "bpm": 128,
+ "beat": 0.46875,
+ "bar": 1.875,
+ "bars": [
+  0.0,
+  1.875,
+  3.75,
+  5.625,
+  7.5,
+  9.375,
+  11.25,
+  13.125,
+  15.0,
+  16.875,
+  18.75
+ ],
+ "copy": [
+  {
+   "bar": 1,
+   "beat": 0,
+   "t": 0.0,
+   "text": "Your feed"
+  },
+  {
+   "bar": 2,
+   "beat": 0,
+   "t": 1.875,
+   "text": "is an ad."
+  },
+  {
+   "bar": 3,
+   "beat": 0,
+   "t": 3.75,
+   "text": "Your taste"
+  },
+  {
+   "bar": 3,
+   "beat": 2,
+   "t": 4.6875,
+   "text": "isn't."
+  },
+  {
+   "bar": 4,
+   "beat": 0,
+   "t": 5.625,
+   "text": "DECRU"
+  },
+  {
+   "bar": 4,
+   "beat": 2,
+   "t": 6.5625,
+   "text": "Start finding."
+  },
+  {
+   "bar": 5,
+   "beat": 1,
+   "t": 7.96875,
+   "text": "Independent brands."
+  },
+  {
+   "bar": 6,
+   "beat": 1,
+   "t": 9.84375,
+   "text": "From Lagos to New York."
+  },
+  {
+   "bar": 7,
+   "beat": 0.5,
+   "t": 11.48438,
+   "text": "Snap a look."
+  },
+  {
+   "bar": 8,
+   "beat": 0.5,
+   "t": 13.35938,
+   "text": "Find the piece."
+  },
+  {
+   "bar": 9,
+   "beat": 1,
+   "t": 15.46875,
+   "text": "Save what you love."
+  },
+  {
+   "bar": 10,
+   "beat": 0,
+   "t": 16.875,
+   "text": "Ranked by your taste."
+  },
+  {
+   "bar": 10,
+   "beat": 2,
+   "t": 17.8125,
+   "text": "Never by ad spend."
+  },
+  {
+   "bar": 11,
+   "beat": 0,
+   "t": 18.75,
+   "text": "DECRU"
+  },
+  {
+   "bar": 11,
+   "beat": 2,
+   "t": 19.6875,
+   "text": "Fashion, found. Not fed."
+  },
+  {
+   "bar": 11,
+   "beat": 3,
+   "t": 20.15625,
+   "text": "decru.co"
+  }
+ ]
+}

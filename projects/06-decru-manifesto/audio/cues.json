@@ -1,0 +1,152 @@
+[
+ {
+  "kind": "swish",
+  "t": 0,
+  "gain": 0.4
+ },
+ {
+  "kind": "thud",
+  "t": 1.875,
+  "gain": 0.4
+ },
+ {
+  "kind": "tick",
+  "t": 1.925,
+  "gain": 0.8
+ },
+ {
+  "kind": "tick",
+  "t": 3.8,
+  "gain": 0.6
+ },
+ {
+  "kind": "thud",
+  "t": 4.688,
+  "gain": 0.5
+ },
+ {
+  "kind": "impact",
+  "t": 5.625,
+  "gain": 1
+ },
+ {
+  "kind": "tick",
+  "t": 6.563,
+  "gain": 0.6
+ },
+ {
+  "kind": "swish",
+  "t": 7.5,
+  "gain": 0.5
+ },
+ {
+  "kind": "tick",
+  "t": 7.969,
+  "gain": 0.6
+ },
+ {
+  "kind": "swish",
+  "t": 9.375,
+  "gain": 0.5
+ },
+ {
+  "kind": "tick",
+  "t": 9.844,
+  "gain": 0.6
+ },
+ {
+  "kind": "swish",
+  "t": 11.25,
+  "gain": 0.45
+ },
+ {
+  "kind": "tick",
+  "t": 11.484,
+  "gain": 0.6
+ },
+ {
+  "kind": "shutter",
+  "t": 12.188,
+  "gain": 0.9
+ },
+ {
+  "kind": "tick",
+  "t": 12.656,
+  "gain": 0.45
+ },
+ {
+  "kind": "swish",
+  "t": 13.175,
+  "gain": 0.5
+ },
+ {
+  "kind": "tick",
+  "t": 13.409,
+  "gain": 0.6
+ },
+ {
+  "kind": "swish",
+  "t": 15,
+  "gain": 0.45
+ },
+ {
+  "kind": "tick",
+  "t": 15.469,
+  "gain": 0.6
+ },
+ {
+  "kind": "tick",
+  "t": 15.72,
+  "gain": 0.45
+ },
+ {
+  "kind": "tick",
+  "t": 15.83,
+  "gain": 0.45
+ },
+ {
+  "kind": "tick",
+  "t": 15.94,
+  "gain": 0.45
+ },
+ {
+  "kind": "tick",
+  "t": 16.05,
+  "gain": 0.45
+ },
+ {
+  "kind": "tick",
+  "t": 16.16,
+  "gain": 0.45
+ },
+ {
+  "kind": "tick",
+  "t": 16.27,
+  "gain": 0.45
+ },
+ {
+  "kind": "tick",
+  "t": 16.925,
+  "gain": 0.6
+ },
+ {
+  "kind": "tick",
+  "t": 17.813,
+  "gain": 0.6
+ },
+ {
+  "kind": "resolve",
+  "t": 18.75,
+  "gain": 1
+ },
+ {
+  "kind": "tick",
+  "t": 19.688,
+  "gain": 0.6
+ },
+ {
+  "kind": "tick",
+  "t": 20.206,
+  "gain": 0.45
+ }
+]
