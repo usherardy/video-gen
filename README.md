@@ -12,6 +12,7 @@ measured beat grid. The house rules for every project are in [`CLAUDE.md`](CLAUD
 | 02 | [**PromptItIn v1**](projects/02-promptitin/v1): "Vague prompts get vague answers" | 20 s | 9:16 · 1:1 · 16:9 | [9:16](projects/02-promptitin/v1/videos/promptitin-v1-9x16.mp4) · [1:1](projects/02-promptitin/v1/videos/promptitin-v1-1x1.mp4) · [16:9](projects/02-promptitin/v1/videos/promptitin-v1-16x9.mp4) | [prompts](projects/02-promptitin/PROMPTS.md#the-brief-v1-and-v2) |
 | 02 | [**PromptItIn v2**](projects/02-promptitin/v2): "Your prompt is 40% there" | 20 s | 9:16 · 1:1 · 16:9 | [9:16](projects/02-promptitin/v2/videos/promptitin-v2-9x16.mp4) · [1:1](projects/02-promptitin/v2/videos/promptitin-v2-1x1.mp4) · [16:9](projects/02-promptitin/v2/videos/promptitin-v2-16x9.mp4) | [prompts](projects/02-promptitin/PROMPTS.md#v2-rebuilt-from-scratch) |
 | 03 | [**DECRU launch film**](projects/03-decru): white, minimal, "Fashion, found. Not fed." | 30 s | 16:9 · 9:16 | [16:9](projects/03-decru/videos/decru-16x9.mp4) · [9:16](projects/03-decru/videos/decru-9x16.mp4) | [prompts](projects/03-decru/PROMPTS.md) |
+| 04 | [**DECRU launch film V3**](projects/04-decru-launch): 11 scenes, real app recordings, cut to the voice | 69 s | 16:9 · 9:16 | in progress (rough cut) | [prompts](projects/04-decru-launch/PROMPTS.md) |
 
 The `videos/` copies are light H.264 encodes, with voiceover, for watching and sharing. Full-quality CRF 16 masters
 are regenerated into each project's `out/`, which is git-ignored.
@@ -39,6 +40,11 @@ A revision asked for *"clean… give a message… background white and minimal�
 real Montserrat SemiBold wordmark, the site's halftone texture and hero lockup, and the message
 "Too many ads. Too little taste." → MEET DECRU → "Ranked by your taste. Never by ad spend." → "Fashion, found. Not fed."
 
+**04 DECRU V3.** Prompt: the "Official Product Launch Film V3" brief: an exact 150-word voiceover, an 11-scene storyboard,
+"Apple × luxury fashion house", real app footage only. The voice came first (Bernadette, chosen from three auditions;
+"Deh-kroo"), and every cut and line of type is timed to its words. The app scenes use DECRU's own screen recordings and
+decru.co's brand images; the ElevenLabs score is aligned so its groove enters on "DECRU".
+
 Every prompt, verbatim, is in each project's `PROMPTS.md`. The studio setup prompts and four prompt patterns not yet
 produced are in the root [`PROMPTS.md`](PROMPTS.md).
 
@@ -48,21 +54,22 @@ produced are in the root [`PROMPTS.md`](PROMPTS.md).
 |---|---|---|
 | Claude Code (cloud session) | writing, rendering and reviewing everything | all |
 | HTML Canvas 2D | the films' graphics, drawn as a pure function of t | 01, 02, 03 |
-| GSAP 3.12.5 (cdnjs) | the master timeline and DOM animation | 03 |
+| GSAP 3.12.5 | the master timeline and DOM animation (cdnjs in 03, vendored in 04) | 03, 04 |
 | Playwright + headless Chromium | frame-exact capture via `window.seek(t)`; site screenshots | all |
 | ffmpeg / ffprobe | H.264 encode, two-pass loudnorm to -14 LUFS, `ebur128` checks, `silencedetect` | all |
 | Python: numpy, scipy, soundfile | synthesized scores and the mixes | 01, 02, 03 |
 | librosa | measuring each score's beat grid and the music drop | all |
-| Pillow | screenshot crop checks; frosting app-screen photos and cropping brand photos so no faces show | 02, 03 |
-| ElevenLabs connector | voiceovers (TTS v4); music (v2.5) and sound effects (v3) | all; music + SFX for 03 |
+| Pillow | screenshot crop checks; frosting app-screen photos and cropping brand photos so no faces show | 02, 03, 04 |
+| ElevenLabs connector | voiceovers (TTS v4); music (v2.5); sound effects (v3); Scribe word timings | all; music 03, 04; SFX 03; Scribe 04 |
 | [`shared/vo_mix.py`](shared/vo_mix.py) | places a voiceover on the beat grid, ducks the score, masters to -14 LUFS | 01, 02 |
-| Brand sources | promptitin.com and decru.co (real assets, colors, fonts); `usherardy/DeCru-web` (read-only) | 02, 03 |
-| Fonts | Anton + JetBrains Mono (01); Geist + Geist Mono + Gelasio (02); Montserrat (03) | |
+| Brand sources | promptitin.com and decru.co (real assets, colors, fonts); `usherardy/DeCru-web` (read-only); DECRU's app screen recordings | 02, 03, 04 |
+| Fonts | Anton + JetBrains Mono (01); Geist + Geist Mono + Gelasio (02); Montserrat (03, 04) | |
 
 **Models:** Claude Sonnet 5.5 built the Showreel and PromptItIn v1. Claude Opus 5.5 built PromptItIn v2, every
-voiceover, and DECRU.
-**Skills:** the `remotion-motion-graphics` skill was installed but not used; the studio rules chose a plain-HTML
-`seek(t)` pipeline instead. No other skills or plugins were used.
+voiceover, and both DECRU films.
+**Skills:** the `remotion-motion-graphics` skill's craft rules (easing, staggered entrances, faster exits, push-ins on
+stills) were applied in 04; Remotion itself was not used, since every film here is a plain-HTML `seek(t)` pipeline. No other
+skills or plugins were used.
 
 ## Repo layout
 
@@ -80,7 +87,8 @@ video-gen/
     │   ├── assets/      real screenshots, logo and fonts from promptitin.com (shared by v1 and v2)
     │   ├── v1/
     │   └── v2/
-    └── 03-decru/
+    ├── 03-decru/
+    └── 04-decru-launch/
 ```
 
 Each film folder has the same shape:
@@ -121,5 +129,5 @@ node render.mjs --contact
 ```bash
 node render.mjs
 ```
-PromptItIn takes `--fmt 9x16|1x1|16x9` and its mixer path is `../../../shared/vo_mix.py`. DECRU has its own steps
-in [its README](projects/03-decru/README.md).
+PromptItIn takes `--fmt 9x16|1x1|16x9` and its mixer path is `../../../shared/vo_mix.py`. Both DECRU films have their own
+steps: [03](projects/03-decru/README.md), [04](projects/04-decru-launch/README.md).

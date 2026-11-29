@@ -1,0 +1,177 @@
+[
+ {
+  "kind": "swish",
+  "t": 2.62,
+  "gain": 0.5
+ },
+ {
+  "kind": "tick",
+  "t": 3.17,
+  "gain": 0.7
+ },
+ {
+  "kind": "swish",
+  "t": 5.04,
+  "gain": 0.6
+ },
+ {
+  "kind": "thud",
+  "t": 10.13,
+  "gain": 0.35
+ },
+ {
+  "kind": "tick",
+  "t": 10.25,
+  "gain": 0.8
+ },
+ {
+  "kind": "tick",
+  "t": 11.7,
+  "gain": 0.8
+ },
+ {
+  "kind": "swish",
+  "t": 12.72,
+  "gain": 0.55
+ },
+ {
+  "kind": "swish",
+  "t": 15.17,
+  "gain": 0.5
+ },
+ {
+  "kind": "swish",
+  "t": 16.5,
+  "gain": 0.5
+ },
+ {
+  "kind": "thud",
+  "t": 18.92,
+  "gain": 1
+ },
+ {
+  "kind": "swish",
+  "t": 20.66,
+  "gain": 0.6
+ },
+ {
+  "kind": "swish",
+  "t": 24,
+  "gain": 0.45
+ },
+ {
+  "kind": "tick",
+  "t": 25.71,
+  "gain": 0.55
+ },
+ {
+  "kind": "tick",
+  "t": 26.67,
+  "gain": 0.55
+ },
+ {
+  "kind": "tick",
+  "t": 27.51,
+  "gain": 0.55
+ },
+ {
+  "kind": "shutter",
+  "t": 30.76,
+  "gain": 0.9
+ },
+ {
+  "kind": "tick",
+  "t": 31.12,
+  "gain": 0.5
+ },
+ {
+  "kind": "tick",
+  "t": 31.42,
+  "gain": 0.45
+ },
+ {
+  "kind": "swish",
+  "t": 31.9,
+  "gain": 0.5
+ },
+ {
+  "kind": "tick",
+  "t": 35.35,
+  "gain": 0.6
+ },
+ {
+  "kind": "tick",
+  "t": 35.65,
+  "gain": 0.6
+ },
+ {
+  "kind": "tick",
+  "t": 35.95,
+  "gain": 0.6
+ },
+ {
+  "kind": "swish",
+  "t": 36.27,
+  "gain": 0.45
+ },
+ {
+  "kind": "tick",
+  "t": 37,
+  "gain": 0.6
+ },
+ {
+  "kind": "tick",
+  "t": 37.3,
+  "gain": 0.6
+ },
+ {
+  "kind": "tick",
+  "t": 37.55,
+  "gain": 0.6
+ },
+ {
+  "kind": "swish",
+  "t": 37.82,
+  "gain": 0.55
+ },
+ {
+  "kind": "thud",
+  "t": 41.59,
+  "gain": 0.3
+ },
+ {
+  "kind": "rustle",
+  "t": 41.72,
+  "gain": 0.6
+ },
+ {
+  "kind": "swish",
+  "t": 42.52,
+  "gain": 0.45
+ },
+ {
+  "kind": "tick",
+  "t": 49.99,
+  "gain": 0.4
+ },
+ {
+  "kind": "swish",
+  "t": 51.19,
+  "gain": 0.5
+ },
+ {
+  "kind": "swish",
+  "t": 51.71,
+  "gain": 0.4
+ },
+ {
+  "kind": "tick",
+  "t": 56.68,
+  "gain": 0.5
+ },
+ {
+  "kind": "thud",
+  "t": 61.97,
+  "gain": 0.8
+ }
+]

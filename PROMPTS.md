@@ -7,6 +7,7 @@ Every film's own prompts live next to it:
 | 01 Showreel | [projects/01-showreel/PROMPTS.md](projects/01-showreel/PROMPTS.md) |
 | 02 PromptItIn v1 + v2 | [projects/02-promptitin/PROMPTS.md](projects/02-promptitin/PROMPTS.md) |
 | 03 DECRU | [projects/03-decru/PROMPTS.md](projects/03-decru/PROMPTS.md) |
+| 04 DECRU launch film V3 | [projects/04-decru-launch/PROMPTS.md](projects/04-decru-launch/PROMPTS.md) |
 
 This file holds the main prompts that set up the studio itself, quoted verbatim.
 
@@ -102,9 +103,10 @@ Create every graphic from scratch. One accent color. Every shot is a different t
 | Node 22 + Playwright (headless Chromium) | deterministic frame capture through `window.seek(t)`; site screenshots |
 | ffmpeg / ffprobe | H.264 encode, `loudnorm` (two-pass, -14 LUFS), `ebur128` checks, `silencedetect` to split voiceover takes |
 | Python: numpy, scipy, soundfile, librosa, Pillow | synthesized scores, beat-grid measurement, mixing, image crops and frosting |
-| ElevenLabs connector (MCP) | voiceovers for all films; music + sound effects for DECRU |
+| ElevenLabs connector (MCP) | voiceovers for all films; music for both DECRU films; sound effects for 03; Scribe word timings for 04 |
 | git + GitHub | this repo; `usherardy/DeCru-web` attached read-only for DECRU brand assets |
 | Cloud environment `video-gen` | personal environment created so the session could reach promptitin.com |
 
-**Skills:** the `remotion-motion-graphics` skill (from `haidrrrry/claude-remotion-skill`) was installed but **not used** for
-any film. The studio rules above chose a plain-HTML `seek(t)` pipeline instead of Remotion. No other skills or plugins were used.
+**Skills:** the `remotion-motion-graphics` skill (from `haidrrrry/claude-remotion-skill`) was installed. Its craft rules were
+applied to 04, but Remotion itself was not used for any film: the studio rules chose a plain-HTML `seek(t)` pipeline. No other
+skills or plugins were used.

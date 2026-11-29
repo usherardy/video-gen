@@ -1,0 +1,137 @@
+{
+ "duration": 68.86,
+ "fps": 60,
+ "lines": {
+  "l1": {
+   "t0": 0.58,
+   "t1": 3.62,
+   "text": "Fashion was never meant to look the same on everyone."
+  },
+  "l2": {
+   "t0": 3.86,
+   "t1": 12.46,
+   "text": "Yet somewhere between endless scrolling, sponsored posts, and repetitive recommendations, we stopped discovering and started following."
+  },
+  "l3": {
+   "t0": 12.82,
+   "t1": 18.1,
+   "text": "We believe fashion should be more personal. More expressive. More you."
+  },
+  "l4": {
+   "t0": 18.18,
+   "t1": 19.78,
+   "text": "Introducing DECRU."
+  },
+  "l5": {
+   "t0": 19.82,
+   "t1": 22.1,
+   "text": "A new way to experience fashion."
+  },
+  "l6": {
+   "t0": 22.34,
+   "t1": 28.58,
+   "text": "Discover fashion brands from around the world, curated around your taste, your style, and where you are."
+  },
+  "l7": {
+   "t0": 28.7,
+   "t1": 29.94,
+   "text": "Found something you love?"
+  },
+  "l8": {
+   "t0": 30.02,
+   "t1": 34.66,
+   "text": "Simply capture it, search it, and discover pieces that speak to your style."
+  },
+  "l9": {
+   "t0": 34.74,
+   "t1": 40.1,
+   "text": "Save your favorite brands. Explore new ones. Build your own personal fashion mall."
+  },
+  "l10": {
+   "t0": 40.18,
+   "t1": 41.54,
+   "text": "No endless scrolling."
+  },
+  "l11": {
+   "t0": 41.62,
+   "t1": 44.26,
+   "text": "No advertising deciding what you should wear."
+  },
+  "l12": {
+   "t0": 44.34,
+   "t1": 47.46,
+   "text": "We use technology for you, not against you."
+  },
+  "l13": {
+   "t0": 47.58,
+   "t1": 51.54,
+   "text": "Intelligence that understands your taste, without putting it in a box."
+  },
+  "l14": {
+   "t0": 51.66,
+   "t1": 54.9,
+   "text": "Just intelligent discovery, driven by your intent."
+  },
+  "l15": {
+   "t0": 55.3,
+   "t1": 58.9,
+   "text": "Because fashion isn't about finding what everyone else is wearing."
+  },
+  "l16": {
+   "t0": 58.98,
+   "t1": 61.94,
+   "text": "It's about discovering what makes you, you."
+  },
+  "l17": {
+   "t0": 62.02,
+   "t1": 62.9,
+   "text": "DECRU."
+  },
+  "l18": {
+   "t0": 63.14,
+   "t1": 65.46,
+   "text": "Fashion, found. Not fed."
+  }
+ },
+ "words": {
+  "endless": 5.14,
+  "experience": 20.66,
+  "world": 24.1,
+  "same": 2.42,
+  "everyone": 2.82,
+  "discovering": 10.18,
+  "following": 11.7,
+  "personal": 14.5,
+  "expressive": 15.62,
+  "moreYou": 16.9,
+  "decru1": 18.98,
+  "taste": 25.86,
+  "style": 26.82,
+  "where": 27.66,
+  "capture": 30.54,
+  "search": 31.22,
+  "discover": 32.1,
+  "explore": 36.42,
+  "build": 37.82,
+  "mall": 39.46,
+  "advertising": 41.86,
+  "forYou": 45.46,
+  "notAgainst": 46.26,
+  "box": 50.74,
+  "intent": 54.34,
+  "wearing": 58.18,
+  "you2": 60.02,
+  "decru2": 62.02,
+  "found": 63.86,
+  "notFed": 64.7
+ },
+ "vo": {
+  "take": "audio/raw/voA.mp3",
+  "offset": 0.5
+ },
+ "music": {
+  "source": "audio/raw/music1.mp3",
+  "impact": 28.5,
+  "note": "ElevenLabs take 1 (79 s): breath at 24-28 s, groove enters 28.5 s; shifted so it lands on \"DECRU\""
+ }
+}
