@@ -4,7 +4,7 @@ A 21.5-second 9:16 film for DECRU in the `launch-motion-graphics` "dot" style: o
 gradient accent, giant cropped words, abstract UI, eased camera moves with motion blur, and every shot handing a dot or circle
 to the next. It is about the viewer's feed (sponsored, repetitive); DECRU is the punchline. No voiceover.
 
-**Watch:** `videos/decru-dots-9x16.mp4`, added once the render is verified (*pending at this commit*).
+**Watch:** [`videos/decru-dots-9x16.mp4`](videos/decru-dots-9x16.mp4) (5 MB, 30 fps, adaptive motion blur)
 
 | # | Time | Scene | On screen |
 |---|---|---|---|
@@ -34,6 +34,15 @@ on the wordmark. Effects sit at the exact times the scenes move: typing ticks, a
 whip-pan, dot patter and a suction on the implosion, a tick per bracket word, slot clicks on every ticker roll, a pop, shutter,
 keypoint ticks, chip pops and a suction in the search, a whoosh as the ring flies in, a chime on the logo. Mastered to -14 LUFS.
 Measured and drawn as a spectrogram; not listened to.
+
+## Review
+
+Two contact-sheet passes and phone-width (390 px) stills (first pass: readability 5/10; fixes are listed in `PROMPTS.md`), then
+the rendered MP4 itself: 1080x1920, 30 fps, yuv420p, 21.5 s, AAC; -14.3 LUFS, true peak -3.8 dBFS; a storyboard from the MP4;
+a frame-difference scan: the hand-offs are seamless (heroWord's dot → the centre orb, the grid's last dot → the brackets), no
+flicker; the only still stretches are the 0.67 s breath on "Or… find your own." and the logo hold, both by design.
+Scores: hook 8, readability at phone size 8, motion 8, variety 8, brand accuracy 8, sound sync 8 (every cut on the beat; every
+effect at its scene's own motion time). The sound has been measured, not listened to.
 
 ## How it is built
 
