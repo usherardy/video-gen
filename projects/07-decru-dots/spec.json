@@ -1,0 +1,179 @@
+{
+ "title": "DECRU in the launch-motion-graphics dot style (9:16)",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "seed": 12,
+ "fonts": [
+  {
+   "family": "DECRU Mont",
+   "src": "assets/Montserrat.woff2",
+   "weight": "100 900"
+  }
+ ],
+ "theme": {
+  "bg": "#F3F1EC",
+  "ink": "#1A1614",
+  "ink2": "#3A3330",
+  "accent": [
+   "#EBC2AE",
+   "#B5543C",
+   "#6B2028"
+  ],
+  "hot": [
+   "#8E1F2C",
+   "#C2452D",
+   "#E39A6B"
+  ],
+  "orb": [
+   "#B5543C",
+   "#E8B98F"
+  ],
+  "bracket": "#6B2028",
+  "bar": "#8E2A33",
+  "fontDisplay": "\"DECRU Mont\", Montserrat, sans-serif",
+  "fontText": "\"DECRU Mont\", Montserrat, sans-serif"
+ },
+ "plugins": [
+  "plugins/decru-scenes.js"
+ ],
+ "scenes": [
+  {
+   "type": "wordStack",
+   "dur": 1.5,
+   "words": [
+    "Let's",
+    "talk",
+    "about",
+    "your"
+   ],
+   "vo": "Let's talk about your",
+   "sfx": "soft key ticks per word",
+   "size": 0.1,
+   "cps": 20,
+   "delay": -0.25
+  },
+  {
+   "type": "heroWord",
+   "dur": 2.0,
+   "text": "Style",
+   "panAt": 0.9,
+   "vo": "style.",
+   "sfx": "whoosh on the whip-pan"
+  },
+  {
+   "type": "photoOrbs",
+   "dur": 1.5,
+   "src": "assets/orbs_atlas.jpg",
+   "vo": "Everyone's is different.",
+   "sfx": "accelerating pops"
+  },
+  {
+   "type": "dotGrid",
+   "dur": 2.0,
+   "text": "1,284 ads in your feed this week.",
+   "vo": "Yet your feed shows you 1,284 ads a week. [P]",
+   "sfx": "dot patter, suction on the implosion"
+  },
+  {
+   "type": "bracketEcho",
+   "dur": 2.0,
+   "text": "Sponsored isn't style",
+   "vo": "Sponsored isn't style.",
+   "sfx": "ticks per word",
+   "size": 0.075
+  },
+  {
+   "type": "wavePanels",
+   "dur": 2.0,
+   "zoomIn": false,
+   "panels": [
+    {
+     "kind": "table",
+     "icon": "card",
+     "eyebrow": "Your feed · sponsored",
+     "title": "Ads",
+     "split": 0.55,
+     "rowSize": 0.042,
+     "rows": [
+      "Same jacket",
+      "Same jacket",
+      "Same jacket",
+      "Same jacket"
+     ]
+    }
+   ],
+   "vo": "The same jacket. Again.",
+   "sfx": "whoosh in"
+  },
+  {
+   "type": "numberTicker",
+   "dur": 2.0,
+   "tickStart": 0.55,
+   "values": [
+    "$89",
+    "$129",
+    "$59",
+    "$249",
+    "$39",
+    "$119",
+    "$79",
+    "$199",
+    "$69",
+    "$149",
+    "$99",
+    "$179",
+    "$109",
+    "$59",
+    "$139"
+   ],
+   "statuses": [
+    "Sponsored…",
+    "Retargeting…",
+    "Trending now…",
+    "Recommended for you…"
+   ],
+   "vo": "More ads. More noise.",
+   "sfx": "slot-machine roll, faster",
+   "statusSize": 0.046
+  },
+  {
+   "type": "heroToSentence",
+   "dur": 2.0,
+   "in": "blur",
+   "hero": "Or",
+   "sentence": "Or… find your own.",
+   "vo": "Or… find your own.",
+   "sfx": "near-silence",
+   "small": 0.085
+  },
+  {
+   "type": "snapSearch",
+   "dur": 2.5,
+   "src": "assets/search_atlas.jpg",
+   "vo": "Snap a look. Find the piece.",
+   "sfx": "pop, shutter, ticks, whoosh, suction"
+  },
+  {
+   "type": "dotRing",
+   "dur": 2.0,
+   "in": "blur",
+   "from": "0",
+   "to": "1,200",
+   "label": "independent brands",
+   "valueColor": "accent",
+   "morph": null,
+   "lost": [],
+   "vo": "Independent brands, ranked by your taste. [P]",
+   "sfx": "whoosh in, counter ticks",
+   "textSize": 0.12
+  },
+  {
+   "type": "decruLogo",
+   "dur": 2.0,
+   "in": "blur",
+   "vo": "DECRU. Fashion, found. Not fed.",
+   "sfx": "soft chime"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "bpm": 120,
+ "beat": 0.5,
+ "scene_starts": {
+  "wordStack#0": 0.0,
+  "heroWord#1": 1.5,
+  "photoOrbs#2": 3.5,
+  "dotGrid#3": 5.0,
+  "bracketEcho#4": 7.0,
+  "wavePanels#5": 9.0,
+  "numberTicker#6": 11.0,
+  "heroToSentence#7": 13.0,
+  "snapSearch#8": 15.0,
+  "dotRing#9": 17.5,
+  "decruLogo#10": 19.5
+ },
+ "all_cuts_on_beat": true
+}
