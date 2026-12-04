@@ -46,6 +46,10 @@ film with the type removed (`render.mjs --clean`), built by `python3 seedance/ma
 `seedance/make_opening.py`): O1 a fabric chain of looks, O2 the looks multiplying into an endless feed, T2, O3 a glide
 between portraits. Each shot ends on the next one's first frame.
 
+**Scene 01 as one motion-graphics shot (0:00–0:15):** `seedance/SCENE_01.md`, built by `seedance/make_scene01.py`: a 15 s
+Seedance shot with halftone dot wipes, fabric match cuts and kinetic type, in a type-free plate version (type added in the
+film) and a with-type version. The next 15 s scene starts from its last frame, so the scenes join up.
+
 **Pending:** the visual-search recording. Scene 06 uses decru.co's vision-model example until it arrives.
 **Rights:** the brand and model photographs belong to their brands and photographers. Confirm DECRU may use them in an ad.
 
