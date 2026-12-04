@@ -1,0 +1,82 @@
+{
+ "shots": [
+  {
+   "id": "O1",
+   "what": "Individuality: the black jacket becomes a fabric curtain; a chain of looks, each cut hidden inside moving cloth",
+   "film_window_s": [
+    0.0,
+    4.5
+   ],
+   "length_s": 5,
+   "files": {
+    "16:9": {
+     "first": "L1_16x9_first.png",
+     "last": "O_strip_16x9.png",
+     "return": "O1_16x9.mp4"
+    },
+    "9:16": {
+     "first": "L1_9x16_first.png",
+     "last": "O_strip_9x16.png",
+     "return": "O1_9x16.mp4"
+    }
+   },
+   "prompt": {
+    "16:9": "A fast, fluid chain of fabric match cuts. The oversized black jacket whips across the whole frame like a curtain and pulls away to reveal a young man with dark curly hair in a pink printed shirt. A sweep of cloth hides the next cut and pulls away to reveal a woman in a huge green mohair coat on a black studio set. One more sweep of cloth reveals a person in a cream linen corset top and wide trousers. The camera pulls back as the three looks settle side by side as tall panels on a warm off-white page. Every cut is hidden inside moving fabric, never a dissolve. Energetic, precise, editorial fashion film. Keep every person and garment exactly as in the frames; no text.",
+    "9:16": "A fast, fluid chain of fabric match cuts. The oversized black jacket whips across the whole frame like a curtain and pulls away to reveal a young man with dark curly hair in a pink printed shirt. A sweep of cloth hides the next cut and pulls away to reveal a woman in a navy sheer dress, then a woman in a black-and-white zebra-print dress, then a person in a cream linen corset top and wide trousers. The camera pulls back as the four looks settle as a two-by-two grid of tall panels on a warm off-white page. Every cut is hidden inside moving fabric, never a dissolve. Energetic, precise, editorial fashion film. Keep every person and garment exactly as in the frames; no text."
+   },
+   "negative": "no distorted faces, no melting, no extra limbs or fingers, no extra heads, no text, no letters, no logos, no watermark, no flicker, no camera shake, no dissolve or crossfade, no cartoon or illustration look"
+  },
+  {
+   "id": "O2",
+   "what": "The problem: the looks multiply into an endless, accelerating grid, then freeze under a pale veil",
+   "film_window_s": [
+    4.5,
+    12.45
+   ],
+   "length_s": 8,
+   "files": {
+    "16:9": {
+     "first": "O_strip_16x9.png",
+     "last": "T2_16x9_first.png",
+     "return": "O2_16x9.mp4"
+    },
+    "9:16": {
+     "first": "O_strip_9x16.png",
+     "last": "T2_9x16_first.png",
+     "return": "O2_9x16.mp4"
+    }
+   },
+   "prompt": {
+    "16:9": "Starting from the looks on the page, the camera pulls back fast while each photograph splits into smaller and smaller identical copies, row after row, until the whole frame is an endless grid of pale, near-identical product cards scrolling downward faster and faster. The scroll reaches a blur, then everything freezes dead still as a pale off-white veil settles over the grid. Relentless, hypnotic, a little claustrophobic, then silence. No text. Keep every person and garment exactly as in the frames; no text.",
+    "9:16": "Starting from the looks on the page, the camera pulls back fast while each photograph splits into smaller and smaller identical copies, row after row, until the whole frame is an endless grid of pale, near-identical product cards scrolling downward faster and faster. The scroll reaches a blur, then everything freezes dead still as a pale off-white veil settles over the grid. Relentless, hypnotic, a little claustrophobic, then silence. No text. Keep every person and garment exactly as in the frames; no text."
+   },
+   "negative": "no distorted faces, no melting, no extra limbs or fingers, no extra heads, no text, no letters, no logos, no watermark, no flicker, no camera shake, no dissolve or crossfade, no cartoon or illustration look"
+  },
+  {
+   "id": "O3",
+   "what": "The philosophy: one continuous glide from a warm-lit portrait to a sunlit one (Optional: this one runs past the 15 s mark)",
+   "film_window_s": [
+    13.8,
+    17.75
+   ],
+   "length_s": 5,
+   "files": {
+    "16:9": {
+     "first": "T2_16x9_last.png",
+     "last": "T3_16x9_first.png",
+     "return": "O3_16x9.mp4"
+    },
+    "9:16": {
+     "first": "T2_9x16_last.png",
+     "last": "T3_9x16_first.png",
+     "return": "O3_9x16.mp4"
+    }
+   },
+   "prompt": {
+    "16:9": "One continuous, unhurried camera glide across a warm off-white page, from a woman in warm side light holding a sculptural bag to a smiling woman in a green top beside a woven basket of flowers. Soft light and fabric move gently in both portraits as the camera passes; the page between them is calm and empty. No cuts. Intimate, confident, editorial. Keep every person and garment exactly as in the frames; no text.",
+    "9:16": "One continuous, unhurried camera glide across a warm off-white page, from a woman in warm side light holding a sculptural bag to a smiling woman in a green top beside a woven basket of flowers. Soft light and fabric move gently in both portraits as the camera passes; the page between them is calm and empty. No cuts. Intimate, confident, editorial. Keep every person and garment exactly as in the frames; no text."
+   },
+   "negative": "no distorted faces, no melting, no extra limbs or fingers, no extra heads, no text, no letters, no logos, no watermark, no flicker, no camera shake, no dissolve or crossfade, no cartoon or illustration look"
+  }
+ ]
+}

@@ -42,6 +42,10 @@ from the shot pack in [`seedance/`](seedance/SHOTLIST.md): 8 living photos and 6
 film with the type removed (`render.mjs --clean`), built by `python3 seedance/make_pack.py`. Returned clips go in
 `seedance/clips/` and are cut in frame-exactly. DECRU confirmed it has permission to animate every photo.
 
+**Big opening (first 18 s):** the opening is also planned as four chained Seedance shots (`seedance/OPENING.md`, built by
+`seedance/make_opening.py`): O1 a fabric chain of looks, O2 the looks multiplying into an endless feed, T2, O3 a glide
+between portraits. Each shot ends on the next one's first frame.
+
 **Pending:** the visual-search recording. Scene 06 uses decru.co's vision-model example until it arrives.
 **Rights:** the brand and model photographs belong to their brands and photographers. Confirm DECRU may use them in an ad.
 
