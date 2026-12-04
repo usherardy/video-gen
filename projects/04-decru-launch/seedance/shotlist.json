@@ -1,0 +1,377 @@
+{
+ "film": "04 DECRU launch film V3",
+ "model": "Seedance 2.0 (Dreamina)",
+ "settings": {
+  "resolution": "1080p",
+  "audio": "off"
+ },
+ "shots": [
+  {
+   "id": "L1",
+   "kind": "living",
+   "priority": "A",
+   "photo": "image1 (black-and-white editorial, DeCru-web)",
+   "used": "01 opening (0.00–0.75 s) and 10, the return of the opening image (58.9–60.6 s)",
+   "length_s": 5,
+   "ratios": [
+    "16:9",
+    "9:16"
+   ],
+   "files": {
+    "16:9": {
+     "first": "L1_16x9_first.png",
+     "return": "L1_16x9.mp4",
+     "source_px": [
+      3200,
+      1800
+     ]
+    },
+    "9:16": {
+     "first": "L1_9x16_first.png",
+     "return": "L1_9x16.mp4",
+     "source_px": [
+      1350,
+      2400
+     ]
+    }
+   },
+   "prompt": "A soft breeze moves the oversized black jacket; its wide lapels lift and settle. She slowly lowers her hand from her face and settles her chin. The camera pushes in very slowly. Black-and-white editorial fashion photograph, white studio background, high contrast. Maintain the exact appearance from the first frame: same person, same face, same body, same clothes, same colors and lighting. Subtle, natural, slow motion. Camera locked off unless stated.",
+   "negative": "no face change, no identity change, no deformation, no warping, no morphing body, no extra limbs or fingers, no new people, no text, no letters, no logos, no watermark, no flicker, no camera shake, no zoom jump"
+  },
+  {
+   "id": "L2",
+   "kind": "living",
+   "priority": "A",
+   "photo": "Tintah",
+   "used": "03 \"More personal.\" (13.8–15.1 s)",
+   "length_s": 5,
+   "ratios": [
+    "3:4"
+   ],
+   "files": {
+    "3:4": {
+     "first": "L2_first.png",
+     "return": "L2.mp4",
+     "source_px": [
+      1025,
+      1367
+     ]
+    }
+   },
+   "prompt": "Warm late-afternoon light shifts softly across her face. She turns her head a few degrees toward the light and her eyes follow. The sheen on the leather bag shifts gently. Warm, cinematic editorial portrait. Maintain the exact appearance from the first frame: same person, same face, same body, same clothes, same colors and lighting. Subtle, natural, slow motion. Camera locked off unless stated.",
+   "negative": "no face change, no identity change, no deformation, no warping, no morphing body, no extra limbs or fingers, no new people, no text, no letters, no logos, no watermark, no flicker, no camera shake, no zoom jump"
+  },
+  {
+   "id": "L3",
+   "kind": "living",
+   "priority": "A",
+   "photo": "Tree and Poetry",
+   "used": "03 \"More expressive.\" (15.4–16.5 s)",
+   "length_s": 5,
+   "ratios": [
+    "3:4"
+   ],
+   "files": {
+    "3:4": {
+     "first": "L3_first.png",
+     "return": "L3.mp4",
+     "source_px": [
+      946,
+      1261
+     ]
+    }
+   },
+   "prompt": "Her raised leg settles slowly against the wall as the green printed skirt swings and ripples. Her shoulders relax. Warm editorial fashion photograph, sunlit wall. Maintain the exact appearance from the first frame: same person, same face, same body, same clothes, same colors and lighting. Subtle, natural, slow motion. Camera locked off unless stated.",
+   "negative": "no face change, no identity change, no deformation, no warping, no morphing body, no extra limbs or fingers, no new people, no text, no letters, no logos, no watermark, no flicker, no camera shake, no zoom jump"
+  },
+  {
+   "id": "L4",
+   "kind": "living",
+   "priority": "A",
+   "photo": "Lea",
+   "used": "03 \"More you.\" (16.8–17.75 s)",
+   "length_s": 5,
+   "ratios": [
+    "3:4"
+   ],
+   "files": {
+    "3:4": {
+     "first": "L4_first.png",
+     "return": "L4.mp4",
+     "source_px": [
+      1000,
+      1333
+     ]
+    }
+   },
+   "prompt": "She turns her head slightly and smiles. The flowers in her woven basket sway, and soft sunlight drifts across the scene. Warm, sunny editorial fashion photograph. Maintain the exact appearance from the first frame: same person, same face, same body, same clothes, same colors and lighting. Subtle, natural, slow motion. Camera locked off unless stated.",
+   "negative": "no face change, no identity change, no deformation, no warping, no morphing body, no extra limbs or fingers, no new people, no text, no letters, no logos, no watermark, no flicker, no camera shake, no zoom jump"
+  },
+  {
+   "id": "L5",
+   "kind": "living",
+   "priority": "A",
+   "photo": "Leblanc (decru.co)",
+   "used": "10 the same look repeated ×3 then ×6 (56.0–59.0 s); 01 grid",
+   "length_s": 5,
+   "ratios": [
+    "9:16"
+   ],
+   "files": {
+    "9:16": {
+     "first": "L5_first.png",
+     "return": "L5.mp4",
+     "source_px": [
+      450,
+      800
+     ]
+    }
+   },
+   "prompt": "She slowly shifts her weight from one foot to the other, hands resting in her trouser pockets; the wide cream trousers move with her. Minimal studio fashion photograph, soft grey background. Maintain the exact appearance from the first frame: same person, same face, same body, same clothes, same colors and lighting. Subtle, natural, slow motion. Camera locked off unless stated.",
+   "negative": "no face change, no identity change, no deformation, no warping, no morphing body, no extra limbs or fingers, no new people, no text, no letters, no logos, no watermark, no flicker, no camera shake, no zoom jump"
+  },
+  {
+   "id": "T2",
+   "kind": "transition",
+   "priority": "A",
+   "what": "02 frozen feed → 03 \"More personal.\" portrait",
+   "length_s": 4,
+   "film_window_s": [
+    12.45,
+    13.8
+   ],
+   "ratios": [
+    "16:9",
+    "9:16"
+   ],
+   "files": {
+    "16:9": {
+     "first": "T2_16x9_first.png",
+     "last": "T2_16x9_last.png",
+     "return": "T2_16x9.mp4"
+    },
+    "9:16": {
+     "first": "T2_9x16_first.png",
+     "last": "T2_9x16_last.png",
+     "return": "T2_9x16.mp4"
+    }
+   },
+   "prompt": "The pale grid of product cards falls away downward like loose sheets of paper, one after another, clearing to an off-white page where a warm-lit portrait photograph settles into place. One smooth, elegant, continuous movement. End exactly on the last frame. Keep every person and garment exactly as in the frames; no text.",
+   "negative": "no face change, no identity change, no deformation, no warping, no morphing body, no extra limbs or fingers, no new people, no text, no letters, no logos, no watermark, no flicker, no camera shake, no zoom jump"
+  },
+  {
+   "id": "T3",
+   "kind": "transition",
+   "priority": "A",
+   "what": "03 \"More you.\" portrait → clean page before the DECRU wordmark",
+   "length_s": 4,
+   "film_window_s": [
+    17.75,
+    18.8
+   ],
+   "ratios": [
+    "16:9",
+    "9:16"
+   ],
+   "files": {
+    "16:9": {
+     "first": "T3_16x9_first.png",
+     "last": "T3_16x9_last.png",
+     "return": "T3_16x9.mp4"
+    },
+    "9:16": {
+     "first": "T3_9x16_first.png",
+     "last": "T3_9x16_last.png",
+     "return": "T3_9x16.mp4"
+    }
+   },
+   "prompt": "The portrait photograph slowly recedes and sinks into the off-white page until only clean paper with a faint dot texture remains. Calm, elegant, one continuous movement. End exactly on the last frame. Keep every person and garment exactly as in the frames; no text.",
+   "negative": "no face change, no identity change, no deformation, no warping, no morphing body, no extra limbs or fingers, no new people, no text, no letters, no logos, no watermark, no flicker, no camera shake, no zoom jump"
+  },
+  {
+   "id": "T6",
+   "kind": "transition",
+   "priority": "A",
+   "what": "10 two portraits → 11 clean page for the signature",
+   "length_s": 4,
+   "film_window_s": [
+    60.6,
+    62
+   ],
+   "ratios": [
+    "16:9",
+    "9:16"
+   ],
+   "files": {
+    "16:9": {
+     "first": "T6_16x9_first.png",
+     "last": "T6_16x9_last.png",
+     "return": "T6_16x9.mp4"
+    },
+    "9:16": {
+     "first": "T6_9x16_first.png",
+     "last": "T6_9x16_last.png",
+     "return": "T6_9x16.mp4"
+    }
+   },
+   "prompt": "The two portrait photographs slide gently out of frame to either side as soft light settles on a clean off-white page with a faint dot texture. Calm, elegant, one continuous movement. End exactly on the last frame. Keep every person and garment exactly as in the frames; no text.",
+   "negative": "no face change, no identity change, no deformation, no warping, no morphing body, no extra limbs or fingers, no new people, no text, no letters, no logos, no watermark, no flicker, no camera shake, no zoom jump"
+  },
+  {
+   "id": "L6",
+   "kind": "living",
+   "priority": "B",
+   "photo": "Fivefeet11 (decru.co)",
+   "used": "10 left panel (59.2–62.0 s); 01 grid",
+   "length_s": 5,
+   "ratios": [
+    "9:16"
+   ],
+   "files": {
+    "9:16": {
+     "first": "L6_first.png",
+     "return": "L6.mp4",
+     "source_px": [
+      480,
+      854
+     ]
+    }
+   },
+   "prompt": "He takes a relaxed half step toward the camera; the burgundy shirt and the wide cream trousers move naturally. Minimal studio fashion photograph. Maintain the exact appearance from the first frame: same person, same face, same body, same clothes, same colors and lighting. Subtle, natural, slow motion. Camera locked off unless stated.",
+   "negative": "no face change, no identity change, no deformation, no warping, no morphing body, no extra limbs or fingers, no new people, no text, no letters, no logos, no watermark, no flicker, no camera shake, no zoom jump"
+  },
+  {
+   "id": "L7",
+   "kind": "living",
+   "priority": "B",
+   "photo": "Issa (decru.co)",
+   "used": "10 right panel (59.5–62.0 s)",
+   "length_s": 5,
+   "ratios": [
+    "9:16"
+   ],
+   "files": {
+    "9:16": {
+     "first": "L7_first.png",
+     "return": "L7.mp4",
+     "source_px": [
+      540,
+      960
+     ]
+    }
+   },
+   "prompt": "The sheer layers of the navy dress drift as she slowly turns her shoulders toward the camera. Minimal studio fashion photograph, white background. Maintain the exact appearance from the first frame: same person, same face, same body, same clothes, same colors and lighting. Subtle, natural, slow motion. Camera locked off unless stated.",
+   "negative": "no face change, no identity change, no deformation, no warping, no morphing body, no extra limbs or fingers, no new people, no text, no letters, no logos, no watermark, no flicker, no camera shake, no zoom jump"
+  },
+  {
+   "id": "L8",
+   "kind": "living",
+   "priority": "B",
+   "photo": "Zankov (decru.co)",
+   "used": "01 grid; 10 fourth panel (9:16 only)",
+   "length_s": 5,
+   "ratios": [
+    "9:16"
+   ],
+   "files": {
+    "9:16": {
+     "first": "L8_first.png",
+     "return": "L8.mp4",
+     "source_px": [
+      540,
+      960
+     ]
+    }
+   },
+   "prompt": "The oversized green coat sways as she shifts her stance, and the sequined skirt catches the light. Dark studio, editorial fashion photograph. Maintain the exact appearance from the first frame: same person, same face, same body, same clothes, same colors and lighting. Subtle, natural, slow motion. Camera locked off unless stated.",
+   "negative": "no face change, no identity change, no deformation, no warping, no morphing body, no extra limbs or fingers, no new people, no text, no letters, no logos, no watermark, no flicker, no camera shake, no zoom jump"
+  },
+  {
+   "id": "T1",
+   "kind": "transition",
+   "priority": "B",
+   "what": "01 black-and-white hero → three looks side by side",
+   "length_s": 4,
+   "film_window_s": [
+    0.75,
+    1.9
+   ],
+   "ratios": [
+    "16:9",
+    "9:16"
+   ],
+   "files": {
+    "16:9": {
+     "first": "T1_16x9_first.png",
+     "last": "T1_16x9_last.png",
+     "return": "T1_16x9.mp4"
+    },
+    "9:16": {
+     "first": "T1_9x16_first.png",
+     "last": "T1_9x16_last.png",
+     "return": "T1_9x16.mp4"
+    }
+   },
+   "prompt": "The black fabric of the oversized jacket sweeps across the whole frame like a curtain and pulls away, revealing three people standing side by side in three tall panels. One fluid, continuous camera move. End exactly on the last frame. Keep every person and garment exactly as in the frames; no text.",
+   "negative": "no face change, no identity change, no deformation, no warping, no morphing body, no extra limbs or fingers, no new people, no text, no letters, no logos, no watermark, no flicker, no camera shake, no zoom jump"
+  },
+  {
+   "id": "T4",
+   "kind": "transition",
+   "priority": "B",
+   "what": "08 row of five brand photos → 09 drifting collage",
+   "length_s": 4,
+   "film_window_s": [
+    47.26,
+    48.5
+   ],
+   "ratios": [
+    "16:9",
+    "9:16"
+   ],
+   "files": {
+    "16:9": {
+     "first": "T4_16x9_first.png",
+     "last": "T4_16x9_last.png",
+     "return": "T4_16x9.mp4"
+    },
+    "9:16": {
+     "first": "T4_9x16_first.png",
+     "last": "T4_9x16_last.png",
+     "return": "T4_9x16.mp4"
+    }
+   },
+   "prompt": "The five photographs lift gently off their row and float apart, drifting into a loose, layered collage of fashion photographs at different sizes. Smooth, weightless movement. End exactly on the last frame. Keep every person and garment exactly as in the frames; no text.",
+   "negative": "no face change, no identity change, no deformation, no warping, no morphing body, no extra limbs or fingers, no new people, no text, no letters, no logos, no watermark, no flicker, no camera shake, no zoom jump"
+  },
+  {
+   "id": "T5",
+   "kind": "transition",
+   "priority": "B",
+   "what": "09 personal edit → 10 three identical portraits",
+   "length_s": 4,
+   "film_window_s": [
+    54.95,
+    56
+   ],
+   "ratios": [
+    "16:9",
+    "9:16"
+   ],
+   "files": {
+    "16:9": {
+     "first": "T5_16x9_first.png",
+     "last": "T5_16x9_last.png",
+     "return": "T5_16x9.mp4"
+    },
+    "9:16": {
+     "first": "T5_9x16_first.png",
+     "last": "T5_9x16_last.png",
+     "return": "T5_9x16.mp4"
+    }
+   },
+   "prompt": "The photographs of the collage slide and grow, rearranging into three tall portraits standing side by side that fill the frame. One smooth, continuous movement. End exactly on the last frame. Keep every person and garment exactly as in the frames; no text.",
+   "negative": "no face change, no identity change, no deformation, no warping, no morphing body, no extra limbs or fingers, no new people, no text, no letters, no logos, no watermark, no flicker, no camera shake, no zoom jump"
+  }
+ ]
+}

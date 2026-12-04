@@ -1,4 +1,4 @@
-// node render.mjs --fmt 16x9|9x16 [--fps 60] [--contact [--every 1]] [--frames a,b,c] [--check] [--silent-test] [--cues]
+// node render.mjs --fmt 16x9|9x16 [--fps 60] [--contact [--every 1]] [--frames a,b,c] [--clean] [--check] [--silent-test] [--cues] [--info]
 import { chromium } from 'playwright';
 import { spawn, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -17,7 +17,7 @@ const page = await browser.newPage({ viewport: { width: w, height: h }, deviceSc
 const errors = [];
 page.on('pageerror', e => errors.push('PAGE ERROR ' + e.message));
 page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
-const url = `file://${path.join(dir, 'index.html')}?fmt=${fmt}`;
+const url = `file://${path.join(dir, 'index.html')}?fmt=${fmt}${has('--clean') ? '&clean=1' : ''}`;
 
 if (has('--silent-test')) {   // live mode with audio blocked: must play with no JS errors
   await page.route(/\.(mp3|wav)$/, r => r.abort());
@@ -29,6 +29,9 @@ if (has('--silent-test')) {   // live mode with audio blocked: must play with no
 
 await page.goto(url + '&render=1');
 await page.evaluate(() => window.ready);
+if (has('--info')) {          // scene windows + Seedance transition windows, as JSON on stdout
+  console.log(JSON.stringify(await page.evaluate(() => window.info()))); await browser.close(); process.exit(0);
+}
 if (has('--cues')) {          // the film's sound-effect moments -> audio/cues.json (read by audio/mix.py)
   const c = await page.evaluate(() => window.cues()); fs.writeFileSync(path.join(dir, 'audio', 'cues.json'), JSON.stringify(c, null, 1));
   console.log('audio/cues.json:', c.length, 'cues'); await browser.close(); process.exit(0);
